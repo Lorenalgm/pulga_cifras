@@ -91,13 +91,13 @@ $('#uke').innerHTML=`<path d="M640 200C640 96 716 40 800 54c60 10 84 46 128 40C1
 <g id="hs">${I().w.map(w=>`<path stroke="#fff" stroke-width="${w*(N>4?.8:1.15)}" fill="none" d=""/>`).join('')}</g><g id="hf">${[1,2,3,4].map(n=>`<g class="fl"><path d="M-14 12l-10 9 6 7M14 12l10 9-6 7" stroke="#ff9ec0" stroke-width="4" fill="none" stroke-linecap="round"/><circle r="17" fill="#ff3d7f" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Bowlby One" font-size="19" fill="#fff">${n}</text></g>`).join('')}</g>${[...I().let.toUpperCase()].map((n,s)=>`<text x="58" y="${HY(s)+6}" font-family="Bowlby One" font-size="17" fill="#fff" text-anchor="middle">${n}</text>`).join('')}`}
 const amp=[0,0,0,0,0,0];let hr=0;
 function hd(now=0){let on=0;[...$('#hs').children].forEach((p,s)=>{amp[s]*=.93;if(amp[s]<.3)amp[s]=0;else on=1;const y=HY(s),q=Math.sin(now/7+s)*amp[s];p.setAttribute('d',`M106 ${y}Q600 ${y+q*2} 1096 ${y}`)});hr=on?requestAnimationFrame(hd):0}
-function hp(s,v=.6){if(shp(hc)[s]<0)return;pluck(s,shp(hc)[s],0,v);amp[s]=matchMedia('(prefers-reduced-motion:reduce)').matches?0:11;if(!hr)hr=requestAnimationFrame(hd)}
+function hp(s,v=.6){if(shp(hc)[s]<0)return;if(navigator.userActivation?.hasBeenActive||ctx?.state=='running')pluck(s,shp(hc)[s],0,v);amp[s]=matchMedia('(prefers-reduced-motion:reduce)').matches?0:11;if(!hr)hr=requestAnimationFrame(hd)}
 function hset(c){hc=c;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));const g=fingers(shp(c));[...$('#hf').children].forEach((e,i)=>{const o=g.find(x=>x.n==i+1);e.style.opacity=o?1:0;if(o)e.style.transform=`translate(${(HX(o.f)+HX(o.f-1))/2}px,${HY(o.s)}px) scale(${I().n>4?.6:1})`});$('#uke').setAttribute('aria-label',I().nm+' tocável, acorde '+c)}
 hero();hd();hset('C');
 $('#pick').onclick=e=>{const c=e.target.dataset.c;if(c){hset(c);I().open.forEach((_,i)=>{const s=i;setTimeout(()=>hp(s),i*35)})}};
 {let py=null;const U=$('#uke'),yy=e=>(e.clientY-U.getBoundingClientRect().top)*400/U.getBoundingClientRect().height;
 U.onpointerdown=e=>{py=yy(e);let b=0;I().open.forEach((_,s)=>{if(Math.abs(HY(s)-py)<Math.abs(HY(b)-py))b=s});if(Math.abs(HY(b)-py)<24)hp(b)};
-U.onpointermove=e=>{const y=yy(e);if(py!=null&&ctx)I().open.forEach((_,s)=>{const h=HY(s);if((py<h&&y>=h)||(py>h&&y<=h))hp(s)});py=y};U.onpointerleave=()=>py=null}
+U.onpointermove=e=>{const y=yy(e);if(py!=null)I().open.forEach((_,s)=>{const h=HY(s);if((py<h&&y>=h)||(py>h&&y<=h))hp(s)});py=y};U.onpointerleave=()=>py=null}
 function home(){const q=$('#q').value.trim().toLowerCase();const l=all().map(o=>[o,build(o)]).filter(([o,b])=>!q||(o.t+' '+o.a).toLowerCase().includes(q)||b.cs.some(c=>c.toLowerCase()==q));
  $('#list').innerHTML=l.map(([o,b])=>`<a class="song" href="#${o.id}" style="--bg:${o.bg}"><span class="w"><span><h3>${esc(o.t)}</h3><span class="m" style="display:block">${esc(o.a||'Minha cifra')}, ${b.cs.length} ${b.cs.length>1?'acordes':'acorde'}, ${st(o.id).bpm||o.bpm} bpm</span></span><span class="ds">${b.cs.slice(0,6).map(c=>diag(c,shp(c))).join('')}</span></span></a>`).join('');$('#none').hidden=l.length>0}
 $('#q').oninput=home;
