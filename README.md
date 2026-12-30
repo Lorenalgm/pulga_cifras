@@ -29,10 +29,19 @@ As músicas ficam na lista `SONGS`, em `musicas.js`. Cada parte tem nome, acorde
 
 Fica em `aprender.js` e `aprender.css`, na rota `#aprender`. Cada corda do ukulele é um assunto e cada casa é uma parada.
 
-- As paradas estão na lista `PAR`. `c` é a corda, `f` é a casa (1 e 2 são a fase 1; 3 e 4, a fase 2), `usa` são os acordes e `s` são as etapas.
+- As paradas estão na lista `PAR`. `c` é a corda, `f` é a casa (1 e 2 são a fase 1; 3 e 4, a fase 2), `usa` são os acordes e `o` é o objetivo, `k` é o que a pessoa aprende e `s` são as etapas.
 - Tipos de etapa: `som` (um acorde), `jam` (tocar junto), `pulo` (trocas contra o relógio), `dorme` (manter o tempo no silêncio), `ouv` (de ouvido) e `teo` (teoria para mexer).
-- O progresso fica no `localStorage`, em `pulga-aprender-v1`.
+- O progresso aparece em `#progresso` e fica no `localStorage`, em `pulga-aprender-v1`.
 - O microfone só funciona em `https` ou `localhost`. O som não é gravado nem enviado.
+
+## Mascote
+
+`mascote.js` desenha e anima o mascote, sem dependências: `<pulga-mascote estado="oi"></pulga-mascote>`.
+
+- Movimentos: `parado`, `oi`, `falando`, `tocando`, `ouvindo`, `pulando`, `comemorando`, `errou`, `pensando`, `dormindo` e `susto`.
+- `el.estado = 'ouvindo'` muda e mantém. `el.reagir('comemorando')` faz uma vez e volta. `el.tocar(bpm, inicio)` segue o pulso da música.
+- Em `aprender.js`, `CENA` diz o que ele faz em cada tipo de tela.
+- Abaixo de uns 80 px, use a cabeça, em `favicon.svg`.
 
 ## Direitos autorais
 
