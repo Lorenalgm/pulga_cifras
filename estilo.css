@@ -1,3 +1,4 @@
+@font-face{font-family:'Bowlby One';src:url(fontes/bowlby-one.woff2) format('woff2');font-display:swap}@font-face{font-family:Figtree;font-weight:300 900;src:url(fontes/figtree.woff2) format('woff2');font-display:swap}
 /* Ideia: ukulele = "pulga saltitante". Os dedos são pulgas que pulam de acorde em acorde. Uma cor de fundo por música; uma cor por acorde. */
 :root{color-scheme:light;--ink:#2b0f38;--bg:#ffc629;--sh:#f7a90c;--pop:#ff3d7f;--d:'Bowlby One','Arial Black',sans-serif}
 *{box-sizing:border-box;min-width:0}

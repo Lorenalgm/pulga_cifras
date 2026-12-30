@@ -154,7 +154,7 @@ function desenha(k, p, atraso, e, t, o) {
   (e === 'comemorando' ? k.fxt : k.fx).innerHTML = p.fx > .5 && EFEITOS[e] ? EFEITOS[e]((d => (t % d + d) % d)(ESTADOS[e].dur || 8 * 60 / o.bpm), o) : '';
 }
 
-const NS = 'http://www.w3.org/2000/svg';
+const NS = 'http://www.w3.org/2000/svg', CALMOS = new Set(['parado', 'ouvindo', 'pensando', 'dormindo', 'oi', 'falando']);
 function cria(id = 'plg' + ++N) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('xmlns', NS); s.setAttribute('viewBox', '0 0 400 420'); s.innerHTML = molde(id); const k = {}; s.querySelectorAll('[data-k]').forEach(e => k[e.dataset.k] = e); k.id = id; return [s, k]; }
 /* um quadro exato, para exportar */
 function quadro(k, e, t, o = { bpm: 100 }, ajuste) { const p = { ...pose(e, t, o), ...ajuste }, d = ESTADOS[e].dur || 8 * 60 / o.bpm, q = pose(e, (t - .07 + d) % d, o); desenha(k, p, { y: p.y - q.y, r: q.r - p.r }, e, t, o); }
@@ -190,7 +190,9 @@ class PulgaMascote extends HTMLElement {
   tocar(bpm, inicio) { this.bpm = bpm; this.estado = 'tocando'; if (inicio != null) this.t0 = inicio; }
   liga() { if (!this.raf && this.isConnected) this.raf = requestAnimationFrame(() => this.passo()); }
   passo() {
-    this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3, o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde }; let t = quieto ? .5 : a - this.t0;
+    this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3;
+    /* movimentos calmos ficam iguais a 24 quadros por segundo e gastam bem menos bateria */
+    if (!quieto && CALMOS.has(this.e) && a - this.tr > .4 && a - (this.ua || 0) < 1 / 26) return this.vis !== false && this.liga(); this.ua = a; const o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde }; let t = quieto ? .5 : a - this.t0;
     let p = pose(this.e, t, o);
     if (this.e === 'parado' && this.getAttribute('seguir') !== 'nao' && !quieto) { this.ox += (this.alvo[0] - this.ox) * .14; this.oy += (this.alvo[1] - this.oy) * .14; const g = clamp(Math.hypot(...this.alvo) / 6); p.px = mix(p.px, this.ox, g); p.py = mix(p.py, this.oy, g); p.r += this.ox * .14; }
     const u = (a - this.tr) / .32; if (!quieto && this.de && u < 1) { const c = u - 1, s = 1 + 2.4 * c * c * c + 1.4 * c * c; for (const i in p) if (i !== 'troca') p[i] = mix(this.de[i], p[i], i === 'uke' || i[0] === 'l' ? suave(u) : s); }
