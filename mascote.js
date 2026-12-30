@@ -2,7 +2,7 @@
    <pulga-mascote estado="parado"></pulga-mascote>
    Movimentos: parado, oi, falando, tocando, ouvindo, pulando, comemorando, errou, pensando, dormindo, susto
    Atributos: estado, bpm (só em "tocando"), canhoto, contorno, parada (sem animação), patas (4 ou 6), seguir="nao" (não segue o mouse)
-   JS: el.estado = 'tocando'; el.reagir('comemorando') toca uma vez e volta ao estado anterior. */
+   JS: el.acorde = [0, 0, 0, 3] põe os dedos dele nesse acorde (sol, dó, mi, lá); el.estado = 'tocando'; el.reagir('comemorando') toca uma vez e volta ao estado anterior. */
 {
 const TAU = Math.PI * 2, sin = x => Math.sin(x * TAU), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, k) => a + (b - a) * k, suave = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -144,7 +144,8 @@ function desenha(k, p, atraso, e, t, o) {
   /* no ukulele, o braço do acorde passa por trás e só os dedos aparecem sobre as cordas */
   const acorde = p.uke > .5;
   if (k.atras !== acorde) { k.atras = acorde; k.corpo.insertBefore(k.bracoD, acorde ? k.uke : null); k.maDf.setAttribute('display', acorde ? 'none' : 'inline'); }
-  if (acorde) { const c = Math.floor(p.troca) % 4, u = suave((p.troca % 1) * 5), de = ACORDES[(c + 3) % 4], para = ACORDES[c]; A('dedos', { d: para.map(([x, y], i) => `M${70 + i * 11.5} 19L${f(mix(de[i][0], x, u))} ${f(mix(de[i][1], y, u))}`).join('') }); }
+  const ac = o.acorde; if (acorde && ac) { const al = ac.map((x, s) => x ? [[0, 101, 91, 80.5, 69][Math.min(4, x)], [-6, -2, 2, 6][s]] : null).filter(Boolean); k.dd = al.map(([x, y], i) => { const a = k.dd?.[i] || [70 + i * 11.5, 12]; return [mix(a[0], x, .3), mix(a[1], y, .3)]; }); A('dedos', { d: k.dd.map(([x, y], i) => `M${72 + i * 11.5} 19L${f(x)} ${f(y)}`).join('') || 'M0 0' }); }
+  else if (acorde) { const c = Math.floor(p.troca) % 4, u = suave((p.troca % 1) * 5), de = ACORDES[(c + 3) % 4], para = ACORDES[c]; A('dedos', { d: para.map(([x, y], i) => `M${70 + i * 11.5} 19L${f(mix(de[i][0], x, u))} ${f(mix(de[i][1], y, u))}`).join('') }); }
   for (const [n, m, x, y, d, r, a] of [['E', -1, p.mex, p.mey, p.meb, p.mer, p.mea], ['D', 1, p.mdx, p.mdy, p.mdb, p.mdr, p.mda]]) {
     A('br' + n, { d: membro(m * 88, -4, x, y, d, m > 0 ? p.mdq : 0) }); A('ma' + n, { transform: `translate(${f(x)} ${f(y)}) rotate(${f(r)})` });
     const g = (w, l) => `M0 0L${f(Math.sin(w) * l)} ${f(-Math.cos(w) * l)}`, ab = .2 + .38 * a; A('ma' + n + 'f', { d: g(-ab, 15 + 9 * a) + g(.06, 17 + 10 * a) + g(ab + .1, 15 + 9 * a) + g(-m * -1.75 * -1, 12 + 9 * a) });
@@ -189,7 +190,7 @@ class PulgaMascote extends HTMLElement {
   tocar(bpm, inicio) { this.bpm = bpm; this.estado = 'tocando'; if (inicio != null) this.t0 = inicio; }
   liga() { if (!this.raf && this.isConnected) this.raf = requestAnimationFrame(() => this.passo()); }
   passo() {
-    this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3, o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4 }; let t = quieto ? .5 : a - this.t0;
+    this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3, o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde }; let t = quieto ? .5 : a - this.t0;
     let p = pose(this.e, t, o);
     if (this.e === 'parado' && this.getAttribute('seguir') !== 'nao' && !quieto) { this.ox += (this.alvo[0] - this.ox) * .14; this.oy += (this.alvo[1] - this.oy) * .14; const g = clamp(Math.hypot(...this.alvo) / 6); p.px = mix(p.px, this.ox, g); p.py = mix(p.py, this.oy, g); p.r += this.ox * .14; }
     const u = (a - this.tr) / .32; if (!quieto && this.de && u < 1) { const c = u - 1, s = 1 + 2.4 * c * c * c + 1.4 * c * c; for (const i in p) if (i !== 'troca') p[i] = mix(this.de[i], p[i], i === 'uke' || i[0] === 'l' ? suave(u) : s); }
