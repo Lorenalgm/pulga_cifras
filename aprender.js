@@ -1,6 +1,6 @@
 /* Aprender: o mapa é o braço do ukulele. Cada corda é um assunto, cada casa é uma parada, e qualquer parada abre em qualquer ordem.
    Parada praticada fica em dia por um tempo que cresce a cada volta (1, 2, 4, 8, 16, 30 dias). Depois pede uma revisão curta.
-   Só há exercícios próprios e melodias em domínio público. O som do microfone é analisado aqui e nunca é gravado nem enviado. */
+   Só há exercícios próprios e melodias em domínio público. O som do microfone é analisado aqui e nunca é enviado. Só é gravado quando a pessoa pede (ver Fita). */
 {
 const { esc, diag, fingers, au, buf, click, arrow, INK, S, save } = window.Pulga;
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -35,34 +35,36 @@ const MUS = {
 };
 const jam = (q, p, bpm, x = {}) => ({ t: 'jam', q: seq(q), p, bpm, ...x });
 const musica = (k, x = {}) => { const m = MUS[k]; return { t: 'jam', q: seq(m.q), p: m.p, bpm: m.bpm, m: m.m, n: m.t, de: m.de, ...x }; };
-const som = c => ({ t: 'som', c }), pulo = (a, b, s = 30) => ({ t: 'pulo', a, b, s }), teo = k => ({ t: 'teo', k }), ouv = (k, n) => ({ t: 'ouv', k, n }), dorme = (...r) => ({ t: 'dorme', r });
+const mao = k => ({ t: 'mao', k }), som = c => ({ t: 'som', c }), pulo = (a, b, s = 30) => ({ t: 'pulo', a, b, s }), teo = k => ({ t: 'teo', k }), ouv = (k, n) => ({ t: 'ouv', k, n }), dorme = (...r) => ({ t: 'dorme', r });
 /* c: corda, f: casa (1 e 2 são a fase 1; 3 e 4, a fase 2), usa: acordes necessários */
 const PAR = [
-  { id: 'a1', c: 'a', f: 1, n: 'C', d: 'Seu primeiro acorde', o: 'Fazer o acorde C e tocar junto com o tempo.', k: 'Fazer o C', usa: ['C'], s: [som('C'), jam('C:16', 'd-d-d-d-', 72), teo('acorde'), jam('C:16', 'd-d-d-d-', 96, { n: 'C mais rápido' })] },
+  { id: 'a1', c: 'a', f: 1, n: 'C', d: 'Seu primeiro acorde', o: 'Fazer o acorde C e tocar junto com o tempo.', k: 'Fazer o C', usa: ['C'], s: [mao('desce'), som('C'), jam('C:16', 'd-d-d-d-', 72), teo('acorde'), jam('C:16', 'd-d-d-d-', 96, { n: 'C mais rápido' })] },
   { id: 'a2', c: 'a', f: 2, n: 'Am', d: 'A primeira troca', o: 'Fazer o Am e trocar entre ele e o C sem parar.', k: 'Trocar entre C e Am', usa: ['C', 'Am'], s: [som('Am'), pulo('C', 'Am'), teo('menor'), jam('C:4 Am:4 C:4 Am:4', 'd-d-d-d-', 72)] },
   { id: 'a3', c: 'a', f: 3, n: 'G7', d: 'Ir e voltar para o C', o: 'Fazer o G7 e voltar para o C, a troca que termina muitas músicas.', k: 'Trocar entre C e G7', usa: ['C', 'G7'], s: [som('G7'), pulo('C', 'G7'), teo('tensao'), jam('C:4 G7:4 C:4 G7:4 C:4', 'd-d-d-d-', 66)] },
   { id: 'a4', c: 'a', f: 4, n: 'F', d: 'Fechar os 4 acordes', o: 'Fazer o F e tocar uma sequência com quatro acordes.', k: 'Tocar C, Am, F e G7 em sequência', usa: ['C', 'Am', 'F', 'G7'], s: [som('F'), pulo('Am', 'F'), teo('monte'), jam('C:4 Am:4 F:4 G7:4 C:4', 'd-d-d-d-', 66)] },
   { id: 'r1', c: 'r', f: 1, n: 'Pulso', d: 'Manter o tempo', o: 'Bater sempre no mesmo ritmo, até quando o som some.', k: 'Manter o pulso', usa: ['C'], s: [jam('C:16', 'd-d-d-d-', 76), teo('pulso'), dorme(4, 4, 8)] },
   { id: 'r2', c: 'r', f: 2, n: 'Pausa', d: 'Golpe e silêncio', o: 'Deixar tempos em silêncio sem perder a contagem.', k: 'Tocar com pausas', usa: ['C'], s: [jam('C:16', 'd---d---', 80, { n: 'Pausa no 2 e no 4' }), teo('grade'), jam('C:16', 'd-d---d-', 80, { n: 'Pausa só no 3' }), dorme(4, 8)] },
-  { id: 'r3', c: 'r', f: 3, n: 'Para cima', d: 'O golpe da volta', o: 'Usar também a subida da mão, entre um tempo e outro.', k: 'Tocar golpes para cima', usa: ['C', 'Am'], s: [jam('C:16', 'dudududu', 62, { n: 'Desce e sobe' }), teo('grade'), jam('C:8 Am:8', 'd-dud-du', 70, { n: 'Desce e sobe com pausas' })] },
+  { id: 'r3', c: 'r', f: 3, n: 'Para cima', d: 'O golpe da volta', o: 'Usar também a subida da mão, entre um tempo e outro.', k: 'Tocar golpes para cima', usa: ['C', 'Am'], s: [mao('sobe'), jam('C:16', 'dudududu', 62, { n: 'Desce e sobe' }), teo('grade'), jam('C:8 Am:8', 'd-dud-du', 70, { n: 'Desce e sobe com pausas' })] },
   { id: 'r4', c: 'r', f: 4, n: 'Balanço', d: 'Uma batida completa', o: 'Tocar uma batida muito usada no ukulele, com os quatro acordes.', k: 'Tocar a batida de balanço', usa: ['C', 'Am', 'F', 'G7'], s: [jam('C:16', 'd-du-udu', 60, { n: 'Balanço devagar' }), jam('C:16', 'd-du-udu', 84, { n: 'Balanço no ritmo' }), jam('C:4 Am:4 F:4 G7:4', 'd-du-udu', 66, { n: 'Balanço com 4 acordes' })] },
-  { id: 'o1', c: 'o', f: 1, n: 'C ou Am', d: 'Diferenciar pelo som', o: 'Ouvir um acorde e dizer se é C ou Am.', k: 'Diferenciar C e Am de ouvido', usa: [], s: [teo('menor'), ouv('cor', 5)] },
-  { id: 'o2', c: 'o', f: 2, n: 'Qual corda', d: 'Reconhecer as quatro', o: 'Ouvir uma corda solta e dizer qual foi.', k: 'Reconhecer as cordas soltas', usa: [], s: [teo('cordas'), ouv('corda', 6)] },
-  { id: 'o3', c: 'o', f: 3, n: 'É o final?', d: 'Ouvir se acabou', o: 'Perceber se a música terminou ou se ainda falta um acorde.', k: 'Perceber o final de uma música', usa: [], s: [teo('tensao'), ouv('casa', 6)] },
-  { id: 'o4', c: 'o', f: 4, n: 'Sequência', d: 'Tirar de ouvido', o: 'Ouvir quatro acordes e descobrir quais são.', k: 'Tirar uma sequência de ouvido', usa: [], s: [teo('monte'), ouv('seq', 3)] },
+  { id: 'o1', mic: ['C', 'Am'], c: 'o', f: 1, n: 'C ou Am', d: 'Diferenciar pelo som', o: 'Ouvir um acorde e dizer se é C ou Am.', k: 'Diferenciar C e Am de ouvido', usa: [], s: [teo('menor'), ouv('cor', 5)] },
+  { id: 'o2', c: 'o', f: 2, n: 'Qual corda', d: 'Reconhecer as quatro', o: 'Ouvir uma corda solta e dizer qual foi.', k: 'Reconhecer as cordas soltas', usa: [], s: [mao('puxa'), teo('cordas'), ouv('corda', 6)] },
+  { id: 'o3', mic: ['C', 'G7'], c: 'o', f: 3, n: 'É o final?', d: 'Ouvir se acabou', o: 'Perceber se a música terminou ou se ainda falta um acorde.', k: 'Perceber o final de uma música', usa: [], s: [teo('tensao'), ouv('casa', 6)] },
+  { id: 'o4', mic: ['C', 'Am', 'F', 'G7'], c: 'o', f: 4, n: 'Sequência', d: 'Tirar de ouvido', o: 'Ouvir quatro acordes e descobrir quais são.', k: 'Tirar uma sequência de ouvido', usa: [], s: [teo('monte'), ouv('seq', 3)] },
   { id: 'm1', c: 'm', f: 1, n: 'Frère Jacques', d: 'Só com o C', o: 'Tocar uma música inteira com um acorde só.', k: 'Tocar Frère Jacques', usa: ['C'], s: [musica('frere', { bpm: 76, lento: 1 }), musica('frere')] },
   { id: 'm2', c: 'm', f: 2, n: 'Pulo no quintal', d: 'Com C e Am', o: 'Tocar uma música com dois acordes, até sem olhar para eles.', k: 'Tocar Pulo no quintal', usa: ['C', 'Am'], s: [musica('quintal', { bpm: 66, lento: 1 }), pulo('C', 'Am'), musica('quintal'), musica('quintal', { cego: 1 })] },
   { id: 'm3', c: 'm', f: 3, n: 'Ode à alegria', d: 'Com C e G7', o: 'Acompanhar uma melodia de Beethoven com dois acordes.', k: 'Tocar Ode à alegria', usa: ['C', 'G7'], s: [musica('ode', { bpm: 62, lento: 1 }), pulo('C', 'G7'), musica('ode'), musica('ode', { cego: 1 })] },
   { id: 'm4', c: 'm', f: 4, n: 'Estrelinha', d: 'Com C, F e G7', o: 'Tocar uma música com três acordes e trocas rápidas.', k: 'Tocar Brilha, brilha, estrelinha', usa: ['C', 'F', 'G7'], s: [musica('estrela', { bpm: 54, lento: 1 }), pulo('C', 'F'), musica('estrela'), musica('estrela', { cego: 1 })] },
 ];
 const NTEO = { acorde: 'Ouvir as notas do C', menor: 'Comparar C e Am', tensao: 'Comparar G7 e C', monte: 'Montar uma sequência', pulso: 'Bater 8 vezes por igual', grade: 'Montar uma batida', cordas: 'Ouvir as quatro cordas' }, NOUV = { cor: 'Adivinhar: C ou Am?', corda: 'Adivinhar a corda', casa: 'Adivinhar: terminou?', seq: 'Descobrir a sequência', qual: 'Adivinhar o acorde' };
-const nomeE = s => s.t == 'som' ? `Aprender o ${s.c}` : s.t == 'pulo' ? `Trocar entre ${s.a} e ${s.b} por ${s.s} segundos` : s.t == 'teo' ? NTEO[s.k] : s.t == 'ouv' ? NOUV[s.k] : s.t == 'dorme' ? 'Manter o tempo no silêncio' : s.m ? `Tocar ${s.n}${s.lento ? ' devagar' : s.cego ? ' de memória' : ''}` : `Tocar: ${s.n || [...new Set(s.q.map(x => x[0]))].join(', ') + ' no tempo'}`;
+const NMAO = { desce: 'Passar o dedo nas cordas', sobe: 'Voltar com o dedo para cima', puxa: 'Tocar uma corda de cada vez' };
+const nomeE = s => s.t == 'mao' ? NMAO[s.k] : s.t == 'grava' ? 'Gravar você tocando' : s.t == 'som' ? `Aprender o ${s.c}` : s.t == 'pulo' ? `Trocar entre ${s.a} e ${s.b} por ${s.s} segundos` : s.t == 'teo' ? NTEO[s.k] : s.t == 'ouv' ? NOUV[s.k] : s.t == 'dorme' ? 'Manter o tempo no silêncio' : s.m ? `Tocar ${s.n}${s.lento ? ' devagar' : s.cego ? ' de memória' : ''}` : `Tocar: ${s.n || [...new Set(s.q.map(x => x[0]))].join(', ') + ' no tempo'}`;
 const par = id => PAR.find(p => p.id == id), corda = id => CORDAS.find(c => c.id == id);
 
 /* ---------- progresso ---------- */
 const LK = 'pulga-aprender-v1', DIA = 864e5, INT = [0, 1, 2, 4, 8, 16, 30];
-let G = { par: {}, dias: {}, meta: 3, rec: {}, modo: null, fone: false, dia: {}, hist: [], min: {} };
+let G = { par: {}, dias: {}, meta: 3, rec: {}, modo: null, fone: false, dia: {}, hist: [], min: {}, pausa: null };
 try { G = { ...G, ...JSON.parse(localStorage.getItem(LK)) }; } catch {}
+if (!G.v) { G.modo = null; G.v = 2; } /* versões antigas podiam trocar o modo sem avisar: pergunta de novo */
 const guarda = () => { try { localStorage.setItem(LK, JSON.stringify(G)); } catch {} };
 const chave = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const meiaNoite = (n = 0) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return +d; };
@@ -71,9 +73,11 @@ const estado = id => { const p = G.par[id]; return !p ? 'nova' : p.v > Date.now(
 function conclui(id, nota) {
   const p = G.par[id] || { l: 0, v: 0, n: 0 };
   if (p.v <= Date.now()) p.l = nota >= .5 ? Math.min(6, p.l + 1) : Math.max(1, p.l - 1);
-  p.v = Math.max(p.v, meiaNoite(INT[p.l])); p.n++; p.u = Date.now(); G.par[id] = p;
+  if (G.pausa?.id == id) G.pausa = null; p.v = Math.max(p.v, meiaNoite(INT[p.l])); p.n++; p.u = Date.now(); G.par[id] = p;
 }
 const marcaDia = () => { const k = chave(), novo = !G.dias[k]; G.dias[k] = (G.dias[k] || 0) + 1; guarda(); return novo; };
+/* ofensiva: dias tocados em sequência. Um dia de descanso a cada 7 não quebra; hoje só conta depois de tocar */
+const ofensiva = () => { let n = 0, i = G.dias[chave()] ? 0 : -1, falha = 99; const tem = k => G.dias[chave(new Date(meiaNoite(k) + 432e5))]; for (; ; i--, falha++) { if (tem(i)) n++; else if (n && falha >= 6 && tem(i - 1)) falha = 0; else if (!n && i == -1 && tem(-2)) falha = 0; else return n; } };
 const semana = (w = 0) => { const d = new Date(meiaNoite()), s = (d.getDay() + 6) % 7; return [0, 1, 2, 3, 4, 5, 6].map(i => { const x = new Date(d); x.setDate(d.getDate() - s + i + w * 7); return { k: chave(x), hoje: i == s && !w, on: !!G.dias[chave(x)] }; }); };
 const sabe = () => { const s = new Set(['C']); PAR.forEach(p => G.par[p.id] && p.usa.forEach(c => s.add(c))); return s; };
 function sugere() {
@@ -89,9 +93,9 @@ const melhor = k => Math.max(0, ...(G.rec[k] || []).map(x => x[1]));
 
 /* ---------- som ---------- */
 const T = () => { const c = window.Pulga.ctx; return c ? c.currentTime - (c.outputLatency || 0) : 0; };
-let soando = [];
+let soando = [], soaAte = 0;
 function nota(m, t = 0, v = .55, cala) {
-  const c = au(), n = c.createBufferSource(), g = c.createGain(); t = Math.max(t, c.currentTime);
+  const c = au(), n = c.createBufferSource(), g = c.createGain(); t = Math.max(t, c.currentTime); soaAte = Math.max(soaAte, t + 1);
   n.buffer = buf(m); g.gain.value = v; n.connect(g).connect(window.Pulga.out); n.start(t);
   if (cala) g.gain.setTargetAtTime(0, t + cala, .05);
   soando.push(g); if (soando.length > 40) soando = soando.slice(-24); return g;
@@ -125,7 +129,7 @@ const Mic = {
     const t = c.currentTime, antes = this.h.filter(x => t - x[0] < .11 && t - x[0] > .02), piso = antes.length ? Math.min(...antes.map(x => x[1])) : 1; this.h.push([t, e]); if (this.h.length > 24) this.h.shift();
     if (e > .01 && e > piso * 1.6 + .004 && t - this.ut > .13) {
       this.ut = t; const ev = { t: t - .012 }; this.ouvintes.forEach(f => f('toque', ev));
-      setTimeout(() => { if (!this.on || this.ut != t && this.ut - t < .16) return; ev.v = this.vetor(); this.ouvintes.forEach(f => f('acorde', ev)); }, 185);
+      setTimeout(() => { if (!this.on || this.ut != t && this.ut - t < .16) return; ev.v = this.vetor(); ev.f = altura(this.w, c.sampleRate); this.ouvintes.forEach(f => f('acorde', ev)); }, 185);
     }
   },
   vetor() {
@@ -145,7 +149,14 @@ function altura(w, sr) {
   let L = a; while (L <= b && d[L] > .18) L++; if (L > b) return 0; while (L < b && d[L + 1] < d[L]) L++;
   const p = d[L - 1], q = d[L], r = d[L + 1]; return sr / (L + (p - r) / (2 * (p - 2 * q + r) || 1));
 }
-window.PulgaTeste = { Mic, confere, altura, F, MUS, PAR };
+/* o que a pessoa tocou no ukulele, ignorando o que a própria pulga acabou de tocar */
+const limpo = e => !(surdo() && e.t < soaAte), acordeDe = v => { const o = confere(v, 'C').r[0]; return o[1] > .6 ? o[0] : null; };
+const ouveAcorde = (f, v = vez) => escuta((k, e) => { if (v == vez && k == 'acorde' && limpo(e)) { const c = acordeDe(e.v); if (c && c != 'solta') f(c); } }) || fica('ouvindo');
+const ouveNota = (f, v = vez) => escuta((k, e) => { if (v == vez && k == 'acorde' && limpo(e) && e.f) f(Math.round(69 + 12 * Math.log2(e.f / 440))); }) || fica('ouvindo');
+/* mãos livres: depois de um instante de silêncio, um acorde aperta o botão principal */
+let arma = 0; const agora = () => window.Pulga.ctx?.currentTime || 0;
+Mic.ouvintes.add((k, e) => { if (A.hidden || G.modo != 'mic') return; if (k == 'toque') { if (e.t < arma) arma = e.t + 1.1; else e.livre = 1; return; } if (e.livre && e.t >= arma && limpo(e) && acordeDe(e.v)) $('.pe .go', A)?.click(); });
+window.PulgaTeste = { molde, MOLDES, get soaAte() { return soaAte; }, Mic, confere, altura, F, MUS, PAR };
 
 /* ---------- desenhos ---------- */
 /* a cabeça é o ícone que pula nas telas; o corpo inteiro (mascote.js) explica, escuta e reage */
@@ -158,12 +169,32 @@ const BX = f => 34 + (f - .5) * 142, BY = s => 196 - s * 52, esp = x => S.g.left
 function braco(el, f, on) {
   if (!$('.bc', el)) {
     el.innerHTML = `<svg class="bc" viewBox="0 0 640 236" role="img"><rect width="640" height="236" rx="20" fill="${INK}"/>${[1, 2, 3, 4].map(i => `<path d="M${esp(34 + i * 142)} 0V236" stroke="#a57b4f" stroke-width="5"/><text x="${esp(BX(i))}" y="229" text-anchor="middle" font-size="14" font-weight="700" fill="#c4b2cd">${i}</text>`).join('')}<rect x="${esp(22) - 7}" width="14" height="236" fill="#fff3d6"/>${[0, 1, 2, 3].map(s => `<g class="cd" data-s="${s}"><rect x="0" y="${BY(s) - 24}" width="640" height="48" fill="transparent"/><path d="M0 ${BY(s)}H640" stroke="#fff" stroke-width="${[3.5, 5, 4.5, 3][s]}"/></g>`).join('')}${[1, 2, 3].map(n => `<g class="dd" data-n="${n}"><path d="M-17 15l-11 10 7 8M17 15l11 10-7 8" stroke="#ff9ec0" stroke-width="4" fill="none" stroke-linecap="round"/><circle r="22" fill="#ff3d7f" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Bowlby One" font-size="22" fill="#fff">${n}</text></g>`).join('')}</svg>`;
-    $('.bc', el).addEventListener('pointerdown', e => { const g = e.target.closest('.cd'); if (g && el._f) { const s = +g.dataset.s; nota(SOLTA[s] + el._f[s]); vibra(el, s); el._on?.(s); } });
+    const bc = $('.bc', el), cy = e => { const r = bc.getBoundingClientRect(); return (e.clientY - r.top) / r.height * 236; }; let y0 = null, n = 0, fim = 0;
+    const corda1 = s => { nota(SOLTA[s] + el._f[s]); vibra(el, s); if (performance.now() > fim) n = 0; fim = performance.now() + 220; if (++n == 2) el._rasp?.(); };
+    bc.addEventListener('pointerdown', e => { y0 = cy(e); try { bc.setPointerCapture(e.pointerId); } catch {} const s = [0, 1, 2, 3].find(s => Math.abs(BY(s) - y0) < 25); if (s != null && el._f) { corda1(s); el._on?.(s); } });
+    bc.addEventListener('pointermove', e => { if (y0 == null) return; const y = cy(e); [0, 1, 2, 3].forEach(s => { if ((y0 < BY(s)) != (y < BY(s))) corda1(s); }); y0 = y; }); ['pointerup', 'pointercancel'].forEach(k => bc.addEventListener(k, () => y0 = null));
   }
   el._f = f; if (on) el._on = on; const d = fingers(f);
   $$('.dd', el).forEach(g => { const o = d.find(x => x.n == +g.dataset.n); g.style.opacity = o ? 1 : 0; if (o) g.style.transform = `translate(${esp(BX(o.f))}px,${BY(o.s)}px)`; });
 }
 const vibra = (el, s) => $$(s == null ? '.cd path' : `.cd[data-s="${s}"] path`, el).forEach((p, i) => calmo() || p.animate([{ transform: 'translateY(4px)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 150, iterations: 2, delay: i * 12 }));
+
+/* ---------- gravações ----------
+   Só quando a pessoa pede. O áudio fica no IndexedDB deste navegador: não é enviado a lugar nenhum. */
+const GRAVA = jam('C:4 Am:4 C:4 Am:4', 'd-d-d-d-', 72, { n: 'Gravando você' });
+const Fita = {
+  l: [],
+  db() { return new Promise((ok, no) => { const q = indexedDB.open('pulga', 1); q.onupgradeneeded = () => q.result.createObjectStore('som', { keyPath: 'id', autoIncrement: true }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); },
+  async faz(m, f) { const d = await this.db(); try { return await new Promise((ok, no) => { const q = f(d.transaction('som', m).objectStore('som')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); } finally { d.close(); } },
+  async le() { try { this.l = await this.faz('readonly', o => o.getAll()); } catch { this.l = []; } return this.l; },
+  async guarda(x) { try { await this.faz('readwrite', o => o.add(x)); await this.le(); for (const y of this.l.slice(1, -4)) await this.faz('readwrite', o => o.delete(y.id)); await this.le(); return true; } catch { return false; } },
+  async limpa() { try { await this.faz('readwrite', o => o.clear()); } catch {} this.l = []; },
+  /* a primeira vez depois da aula C e Am; depois, a cada 4 aulas */
+  hora() { return G.modo == 'mic' && !!window.MediaRecorder && !!G.par.a2 && (!this.l.length || feitas() - this.l.at(-1).nf >= 4 || (Date.now() - this.l.at(-1).t) > 14 * DIA); },
+};
+let tocador = null;
+const ouveFita = (id, b) => { const x = Fita.l.find(y => y.id == id); if (tocador) { tocador.pause(); const o = tocador._b; tocador = null; if (o) o.textContent = 'Ouvir'; if (o == b) return; } if (!x) return; const u = URL.createObjectURL(x.som), a = new Audio(u); a._b = b; tocador = a; b.textContent = 'Parar'; a.onended = () => { b.textContent = 'Ouvir'; URL.revokeObjectURL(u); if (tocador == a) tocador = null; }; a.play().catch(() => b.textContent = 'Ouvir'); };
+const antesDepois = () => { const l = Fita.l; if (!l.length) return ''; const c = (x, t) => `<div class="fx1"><strong>${t}</strong><span>${x.dia.slice(8)}/${x.dia.slice(5, 7)}, ${x.nota}% no tempo</span><button class="b" data-fita="${x.id}">Ouvir</button></div>`; return `<div class="fitas">${c(l[0], l.length > 1 ? 'Antes' : 'Seu começo')}${l.length > 1 ? c(l.at(-1), 'Agora') : ''}</div>`; };
 
 /* ---------- página ---------- */
 const P = document.createElement('main'); P.id = 'aprender'; P.hidden = true; $('#study').after(P);
@@ -175,45 +206,34 @@ const desafios = () => { const d = G.dia[chave()]; return [
   ['dorme', 'Pulga dorminhoca', melhor('dorme') ? `Recorde: acordou a pulga ${melhor('dorme')} vezes seguidas` : 'O som some. Volte no tempo certo para acordar a pulga.', '#9cc4ff'],
   ['ouvido', 'De ouvido', melhor('ouvido') ? `Recorde: ${melhor('ouvido')} acertos seguidos` : 'A pulga toca um acorde e você diz qual é. Vai até o primeiro erro.', '#b5e66b'],
   ['cego', 'De memória', 'Toque uma música inteira sem ver os acordes.', '#ffb27a']]; };
-/* cada tela tem um assunto só: aprender (a próxima parada), paradas (o mapa), desafios e progresso */
+/* o painel: a próxima aula, a ofensiva, o caminho e a evolução. Só os desafios livres têm tela própria */
 let vista = 'aprender';
-const topo = x => `<header class="w top"><a class="logo" href="#inicio" aria-label="Pulga, início"><span class="nm" aria-hidden="true"><b>P</b><span class="lu"><i><img src="favicon.svg" alt=""></i><svg viewBox="0 0 100 62"><path d="M0 0H25V24Q25 40 50 40T75 24V0H100V26Q100 62 50 62T0 26Z"/></svg></span><b>lga</b></span></a>${x == 'aprender' ? '<a href="#progresso">Meu progresso</a>' : '<a href="#aprender">Aprender</a>'}<a href="#musicas" class="mn">Músicas</a></header>`;
-const pagina = () => ({ aprender: inicio, paradas: mapa, desafios: listaD, progresso })[vista](), feitas = () => PAR.filter(p => G.par[p.id]).length;
-const rodape = '<footer><div class="w"><p>Seu progresso fica salvo neste navegador. O som do microfone não é gravado nem enviado.</p></div></footer>';
-const proxima = () => { const { due, nova } = sugere(); return due || nova || sorteia(PAR); };
+const topo = () => `<header class="w top"><a class="logo" href="#inicio" aria-label="Pulga, início"><span class="nm" aria-hidden="true"><b>P</b><span class="lu"><i><img src="favicon.svg" alt=""></i><svg viewBox="0 0 100 62"><path d="M0 0H25V24Q25 40 50 40T75 24V0H100V26Q100 62 50 62T0 26Z"/></svg></span><b>lga</b></span></a>${vista == 'desafios' ? '<a href="#aprender">Aprender</a>' : ''}<a href="#musicas" class="mn">Músicas</a><button class="b" data-x="afinar">Afinar</button></header>`;
+const pagina = () => vista == 'desafios' ? listaD() : painel(), feitas = () => PAR.filter(p => G.par[p.id]).length;
 /* dorme se a pessoa sumiu por 3 dias ou mais; tocar nele acorda */
-const humor = (nf, due) => { const u = Math.max(0, ...PAR.map(p => G.par[p.id]?.u || 0)); return !nf ? 'oi' : Date.now() - u > 3 * DIA ? 'dormindo' : due ? 'falando' : 'parado'; };
-function inicio() {
-  const p = proxima(), nf = feitas(), rev = !!G.par[p.id];
-  P.innerHTML = `${topo('aprender')}<section class="um"><div class="w"><div><p class="rot">${rev ? 'Revisão curta' : nf ? `Parada ${nf + 1} de ${PAR.length}` : 'Nível iniciante'}</p><h1>${esc(p.k)}</h1><p class="sub">${nf ? esc(p.o) : 'Para quem nunca tocou. O primeiro acorde usa um dedo só.'}</p><button class="b go" data-go="${p.id}">${rev ? 'Revisar' : 'Começar'}</button></div><button class="pu" data-x="acorda" tabindex="-1" aria-hidden="true"><pulga-mascote estado="${humor(nf, estado(p.id) == 'due')}" ${S.g.left ? 'canhoto' : ''}></pulga-mascote></button></div><div class="crd" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
-<nav class="w ats" aria-label="Mais opções"><a href="#paradas">Escolher outra parada</a><a href="#desafios">Desafios rápidos</a><button data-x="afinar">Afinar o ukulele</button></nav>`;
+const humor = (nf, rev) => { const u = Math.max(0, ...PAR.map(p => G.par[p.id]?.u || 0)); return !nf ? 'oi' : Date.now() - u > 3 * DIA ? 'dormindo' : G.dias[chave()] ? 'tocando' : rev ? 'falando' : 'parado'; };
+const proxima = () => { const { due, nova } = sugere(); return G.pausa && par(G.pausa.id) || due || nova || PAR[0]; };
+function painel() {
+  const p = proxima(), nf = feitas(), rev = !!G.par[p.id], pa = G.pausa, of = ofensiva(), hoje = !!G.dias[chave()], ser = (t, k) => G.hist.filter(x => x[1] == t && (!k || x[2] == k)).map(x => [x[0], x[3]]), gs = [];
+  [...new Set(G.hist.filter(x => x[1] == 'pulo').map(x => x[2]))].slice(-2).forEach(k => gs.push(graf('Troca ' + k, ' por minuto', ser('pulo', k)))); if (ser('tempo').length) gs.push(graf('No tempo', '%', ser('tempo'))); if (ser('ouvido').length) gs.push(graf('De ouvido', '%', ser('ouvido')));
+  const dias = Object.keys(G.dias).length, min = Math.round(Object.values(G.min).reduce((a, b) => a + b, 0)), hj = chave();
+  P.innerHTML = `${topo()}
+<section class="w pn"><div class="au"><p class="rot">${pa ? `Você parou na etapa ${pa.i + 1} de ${pa.s.length}` : rev ? 'Hora de revisar' : nf ? 'Próxima aula' : 'Para quem nunca tocou'}</p><h1>${esc(p.k)}</h1><p class="sub">${esc(p.o)}</p>
+<div class="fx"><button class="b go" data-go="${p.id}">${pa ? 'Continuar aula' : rev ? 'Iniciar revisão' : 'Iniciar aula'}</button></div>
+<div class="com"><span>Tocar com</span><div class="sg" role="group" aria-label="Tocar com">${[['mic', 'Ukulele'], ['tela', 'Tela']].map(([m, n]) => `<button class="b ${G.modo == m || m == 'mic' && G.modo == 'so' ? 'on' : ''}" data-modo="${m}" aria-pressed="${G.modo == m}">${n}</button>`).join('')}</div></div></div>
+<div class="of"><button class="pu" data-x="acorda" aria-label="Cutucar a Pulga">${mascote(humor(nf, rev))}</button><div class="ofn"><div><strong>${of}</strong><span>${of == 1 ? 'dia' : 'dias'} de ofensiva</span></div></div><div class="sem" role="img" aria-label="Dias tocados nesta semana">${semana().map((d, i) => `<span class="${d.on ? 'on' : ''} ${d.hoje ? 'hj' : ''}">${arrow(d.on ? 'd' : '-')}<b>${DS[i]}</b></span>`).join('')}</div><p>${hoje ? 'Hoje já conta.' : of ? `Toque hoje para chegar a ${of + 1}. Um dia de descanso por semana não quebra.` : 'Termine uma aula para começar.'}</p></div></section>
+<section class="mapa" id="paradas" aria-label="Seu caminho"><div class="w nv"><h2>Nível iniciante</h2><p>${nf} de ${PAR.length} aulas</p></div><div class="nk">${CORDAS.map((c, i) => `<div class="cx" style="--c:${c.bg};--w:${[3, 4.5, 5, 3.5][i]}px"><h3>${c.n}</h3>${PAR.filter(x => x.c == c.id).map(x => { const e = estado(x.id); return `<button class="pr ${e}" data-p="${x.id}" aria-label="${esc(x.n)}: ${esc(x.d)}. ${{ nova: 'Nova', ok: 'Já praticada', due: 'Hora de revisar' }[e]}">${x.id == p.id ? `<i class="aq">${pulga()}</i>` : ''}<b>${esc(x.n)}</b>${e == 'due' ? '<small>Revisar</small>' : ''}</button>`; }).join('')}</div>`).join('')}</div></section>
+${dias ? `<section class="w evo" id="progresso"><h2>Sua evolução</h2>${Fita.l.length || G.modo == 'mic' && G.par.a2 ? `<div class="gf ant"><h3>Antes e depois</h3>${antesDepois() || '<p>Grave C e Am agora. Daqui a algumas aulas, grave de novo e compare.</p>'}${G.modo == 'mic' && window.MediaRecorder ? `<button class="b" data-x="grava">${Fita.l.length ? 'Gravar de novo' : 'Gravar meu começo'}</button>` : ''}</div>` : ''}<div class="gfs">${gs.join('')}<div class="gf"><h3>Prática</h3><p>${dias} ${dias == 1 ? 'dia' : 'dias'}${min ? ` e ${min} min` : ''}</p><div class="cal" role="img" aria-label="Dias tocados nas últimas 4 semanas">${[-3, -2, -1, 0].flatMap(w => semana(w)).map(d => `<i class="${d.on ? 'on' : ''} ${d.hoje ? 'hj' : ''} ${d.k > hj ? 'fu' : ''}">${+d.k.slice(8)}</i>`).join('')}</div></div></div></section>` : ''}
+<a class="dz" href="#desafios" style="--c:#ffe14d"><span class="w"><strong>Desafios</strong><span>${G.dia[hj] ? 'O de hoje está feito. Veja os outros.' : 'O desafio de hoje leva 2 minutos.'}</span></span></a>
+<footer><div class="w aj"><button data-x="canhoto" aria-pressed="${!!S.g.left}">Canhoto: ${S.g.left ? 'ligado' : 'desligado'}</button><button data-x="agenda">Lembrar na agenda</button><button data-x="zerar">Apagar meu progresso</button><p>O progresso fica neste navegador. O som só é gravado quando você pede e nunca sai daqui.</p></div></footer>
+<dialog class="agd"><form method="dialog"><h2>Lembrar na agenda</h2><p>Escolha os dias e a hora. O arquivo abre na agenda do seu celular ou computador.</p><div class="dsm">${DS.map((d, i) => `<label><input type="checkbox" value="${'MO TU WE TH FR SA SU'.split(' ')[i]}" checked>${d}</label>`).join('')}</div><label>Hora<input type="time" value="19:00" required></label><div class="fx"><button class="b go" value="ok">Baixar lembrete</button><button class="b" value="">Cancelar</button></div></form></dialog>`;
 }
-function mapa() {
-  const prox = proxima();
-  P.innerHTML = `${topo()}<section class="w cab"><h1>Paradas</h1><p>Cada corda é um assunto. Escolha qualquer uma.</p></section>
-<section class="mapa" aria-label="Paradas"><div class="nk">${CORDAS.map((c, i) => `<div class="cx" style="--c:${c.bg};--w:${[3, 4.5, 5, 3.5][i]}px"><h3>${c.n}</h3>${PAR.filter(p => p.c == c.id).map(p => { const e = estado(p.id); return `<button class="pr ${e}" data-p="${p.id}" aria-label="${esc(p.n)}: ${esc(p.d)}. ${{ nova: 'Nova', ok: 'Já praticada', due: 'Hora de revisar' }[e]}">${p.id == prox.id ? `<i class="aq">${pulga()}</i>` : ''}<b>${esc(p.n)}</b>${e == 'due' ? '<small>Revisar</small>' : ''}</button>`; }).join('')}</div>`).join('')}</div>
-<p class="w leg"><span class="lg nova">Nova</span><span class="lg ok">Já praticada</span></p></section>`;
+function listaD() { P.innerHTML = `${topo()}<section class="w cab dsf"><h1>Desafios</h1>${mascote('pulando')}</section><section class="desf">${desafios().map(([k, n, d, c]) => `<button class="dz" data-d="${k}" style="--c:${c}"><span class="w"><strong>${n}</strong><span>${d}</span></span></button>`).join('')}</section>`; }
+/* evolução: uma série por gráfico, com o valor de agora e o do começo escritos */
+function graf(t, un, v) {
+  const u = v.slice(-12), topoY = un == '%' ? 100 : Math.max(...v.map(x => x[1]), 1), z = v.at(-1)[1], dt = k => k.slice(8) + '/' + k.slice(5, 7);
+  return `<div class="gf"><h3>${esc(t)}</h3><p><strong>${z}</strong>${un}${v.length > 1 ? `, começou em ${v[0][1]}` : ''}</p>${v.length < 2 ? '<p>Na próxima vez, a comparação aparece aqui.</p></div>' : `<div class="bs" role="img" aria-label="${esc(t)}: ${u.map(x => x[1]).join(', ')}">${u.map(x => `<span tabindex="0" data-t="${dt(x[0])}: ${x[1]}${un}"><i style="height:${Math.max(3, x[1] / topoY * 100)}%"></i></span>`).join('')}</div></div>`}`;
 }
-function listaD() { P.innerHTML = `${topo()}<section class="w cab"><h1>Desafios</h1></section><section class="desf">${desafios().map(([k, n, d, c]) => `<button class="dz" data-d="${k}" style="--c:${c}"><span class="w"><strong>${n}</strong><span>${d}</span></span></button>`).join('')}</section>`; }
-/* evolução: uma série por gráfico, com o primeiro, o atual e o melhor valor escritos */
-function graf(t, un, v, expl) {
-  const u = v.slice(-12), mx = Math.max(...v.map(x => x[1]), 1), topoY = un ? 100 : mx, a = v[0][1], z = v.at(-1)[1], dt = k => k.slice(8) + '/' + k.slice(5, 7);
-  return `<div class="gf"><h3>${esc(t)}</h3><p>${v.length < 2 ? `${z}${un} na primeira vez.` : `Começou em ${a}${un}. Agora: <strong>${z}${un}</strong>. Melhor: ${Math.max(...v.map(x => x[1]))}${un}.`}</p><div class="bs" role="img" aria-label="${esc(t)}: ${u.map(x => x[1] + un).join(', ')}">${u.map(x => `<span tabindex="0" data-t="${dt(x[0])}: ${x[1]}${un}"><i style="height:${Math.max(3, x[1] / topoY * 100)}%"></i></span>`).join('')}</div><small>${expl}</small></div>`;
-}
-function progresso() {
-  const nf = feitas(), h = G.hist, gs = [], ser = (t, k) => h.filter(x => x[1] == t && (!k || x[2] == k)).map(x => [x[0], x[3]]); [...new Set(h.filter(x => x[1] == 'pulo').map(x => x[2]))].forEach(k => gs.push(graf('Troca ' + k, '', ser('pulo', k), 'Trocas por minuto. Com 30, já cabe em uma música lenta.')));
-  const te = ser('tempo'), ou = ser('ouvido'); if (te.length) gs.push(graf('No tempo', '%', te, 'Golpes no tempo certo em cada exercício ou música.')); if (ou.length) gs.push(graf('De ouvido', '%', ou, 'Acertos em cada rodada de escuta.'));
-  const dias = Object.keys(G.dias).length, min = Math.round(Object.values(G.min).reduce((a, b) => a + b, 0)), cal = [-4, -3, -2, -1, 0].flatMap(semana), hj = chave(), sec = (id, t, res, x) => `<details class="dt" data-id="${id}"><summary><span class="w"><strong>${t}</strong><span>${res}</span></span></summary><div class="w">${x}</div></details>`;
-  P.innerHTML = `${topo('progresso')}
-<section class="w pgt"><h1>${nf} de ${PAR.length} paradas</h1><div class="b16" aria-hidden="true">${PAR.map((p, i) => `<i class="${i < nf ? 'on' : ''}"></i>`).join('')}</div><p>Nível iniciante. ${nf ? `${dias} ${dias == 1 ? 'dia tocado' : 'dias tocados'}${min ? ` e ${min} ${min == 1 ? 'minuto' : 'minutos'} de prática` : ''}.` : 'Seu progresso aparece aqui depois da primeira parada.'}</p></section>
-${sec('ass', 'Assuntos', 'O que já viu e o que falta', `<div class="sbs">${CORDAS.map(c => `<div style="--c:${c.bg}"><h3>${c.n}</h3>${PAR.filter(p => p.c == c.id).map(p => { const e = estado(p.id); return `<button class="${e}" data-p="${p.id}"><span>${esc(p.k)}</span>${e == 'due' ? '<small>Hora de revisar</small>' : ''}</button>`; }).join('')}</div>`).join('')}</div>`)}
-${sec('evo', 'Evolução', 'Trocas, tempo e ouvido', gs.length ? `<div class="gfs">${gs.join('')}</div>` : '<p>Os gráficos aparecem depois do seu primeiro exercício.</p>')}
-${sec('cal', 'Calendário', 'Dias tocados, meta e lembrete', `<div class="pra"><div class="cal" role="img" aria-label="Dias tocados nas últimas 5 semanas">${DS.map(d => `<b>${d}</b>`).join('')}${cal.map(d => `<i class="${d.on ? 'on' : ''} ${d.hoje ? 'hj' : ''} ${d.k > hj ? 'fu' : ''}">${+d.k.slice(8)}</i>`).join('')}</div><div class="fx"><label class="b sel">Meta <select data-x="meta" aria-label="Dias por semana">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${n == G.meta ? 'selected' : ''}>${n} ${n > 1 ? 'dias' : 'dia'} por semana</option>`).join('')}</select></label><button class="b" data-x="agenda">Lembrar na agenda</button></div></div>`)}
-${sec('aju', 'Ajustes', 'Canhoto e apagar progresso', `<div class="fx"><button class="b ${S.g.left ? 'on' : ''}" data-x="canhoto" aria-pressed="${!!S.g.left}">Canhoto</button><button class="b" data-x="zerar">Apagar meu progresso</button></div>`)}
-${rodape}<dialog class="agd"><form method="dialog"><h2>Lembrar na agenda</h2><p>Escolha os dias e a hora. O arquivo abre na agenda do seu celular ou computador.</p><div class="dsm">${DS.map((d, i) => `<label><input type="checkbox" value="${'MO TU WE TH FR SA SU'.split(' ')[i]}" ${[0, 2, 4].includes(i) ? 'checked' : ''}>${d}</label>`).join('')}</div><label>Hora<input type="time" value="19:00" required></label><div class="fx"><button class="b go" value="ok">Baixar lembrete</button><button class="b" value="">Cancelar</button></div></form></dialog>`;
-  abertas.forEach(id => { const d = $(`.dt[data-id="${id}"]`, P); if (d) d.open = true; }); $$('.dt', P).forEach(d => d.ontoggle = () => d.open ? abertas.add(d.dataset.id) : abertas.delete(d.dataset.id));
-}
-const abertas = new Set();
 function agenda(d) {
   const dias = $$('input:checked', d).map(i => i.value), h = $('[type=time]', d).value.replace(':', ''); if (!dias.length || !h) return;
   /* o primeiro evento precisa cair em um dos dias escolhidos */
@@ -222,14 +242,13 @@ function agenda(d) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/calendar' })); a.download = 'pulga.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
 }
 P.onclick = e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.go) return comeca(d.go); if (d.p) return abre(d.p); if (d.d) return desafio(d.d);
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.fita) return ouveFita(d.fita, b); if (d.x == 'grava') return gravar();
+  if (d.go) return comeca(d.go); if (d.modo) { G.modo = d.modo; guarda(); pagina(); return $(`[data-modo="${d.modo}"]`, P).focus(); } if (d.p) return abre(d.p); if (d.d) return desafio(d.d);
   if (d.x == 'acorda') { const m = b.firstElementChild; m.estado = 'parado'; return m.reagir('susto'); }
   if (d.x == 'afinar') afinador(); else if (d.x == 'agenda') $('.agd', P).showModal();
   else if (d.x == 'canhoto') { S.g.left = !S.g.left; save('g'); pagina(); $('[data-x=canhoto]', P).focus(); }
-  else if (d.x == 'zerar') { if (!d.ok) { d.ok = 1; b.textContent = 'Toque de novo para apagar tudo'; return; } G = { ...G, par: {}, dias: {}, rec: {}, dia: {}, hist: [], min: {} }; guarda(); pagina(); scrollTo({ top: 0 }); }
+  else if (d.x == 'zerar') { if (!d.ok) { d.ok = 1; b.textContent = 'Toque de novo para apagar tudo'; return; } Fita.limpa(); G = { ...G, par: {}, dias: {}, rec: {}, dia: {}, hist: [], min: {}, pausa: null }; guarda(); pagina(); scrollTo({ top: 0 }); }
 };
-P.addEventListener('change', e => { if (e.target.dataset.x == 'meta') { G.meta = +e.target.value; guarda(); pagina(); $('[data-x=meta]', P).focus(); } });
 P.addEventListener('close', e => { if (e.target.returnValue == 'ok') agenda(e.target); }, true);
 
 /* ---------- motor da lição ---------- */
@@ -239,44 +258,61 @@ const noFim = f => fora.push(f);
 const escuta = f => { Mic.ouvintes.add(f); noFim(() => Mic.ouvintes.delete(f)); };
 function golpe(f) { /* tocar na tela ou apertar espaço */
   const pd = e => { if (e.target.closest('button,select,a,.bc')) return; e.preventDefault(); f(T()); }, kd = e => { if (e.code == 'Space' && !e.repeat && !e.target.closest('button:not(.pad)')) { e.preventDefault(); f(T()); } };
-  const c = $('.palco', A); c.addEventListener('pointerdown', pd); addEventListener('keydown', kd); noFim(() => { c.removeEventListener('pointerdown', pd); removeEventListener('keydown', kd); });
+  const c = $('.palco', A); c.addEventListener('pointerdown', pd); addEventListener('keydown', kd); golpeOn++; noFim(() => { golpeOn--; c.removeEventListener('pointerdown', pd); removeEventListener('keydown', kd); });
 }
 const quadro = f => { let r = requestAnimationFrame(function g() { f(); r = requestAnimationFrame(g); }); noFim(() => cancelAnimationFrame(r)); };
-const MODOS = { mic: 'Microfone', tela: 'Tocar na tela', so: 'Só acompanhar' };
-function abreAula(o) { if (A.hidden) volta = document.activeElement; limpa(); L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez, ...o }; A.style.setProperty('--bg', o.bg || '#ffc629'); A.style.setProperty('--sh', o.sh || '#f7a90c'); A.hidden = false; $('#home').inert = P.inert = true; document.body.style.overflow = 'hidden'; if (!G.modo) return comoTocar(passo); if (G.modo == 'mic') Mic.liga().then(k => { if (!k) { G.modo = 'tela'; guarda(); } passo(); }); else passo(); }
-function fecha() { limpa(); if (L?.fez) { const k0 = chave(); G.min[k0] = (G.min[k0] || 0) + Math.min(40, (Date.now() - L.t0) / 6e4); guarda(); } Mic.desliga(); A.hidden = true; A.innerHTML = ''; L = null; $('#home').inert = P.inert = false; document.body.style.overflow = ''; const y = scrollY, k = volta?.dataset?.p; if (P.hidden) return; pagina(); scrollTo({ top: y, behavior: 'instant' }); (k && ($(`.pr[data-p="${k}"]`, P) || $(`[data-p="${k}"]`, P)) || $('.go', P))?.focus({ preventScroll: true }); }
+const MODOS = { mic: 'Ukulele', tela: 'Tela', so: 'Sem microfone' }, tecl = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+const LET = { C: 'c', Am: 'a', F: 'f', G7: 'g' }, kb = t => `<kbd>${t.toUpperCase()}</kbd>`;
+const cordasT = cs => cs.map(c => `<button class="pdc" data-c="${c}" data-tecla="${LET[c]}" style="--c:${COR[c]}">${c}${kb(LET[c])}</button>`).join('');
+/* a tela do celular não apaga no meio da aula */
+let vela = null;
+const acesa = async () => { if (vela || !navigator.wakeLock) return; try { const v = await navigator.wakeLock.request('screen'); if (A.hidden) return v.release(); vela = v; v.onrelease = () => { if (vela == v) vela = null; }; } catch {} };
+function abreAula(o) { if (A.hidden) volta = document.activeElement; limpa(); L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez, ...o }; A.style.setProperty('--bg', o.bg || '#ffc629'); A.style.setProperty('--sh', o.sh || '#f7a90c'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden'; if (!G.modo) return comoTocar(passo); if (G.modo == 'mic') Mic.liga().then(k => { if (L) k ? passo() : semMic(passo); }); else passo(); }
+function fecha() { limpa(); if (L?.fez) { const k0 = chave(); G.min[k0] = (G.min[k0] || 0) + Math.min(40, (Date.now() - L.t0) / 6e4); guarda(); } Mic.desliga(); A.hidden = true; A.innerHTML = ''; L = null; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = false; vela?.release().catch(() => {}); vela = null; document.body.style.overflow = ''; const y = scrollY, k = volta?.dataset?.p; if (P.hidden) return; pagina(); scrollTo({ top: y, behavior: 'instant' }); (k && ($(`.pr[data-p="${k}"]`, P) || $(`[data-p="${k}"]`, P)) || $('.go', P))?.focus({ preventScroll: true }); }
 function moldura(rot, tit, sub, corpo, pe = '', cena = CENA[rot] || 'falando') {
   if (L.s?.length > 1 && rot && L.i < L.s.length) rot = `Etapa ${L.i + 1} de ${L.s.length}: ${rot.toLowerCase()}`;
-  A.innerHTML = `<div class="ph0"><div class="prog" role="img" aria-label="Etapa ${L.i + 1} de ${L.s?.length || 1}">${(L.s || []).map((_, i) => `<i class="${i < L.i ? 'on' : i == L.i ? 'at' : ''}"></i>`).join('')}</div>${G.modo ? `<button class="b" data-z="modo">${MODOS[G.modo]}</button>` : ''}<button class="b" data-z="fecha">Fechar</button></div><div class="palco"><div class="tt ${cena ? 'com' : ''}">${cena ? mascote(cena) : ''}<div><p class="rot">${rot}</p><h2 tabindex="-1">${tit}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div><div class="cp">${corpo}</div></div><div class="pe">${pe}</div>`;
+  A.innerHTML = `<div class="ph0"><div class="prog" role="img" aria-label="Etapa ${L.i + 1} de ${L.s?.length || 1}">${(L.s || []).map((_, i) => `<i class="${i < L.i ? 'on' : i == L.i ? 'at' : ''}"></i>`).join('')}</div>${G.modo ? `<button class="b" data-z="modo">${MODOS[G.modo]}</button>` : ''}<button class="b" data-z="fecha">Fechar</button></div><div class="palco"><div class="tt ${cena ? 'com' : ''}">${cena ? mascote(cena) : ''}<div><p class="rot">${rot}</p><h2 tabindex="-1">${tit}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div><div class="cp">${corpo}</div></div><div class="pe">${pe}</div>`; dicaPe();
   $('.tt h2', A).focus({ preventScroll: true });
 }
-const pe = h => { $('.pe', A).innerHTML = h; };
+const dicaPe = () => { arma = agora() + 1.1; if (G.modo == 'mic' && Mic.on && $('.pe .go', A)) $('.pe', A).insertAdjacentHTML('beforeend', '<p class="dica">ou toque qualquer acorde</p>'); };
+const pe = h => { $('.pe', A).innerHTML = h; dicaPe(); };
+/* teclado: cada botão mostra a sua tecla; Enter ou espaço apertam o principal */
+addEventListener('keydown', e => {
+  if (A.hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), b = $$('[data-tecla]', A).find(x => x.dataset.tecla == k);
+  if (b) { e.preventDefault(); return b._bate ? b._bate() : b.click(); }
+  if ((k == 'enter' || k == ' ' && !golpeOn) && !e.target.closest('button,input,select')) { const g = $('.pe .go', A); if (g) { e.preventDefault(); g.click(); } }
+});
+let golpeOn = 0;
 A.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z == 'fecha') fecha(); else if (b.dataset.z == 'modo') { limpa(); comoTocar(passo); } });
 addEventListener('keydown', e => { if (e.key == 'Escape' && !A.hidden) fecha(); });
-function comoTocar(ok) {
-  if (!G.modo) {
-    moldura('', 'Está com o ukulele?', '', '<div class="modos"><button data-m="mic"><strong>Sim</strong><span>A Pulga ouve você pelo microfone.</span></button><button data-m="tela"><strong>Agora não</strong><span>Toco na tela.</span></button></div><p class="av" role="status"></p>', '', 'oi');
-    $('.modos', A).onclick = async e => { const b = e.target.closest('button'); if (!b) return; au(); let m = b.dataset.m; if (m == 'mic') { $('.av', A).textContent = 'Libere o microfone na janela do navegador.'; if (!await Mic.liga()) m = 'so'; } if (!L) return Mic.desliga(); G.modo = m; guarda(); ok(); }; return;
-  }
-  moldura('', 'Como você vai tocar?', 'Dá para trocar a qualquer momento, no alto da tela.', `<div class="modos"><button data-m="mic"><strong>Com o microfone</strong><span>Estou com o ukulele. A Pulga ouve e responde.</span></button><button data-m="so"><strong>Só acompanhar</strong><span>Estou com o ukulele, mas sem microfone. Eu digo como foi.</span></button><button data-m="tela"><strong>Tocando na tela</strong><span>Estou sem o ukulele agora. Uso o dedo ou a barra de espaço.</span></button></div><label class="fone"><input type="checkbox" ${G.fone ? 'checked' : ''}> Estou de fone. Com ele, a Pulga toca a melodia junto sem confundir o microfone.</label><p class="av" role="status"></p>`, '', 'oi');
-  $('.fone input', A).onchange = e => { G.fone = e.target.checked; guarda(); };
-  $('.modos', A).onclick = async e => { const b = e.target.closest('button'); if (!b) return; au(); if (b.dataset.m == 'mic') { $('.av', A).textContent = 'Libere o microfone na janela do navegador.'; if (!await Mic.liga()) { $('.av', A).textContent = 'O microfone não abriu. Libere nas permissões do navegador ou escolha outro jeito.'; return; } } else Mic.desliga(); G.modo = b.dataset.m; guarda(); ok(); };
+function semMic(ok) {
+  moldura('', 'O microfone não abriu', 'Clique no ícone ao lado do endereço do site e libere o microfone.', '<div class="modos"><button data-m="de"><strong>Tentar de novo</strong></button><button data-m="so"><strong>Seguir com o ukulele, sem microfone</strong><span>A Pulga toca junto e você diz como foi.</span></button><button data-m="tela"><strong>Tocar na tela</strong></button></div>', '', 'errou');
+  $('.modos', A).onclick = async e => { const m = e.target.closest('button')?.dataset.m; if (!m) return; if (m == 'de') { if (await Mic.liga() && L) ok(); return; } G.modo = m; guarda(); ok(); };
 }
-function passo() { if (!L) return; limpa(); const s = L.s[L.i]; if (!s) return fim(); ETAPA[s.t](s, n => { if (!L) return; if (n != null) { L.nt.push(n); L.fez = true; } L.i++; passo(); }); }
+function comoTocar(ok) {
+  moldura('', 'Tocar com o quê?', '', `<div class="modos"><button data-m="mic"><strong>Meu ukulele</strong><span>A Pulga ouve pelo microfone. Você não precisa clicar em nada.</span></button><button data-m="tela"><strong>Tela</strong><span>${tecl() ? 'Use as teclas ou o mouse.' : 'Use os dedos.'}</span></button></div>${G.modo ? `<label class="fone"><input type="checkbox" ${G.fone ? 'checked' : ''}> Estou de fone. Assim a Pulga também toca a melodia.</label>` : ''}`, '', 'oi');
+  const f = $('.fone input', A); if (f) f.onchange = e => { G.fone = e.target.checked; guarda(); };
+  $('.modos', A).onclick = async e => { const b = e.target.closest('button'); if (!b) return; au(); G.modo = b.dataset.m; guarda(); if (G.modo == 'mic') { if (!await Mic.liga()) return L && semMic(ok); } else Mic.desliga(); if (L) ok(); };
+}
+function passo() { if (!L) return; limpa(); const s = L.s[L.i]; if (!s) return fim(); if (L.id && L.i) { G.pausa = { id: L.id, i: L.i, s: L.s, nt: L.nt }; guarda(); } ETAPA[s.t](s, n => { if (!L) return; if (n != null) { L.nt.push(n); L.fez = true; } L.i++; passo(); }); }
 function fim() {
   const n = L.nt.length ? L.nt.reduce((a, b) => a + b, 0) / L.nt.length : 1; if (L.id) conclui(L.id, n); const novo = marcaDia(), p = L.id && par(L.id), d = p && Math.round((G.par[p.id].v - meiaNoite()) / DIA); if (L.fim) return L.fim(n);
-  const { due, nova } = sugere(), x = due && due.id != L.id ? due : nova;
-  moldura('', p ? 'Parada concluída' : 'Feito', p ? `Você praticou: ${esc(p.k[0].toLowerCase() + p.k.slice(1))}. ${d > 1 ? `Volte em ${d} dias` : 'Volte amanhã'} para uma revisão curta.` : '', `<div class="festa">${mascote('comemorando')}</div>`, `${x ? `<button class="b go" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}<button class="b" data-z="fecha">Parar por hoje</button>`, '');
-  if (!surdo()) toca(F.C); const b = $('[data-q]', A); if (b) b.onclick = () => comeca(b.dataset.q);
+  const { due, nova } = sugere(), x = due && due.id != L.id ? due : nova, minu = Math.round((Date.now() - L.t0) / 6e4), pausa = G.modo != 'tela' && minu >= 10 ? `<p class="ret">Você tocou ${minu} minutos. Se a ponta dos dedos doer, descanse e volte amanhã.</p>` : '';
+  moldura('', p ? 'Aula concluída' : 'Feito', p ? `Você praticou: ${esc(p.k[0].toLowerCase() + p.k.slice(1))}. ${d > 1 ? `Volte em ${d} dias` : 'Volte amanhã'} para uma revisão curta.` : '', `<div class="festa">${mascote('comemorando')}</div>${pausa}`, `${Fita.hora() ? `<button class="b go" data-gr>${Fita.l.length ? 'Gravar e comparar com o começo' : 'Gravar meu começo'}</button>${x ? `<button class="b" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}` : x ? `<button class="b go" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}<button class="b" data-z="fecha">Parar por hoje</button>`, '');
+  if (!surdo()) toca(F.C); const b = $('[data-q]', A); if (b) b.onclick = () => comeca(b.dataset.q); const gr = $('[data-gr]', A); if (gr) gr.onclick = gravar;
 }
 /* capa da parada: o objetivo, as etapas e o caminho para rever só uma delas */
-const comeca = id => abre(id, true);
+/* revisão intercalada: alternar assuntos em vez de repetir um só */
+const mistura = (id, l) => { const o = PAR.filter(p => p.id != id && G.par[p.id]).flatMap(p => p.s.filter(x => x.t == 'pulo' || x.t == 'ouv' || x.t == 'jam' && !x.m)); if (!o.length) return l; const k = Math.ceil(l.length / 2); return [...l.slice(0, k), { ...sorteia(o), mix: 1 }, ...l.slice(k)]; };
+const comeca = id => G.modo || !par(id).mic ? abre(id, true) : (abreVazio(), comoTocar(() => abre(id, true)));
+const abreVazio = () => { volta = document.activeElement; L = { i: 0, nt: [], t0: Date.now() }; A.style.setProperty('--bg', '#ffc629'); A.style.setProperty('--sh', '#f7a90c'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden'; };
 function abre(id, direto) {
-  au(); if (L) limpa(); const p = par(id), c = corda(p.c), e = estado(id), s = sabe(), falta = G.par[id] ? [] : p.usa.filter(x => !s.has(x) && !p.s.some(y => y.t == 'som' && y.c == x)), todas = [...falta.map(som), ...p.s], curta = p.s.filter(x => x.t != 'teo' && x.t != 'som');
-  if (A.hidden) volta = document.activeElement; L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez }; A.style.setProperty('--bg', c.bg); A.style.setProperty('--sh', c.sh); A.hidden = false; $('#home').inert = P.inert = true; document.body.style.overflow = 'hidden';
+  au(); if (L) limpa(); const p = par(id), c = corda(p.c), e = estado(id), s = sabe(), falta = G.par[id] ? [] : (G.modo == 'mic' && p.mic || p.usa).filter(x => !s.has(x) && !p.s.some(y => y.t == 'som' && y.c == x)), cor0 = { bg: c.bg, sh: c.sh }, todas = [...falta.map(som), ...p.s], curta0 = p.s.filter(x => x.t != 'teo' && x.t != 'som' && x.t != 'mao'), curta = e == 'due' ? mistura(id, curta0) : curta0;
+  if (A.hidden) volta = document.activeElement; L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez }; A.style.setProperty('--bg', c.bg); A.style.setProperty('--sh', c.sh); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden';
+  if (direto && G.pausa?.id == id) { const q = G.pausa; return abreAula({ id, s: q.s, i: q.i, nt: q.nt, ...cor0 }); }
   if (direto) return abreAula({ id, s: e == 'nova' ? todas : curta, bg: c.bg, sh: c.sh });
   const dd = e == 'ok' && Math.max(1, Math.round((G.par[id].v - meiaNoite()) / DIA)), cor = { bg: c.bg, sh: c.sh };
-  moldura(c.n, esc(p.n), `Objetivo: ${esc(p.o[0].toLowerCase() + p.o.slice(1))}`, `<ol class="ets">${todas.map((x, i) => `<li><button data-e="${i}"><b>${i + 1}</b><span>${esc(nomeE(x))}</span></button></li>`).join('')}</ol><p class="ret">${falta.length ? `Você ainda não viu ${falta.join(' e ')}. A parada ensina antes.` : e == 'ok' ? `Em dia. A próxima revisão é ${dd > 1 ? `em ${dd} dias` : 'amanhã'}. Toque em uma etapa para rever só ela.` : e == 'due' ? 'Está na hora de uma revisão curta.' : 'Leva uns 5 minutos.'}</p>`, `<button class="b go" data-ini>${e == 'nova' ? 'Começar' : 'Revisar'}</button>${e == 'nova' ? '<button class="b" data-ja>Já sei isso</button>' : '<button class="b" data-td>Fazer tudo de novo</button>'}`);
+  moldura(c.n, esc(p.n), `Objetivo: ${esc(p.o[0].toLowerCase() + p.o.slice(1))}`, `<ol class="ets">${todas.map((x, i) => `<li><button data-e="${i}"><b>${i + 1}</b><span>${esc(nomeE(x))}</span></button></li>`).join('')}</ol><p class="ret">${falta.length ? `Você ainda não viu ${falta.join(' e ')}. A aula ensina antes.` : e == 'ok' ? `Em dia. A próxima revisão é ${dd > 1 ? `em ${dd} dias` : 'amanhã'}. Toque em uma etapa para rever só ela.` : e == 'due' ? 'Está na hora de uma revisão curta.' : 'Leva uns 5 minutos.'}</p>`, `<button class="b go" data-ini>${e == 'nova' ? 'Começar' : 'Revisar'}</button>${e == 'nova' ? '<button class="b" data-ja>Já sei isso</button>' : '<button class="b" data-td>Fazer tudo de novo</button>'}`);
   $('.prog', A).innerHTML = ''; $('[data-z=modo]', A)?.remove();
   $('[data-ini]', A).onclick = () => abreAula({ id, s: e == 'nova' ? todas : curta, ...cor }); const td = $('[data-td]', A), ja = $('[data-ja]', A); if (td) td.onclick = () => abreAula({ id, s: todas, ...cor });
   if (ja) ja.onclick = () => { G.par[id] = { l: 3, v: meiaNoite(INT[3]), n: 0, u: Date.now() }; guarda(); fecha(); };
@@ -284,7 +320,34 @@ function abre(id, direto) {
 }
 
 /* ---------- etapas ---------- */
+/* a mão que toca, vista por quem está de frente: a corda de cima é a mais perto do rosto */
+const MAO = {
+  desce: { t: 'Passe o dedo por todas as cordas', s: 'De cima para baixo, em um movimento só. Isso é uma batida, a seta para baixo.', p: ['Mão fechada e solta, com o indicador apontando para as cordas.', 'Desça roçando a unha nas quatro cordas. Não puxe nem bata.', 'O movimento vem do pulso. O braço quase não mexe.'], m: 'Faça três batidas para baixo.' },
+  sobe: { t: 'Volte com o dedo para cima', s: 'É a seta para cima. A mão já desceu, agora ela só volta.', p: ['Use a ponta macia do mesmo dedo, não a unha.', 'Roce de leve. Não faz mal pegar só duas ou três cordas.', 'A mão fica indo e voltando, sem parar.'], m: 'Desça e suba três vezes.' },
+  puxa: { t: 'Toque uma corda de cada vez', s: 'Isso não é batida. Aqui o dedo puxa uma corda só.', p: ['Encoste a ponta do polegar na corda.', 'Empurre de leve até ela escapar e soar.', 'Pule para a corda seguinte.'], m: 'Toque três cordas, uma por vez.' },
+};
+const maoS = k => `<svg class="ms" viewBox="0 0 560 330" role="img" aria-label="${MAO[k].t}"><rect x="-20" y="-20" width="330" height="370" rx="120" fill="#b4501f"/><rect x="-20" y="-6" width="314" height="342" rx="108" fill="#e07b34"/><circle cx="190" cy="165" r="86" fill="#fff3d6"/><circle cx="190" cy="165" r="72" fill="${INK}"/><rect x="262" y="82" width="320" height="166" fill="${INK}"/>${[330, 420, 510].map(x => `<rect x="${x}" y="82" width="5" height="166" fill="#a57b4f"/>`).join('')}${[0, 1, 2, 3].map(i => `<path class="ch" d="M0 ${105 + i * 40}H560" stroke="#fff" stroke-width="${[3.5, 5, 4.5, 3][i]}"/>`).join('')}<text x="548" y="70" text-anchor="end">perto do rosto</text><text x="548" y="278" text-anchor="end">perto do chão</text><g class="mm"><path d="M-150 40Q-90 8-44 6" stroke="#d11c60" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M-58-30Q-20-48 14-30Q34-10 24 22Q8 48-28 46Q-62 40-66 6Z" fill="#ff3d7f"/><path d="M-50 20q22 10 44 4M-46 33q18 8 34 4" stroke="#d11c60" stroke-width="5" fill="none" stroke-linecap="round"/>${k == 'puxa' ? '<path d="M4 6Q34 14 52 30" stroke="#ff3d7f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M45 20q9 3 13 12" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" fill="none"/>' : `<path d="M12-10Q44-6 58 16" stroke="#ff3d7f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${k == 'desce' ? 'M60 13q4 6 3 13' : 'M52 8q-2 6 1 12'}" stroke="#fff3dc" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-8-20Q16-24 30-8" stroke="#d11c60" stroke-width="15" fill="none" stroke-linecap="round"/>`}</g><path class="st" d="${k == 'sobe' ? 'M80 262V76M56 104l24-30 24 30' : k == 'desce' ? 'M80 76V262M56 234l24 30 24-30' : ''}" stroke="#fff3dc" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ETAPA = {
+  mao({ k }, ok) {
+    const M = MAO[k], mic = G.modo == 'mic', yc = i => 105 + i * 40; let n = 0, i1 = 0;
+    moldura('Entenda', M.t, M.s, `<div class="maoc"><div class="mv1">${maoS(k)}</div><ol class="pas">${M.p.map((x, i) => `<li><b>${i + 1}</b>${x}</li>`).join('')}</ol></div><div class="placar gr8" aria-hidden="true"><i></i><i></i><i></i></div><p class="ret" role="status">${mic ? M.m : tecl() ? 'Passe o mouse apertado pelas cordas do desenho, três vezes, ou use a tecla espaço.' : 'Passe o dedo nas cordas do desenho, três vezes.'}</p>`); const feito = seguir(ok), g = $('.mm', A), sv = $('.ms', A), v = vez;
+    const bal = i => calmo() || $$('.ch', A)[i]?.animate([{ transform: 'translateY(4px)' }, { transform: 'translateY(-3px)' }, { transform: 'none' }], { duration: 130, iterations: 2 });
+    const conta = () => { if (n > 2) return; $$('.placar i', A)[n++].className = 'ok'; if (n == 3) { $('.ret', A).textContent = 'É assim mesmo.'; feito(); } };
+    /* a mão mostra o movimento sem parar; o som só toca fora do microfone */
+    const p0 = -52, y0 = 64, y1 = 250; g.style.transform = `translate(${150 + p0}px,${k == 'sobe' ? y1 : y0}px)`;
+    const passa = () => { if (v != vez) return; const X = 150 + p0, tr = y => `translate(${X}px,${y}px)`; if (k == 'puxa') { const s = i1++ % 4, y = yc(s) - 34; if (!calmo()) g.animate([{ transform: tr(y - 6) }, { transform: tr(y), offset: .5 }, { transform: tr(y + 14), offset: .62 }, { transform: tr(y + 4) }], { duration: 900, fill: 'forwards' }); setTimeout(() => v == vez && bal(s), 520); return setTimeout(passa, 1150); }
+      const de = k == 'sobe' ? y1 : y0, at = k == 'sobe' ? y0 : y1; if (!calmo()) g.animate([{ transform: tr(de) }, { transform: tr(at), offset: .3 }, { transform: tr(at), offset: .5 }, { transform: tr(de) }], { duration: 1900, easing: 'ease-in-out' }); (k == 'sobe' ? [3, 2, 1, 0] : [0, 1, 2, 3]).forEach((s, i) => setTimeout(() => v == vez && bal(s), 200 + i * 80)); setTimeout(passa, 2300); };
+    passa();
+    if (mic) return void escuta((x, e) => { if (x == 'acorde' && limpo(e) && (k == 'puxa' ? e.f : acordeDe(e.v))) conta(); });
+    let y = null, c = 0; const yy = e => { const b = sv.getBoundingClientRect(); return (e.clientY - b.top) / b.height * 330; }, toc = s => { nota(SOLTA[s]); bal(s); c++; if (k == 'puxa' || c == 3) conta(); };
+    sv.onpointerdown = e => { y = yy(e); c = 0; try { sv.setPointerCapture(e.pointerId); } catch {} if (k == 'puxa') { const s = [0, 1, 2, 3].find(s => Math.abs(yc(s) - y) < 20); if (s != null) toc(s); y = null; } };
+    sv.onpointermove = e => { if (y == null) return; const q = yy(e); [0, 1, 2, 3].forEach(s => { if ((y < yc(s)) != (q < yc(s))) toc(s); }); y = q; }; sv.onpointerup = sv.onpointercancel = () => y = null;
+    golpe(() => { if (k == 'puxa') nota(SOLTA[n % 4]); else toca(F.solta, 0, k == 'sobe'); conta(); });
+  },
+
+  /* gravar a mesma levada de tempos em tempos: 16 golpes, C e Am */
+  grava(s, ok) { ETAPA.jam({ ...GRAVA, grava: 1 }, ok); },
+
   /* um acorde, até soar limpo quatro vezes */
   som({ c }, ok) {
     let n = 0; const mic = G.modo == 'mic';
@@ -302,27 +365,32 @@ const ETAPA = {
     const temE = [...s.p].some((g, i) => i % 2 && g != '-'), vis = temE ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 2, 4, 6];
     const golpes = () => { const l = []; for (let b = 0; b < bt; b += .5) { const g = s.p[(b * 2) % 8]; if (g != '-') l.push({ b, g, c: ac(b).c, i: (b * 2) % 8 }); } return l; };
     const total = golpes().length, FALA = { ok: 'Isso', cedo: 'Cedo', tarde: 'Tarde', qs: temE ? 'Outro' : 'Outro som', nao: 'Faltou' }, oque = cs.length > 1 || s.cego ? 'o acorde da vez' : `o ${cs[0]}`;
-    const sub = G.modo == 'so' ? `Toque ${oque} junto com a Pulga.` : G.modo == 'tela' ? 'Toque na tela ou aperte espaço quando a pulga cair em uma seta.' : `Toque ${oque} quando a pulga cair em uma seta.`;
+    const sub = G.modo == 'so' ? `Toque ${oque} junto com a Pulga.` : G.modo == 'tela' ? `${tecl() ? 'Aperte a tecla do acorde' : 'Toque no botão do acorde'} quando a pulga cair em uma seta.` : s.grava ? 'Toque no ukulele quando a pulga cair em uma seta. São 13 segundos, e o som fica só neste navegador.' : `Toque ${oque} quando a pulga cair em uma seta.`;
     moldura('Toque', (s.n || (cs.length > 1 ? cs.join(', ') : `${cs[0]} no tempo`)) + (s.cego ? ', de memória' : ''), sub, `<div class="duo jm"><div class="br"></div><div class="lado"><span class="gr"></span><span class="nx"></span></div></div><div class="pista ${temE ? '' : 'q4'}"><i class="sal">${pulga()}</i>${vis.map(i => `<span class="pad ${s.p[i] == '-' ? 'vz' : ''}" data-i="${i}">${arrow(s.p[i])}<b>${i % 2 ? 'e' : i / 2 + 1}</b><em></em></span>`).join('')}</div>${cs.length > 1 ? `<div class="fita" aria-hidden="true">${ev.map(x => `<i style="--n:${x.b};--c:${s.cego ? '#fff' : COR[x.c]}">${s.cego ? '' : x.c}</i>`).join('')}</div>` : ''}${conta ? '<div class="placar" aria-hidden="true"></div>' : ''}`);
     const br = $('.br', A), gr = $('.gr', A), pads = $$('.pad', A), pad = i => pads.find(p => +p.dataset.i == i), sal = $('.sal', A), fita = $$('.fita i', A), plac = $('.placar', A);
     const cara = (x, esc0) => { gr.textContent = esc0 ? '?' : x.c; gr.style.setProperty('--c', esc0 ? '#fff' : COR[x.c]); braco(br, esc0 ? F.solta : F[x.c]); };
     const limpaPads = () => pads.forEach(p => { p.classList.remove('ok', 'cedo', 'tarde', 'qs', 'nao', 'at'); $('em', p).textContent = ''; });
     const zera = () => { limpaPads(); cara(ev[0], false); $('.nx', A).textContent = ''; sal.style.left = ''; if (plac) { let g = -1; plac.innerHTML = golpes().map(p => { const n = Math.floor(p.b / 4), sp = n != g && g >= 0 ? '<u></u>' : ''; g = n; return sp + '<i></i>'; }).join(''); } fita.forEach((f, i) => { f.classList.toggle('on', !i); if (s.cego) { f.textContent = ''; f.style.setProperty('--c', '#fff'); } }); };
     const comeco = () => { zera(); fica('parado'); pe(`<button class="b go" data-g>Começar</button><button class="b" data-ex>Ver exemplo</button><button class="b" data-pl>Pular</button>`); $('[data-g]', A).onclick = () => roda(); $('[data-ex]', A).onclick = () => roda(true); $('[data-pl]', A).onclick = () => ok(null); };
-    comeco();
+    let fita0 = null, guardando = false; comeco();
     async function roda(ex) {
       const c = au(); await c.resume(); limpa(); zera(); const mic = G.modo == 'mic' && !ex, fimB = ex ? Math.min(4, bt) : bt, z = 60 / bpm, t0 = c.currentTime + .15 + 4 * z, passos = golpes().filter(p => p.b < fimB), dif = [], pts = $$('i', plac || A.appendChild(document.createElement('s')));
       let lat = mic ? G.lat ?? .06 : 0, ag = -4, mi = 0, mt = 0, bar = -1, at = -9, ult = -9, ne = -1, acabou = false; if (!plac) $('#aula>s')?.remove();
       pe(`<p class="ao" role="status">${ex ? 'Exemplo: só olhe e ouça' : 'Prepare a mão'}</p><button class="b" data-pa>Parar</button>`); $('[data-pa]', A).onclick = () => { limpa(); comeco(); };
       cs.forEach(k => notas(F[k]).forEach(buf));
       guia1()?.tocar(bpm, performance.now() / 1e3 + t0 - c.currentTime);
+      if (s.grava && mic) { try { const mr = new MediaRecorder(Mic.st), ps = []; mr.ondataavailable = e => e.data.size && ps.push(e.data); const tm = setTimeout(() => mr.start(), Math.max(0, (t0 - c.currentTime - .25) * 1e3)); fita0 = () => new Promise(ok => { if (mr.state == 'inactive') return ok(null); mr.onstop = () => ok(new Blob(ps, { type: mr.mimeType })); mr.stop(); }); noFim(() => { clearTimeout(tm); setTimeout(() => { if (mr.state != 'inactive' && !guardando) mr.stop(); }, 50); }); } catch { fita0 = null; } }
       const guia = ex || G.modo == 'so', mudo = surdo() && !ex;
       const iv = setInterval(() => { const h = c.currentTime + .15; while (t0 + ag * z < h && ag < fimB) { const t = t0 + ag * z; if (Number.isInteger(ag)) (mudo ? tique : click)(t, ag % 4 == 0); if (ag >= 0 && guia) { const g = s.p[(ag * 2) % 8]; if (g != '-') toca(F[ac(ag).c], t, g == 'u', .8); } ag += .5; } while (s.m && !mudo && mi < s.m.length && mt < fimB && t0 + mt * z < h) { nota(s.m[mi][0] + 12, t0 + mt * z, .42, s.m[mi][1] * z * .95); mt += s.m[mi++][1]; } }, 25); noFim(() => clearInterval(iv));
       const pinta = p => { if (Math.floor(p.b / 4) != bar) return; const e = pad(p.i); e.classList.remove('ok', 'cedo', 'tarde', 'qs', 'nao'); e.classList.add(p.k); $('em', e).textContent = FALA[p.k]; };
       const marca = (p, k) => { p.k = k; pinta(p); const i = pts[passos.indexOf(p)]; if (i) i.className = k; if (k == 'ok' && !calmo()) pad(p.i).animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], 220); };
       const vao = temE ? z / 2 : z, justo = Math.min(.2, vao * .3 + .02), largo = Math.min(.36, vao * .47), julga = d => Math.abs(d) <= justo ? 'ok' : d < 0 ? 'cedo' : 'tarde';
       const bate = t => { const x = (t - t0) / z; let m = null; passos.forEach(p => { if (!p.t && (p.k == null || p.k == 'nao') && (!m || Math.abs(p.b - x + lat / z) < Math.abs(m.b - x + lat / z))) m = p; }); if (!m) return null; const cru = t - t0 - m.b * z; if (Math.abs(cru - lat) > largo) return null; m.t = 1; m.cru = cru; dif.push(cru); if (mic && dif.length > 2) { const o = dif.slice(-9).sort((x, y) => x - y); lat = Math.max(0, Math.min(.25, o[o.length >> 1])); } marca(m, julga(cru - lat)); return m; };
-      if (conta && !ex) { if (G.modo == 'tela') golpe(t => { const b = Math.max(0, (t - t0) / z), x = ac(Math.min(bt - .01, b + .12)); toca(F[x.c], 0, temE && Math.round(b * 2) % 2); vibra(br); bate(t); }); else escuta((k, e) => { if (k == 'toque') { e.p = bate(e.t); vibra(br); } else if (e.p && !confere(e.v, e.p.c, .03).ok) { e.p.som = 1; marca(e.p, 'qs'); } }); }
+      if (conta && !ex) { if (G.modo == 'tela') {
+        let mao = cs[0]; const soa = (c, som1 = true) => { mao = c; const t = T(), b = (t - t0) / z; if (som1) toca(F[c], 0, temE && Math.round(b * 2) % 2); vibra(br); const m = bate(t); if (m && m.c != c) { m.som = 1; marca(m, 'qs'); } };
+        $('.pe', A).insertAdjacentHTML('afterbegin', cordasT(cs)); $$('.pdc', A).forEach(b => { b._bate = () => { soa(b.dataset.c); if (!calmo()) b.animate([{ transform: 'scale(.93)' }, { transform: 'none' }], 120); }; b.onpointerdown = e => { e.preventDefault(); b._bate(); }; });
+        br._rasp = () => soa(mao, false); noFim(() => br._rasp = null); golpe(() => soa(mao));
+      } else escuta((k, e) => { if (k == 'toque') { e.p = bate(e.t); vibra(br); } else if (e.p && !confere(e.v, e.p.c, .03).ok) { e.p.som = 1; marca(e.p, 'qs'); } }); }
       quadro(() => {
         const b = (T() - t0) / z; if (b >= fimB + .6) { if (!acabou) { acabou = true; const v = vez; setTimeout(() => v == vez && (ex ? (limpa(), comeco(), $('[data-g]', A).focus()) : fimJam()), 250); } return; }
         if (b < 0) { const q = Math.ceil(-b); if (q != at) { at = q; gr.textContent = q; gr.style.setProperty('--c', '#fff'); if (!calmo()) gr.animate([{ transform: 'scale(1.2)' }, { transform: 'none' }], 200); } return; }
@@ -332,14 +400,15 @@ const ETAPA = {
         if (conta && !ex) passos.forEach(p => { if (!p.k && (b - p.b) * z - lat > largo) marca(p, 'nao'); });
         const x = ac(Math.min(bt - .01, b)), e = ev.indexOf(x); if (e != ne) { ne = e; const y = ev[e + 1]; cara(x, s.cego && e > 0 && !ex); $('.nx', A).innerHTML = y && !s.cego ? `depois <b>${y.c}</b>` : ''; if (fita.length) { fita.forEach((f, i) => { f.classList.toggle('on', i == e); if (s.cego && i < e) { f.style.setProperty('--c', COR[ev[i].c]); f.textContent = ev[i].c; } }); const fi = $('.fita', A); fi.scrollTo({ left: fita[e].offsetLeft - fi.clientWidth / 3, behavior: calmo() ? 'auto' : 'smooth' }); } }
       });
-      function fimJam() {
-        limpa(); fica('parado'); const rep = (t, go) => `<button class="b ${go ? 'go' : ''}" data-r="${t}">${t < 0 ? 'Mais devagar' : 'De novo'}</button>`;
+      async function fimJam() {
+        guardando = !!fita0; limpa(); fica('parado'); const rep = (t, go) => `<button class="b ${go ? 'go' : ''}" data-r="${t}">${t < 0 ? 'Mais devagar' : 'De novo'}</button>`;
         const liga = () => $$('[data-r]', A).forEach(b => b.onclick = () => { bpm = Math.max(40, bpm + +b.dataset.r); roda(); });
         if (!conta) { pe(`<p class="ao">Como foi?</p>${[[.3, 'Travei'], [.7, 'Quase'], [1, 'Saiu bem']].map(([v, n]) => `<button class="b" data-n="${v}">${n}</button>`).join('')}${rep(0)}`); $$('[data-n]', A).forEach(b => b.onclick = () => ok(+b.dataset.n)); liga(); return; }
         /* o atraso do microfone só fica claro no fim: os golpes do começo são julgados de novo com ele */
         if (mic && dif.length > 3) { G.lat = lat; guarda(); passos.forEach(p => { if (p.t && !p.som) marca(p, julga(p.cru - lat)); }); }
         passos.forEach(p => p.k || marca(p, 'nao')); const q = k => passos.filter(p => p.k == k).length, n = q('ok'), pior = ['nao', 'cedo', 'tarde', 'qs'].sort((x, y) => q(y) - q(x))[0], nota0 = (n + .5 * (q('cedo') + q('tarde') + q('qs'))) / passos.length;
-        const dica = n == passos.length ? 'Todos no tempo.' : { nao: G.modo == 'mic' ? 'Os que faltaram não foram ouvidos. Toque mais perto do microfone, em todas as setas.' : 'Faltou tocar em algumas setas.', cedo: 'A maioria dos erros saiu cedo. Espere a pulga cair.', tarde: 'A maioria dos erros saiu tarde. Siga o tique, sem esperar o quadro acender.', qs: 'O tempo foi bem, mas o acorde soou diferente. Confira o dedo e a afinação.' }[pior], bom = nota0 >= .6; reage(bom ? 'comemorando' : 'errou');
+        const dica = n == passos.length ? 'Todos no tempo.' : { nao: G.modo == 'mic' ? 'Os que faltaram não foram ouvidos. Toque mais perto do microfone, em todas as setas.' : 'Faltou tocar em algumas setas.', cedo: 'A maioria dos erros saiu cedo. Espere a pulga cair.', tarde: 'A maioria dos erros saiu tarde. Siga o tique, sem esperar o quadro acender.', qs: G.modo == 'tela' ? 'O tempo foi bem, mas o acorde era outro. Olhe o próximo antes da troca.' : 'O tempo foi bem, mas o acorde soou diferente. Confira o dedo e a afinação.' }[pior], bom = nota0 >= .6; reage(bom ? 'comemorando' : 'errou');
+        if (s.grava) { const blob = fita0 && await fita0(); guardando = false; if (!L) return; L.gravou = !!blob?.size && await Fita.guarda({ dia: chave(), t: Date.now(), nf: feitas(), nota: Math.round(n / passos.length * 100), som: blob }); if (!L) return; return ok(nota0); }
         anota('tempo', L.id || '', n / passos.length * 100); limpaPads(); gr.textContent = n; gr.style.setProperty('--c', '#fff'); $('.nx', A).textContent = `de ${passos.length} no tempo`; $('.sub', A).textContent = dica;
         pe(`${bom ? rep(0) : rep(-12, 1)}<button class="b ${bom ? 'go' : ''}" data-k>Continuar</button>`); $('[data-k]', A).onclick = () => ok(nota0); liga(); $('.pe .go', A).focus();
       }
@@ -349,14 +418,14 @@ const ETAPA = {
   /* trocas limpas contra o relógio */
   pulo({ a, b, s, livre }, ok) {
     let n = 0, vez1 = a, ini = 0, rod = false; const mic = G.modo == 'mic', pares = [['C', 'Am'], ['Am', 'F'], ['C', 'F'], ['C', 'G7'], ['F', 'G7']];
-    moldura('Desafio', `Troque entre ${a} e ${b}`, mic ? 'Toque o acorde onde a pulga vai pousar. Ela só pula se soar limpo.' : G.modo == 'so' ? 'Toque na tela a cada troca que soar limpa.' : 'Troque os acordes no ar e toque na tela a cada troca.', `${livre ? `<div class="pares" role="group" aria-label="Escolha a troca">${pares.map(p => `<button class="b ${p[0] == a && p[1] == b ? 'on' : ''}" data-pp="${p}">${p.join(' e ')}</button>`).join('')}</div>` : ''}<div class="lagoa"><div class="fl" data-c="${a}" style="--c:${COR[a]}">${diag(a, F[a])}</div><div class="cnt"><output>0</output><span>trocas</span></div><div class="fl" data-c="${b}" style="--c:${COR[b]}">${diag(b, F[b])}</div><i class="sal">${pulga()}</i></div><div class="tempo"><i></i></div>`, `<button class="b go" data-g>Começar, ${s} segundos</button><button class="b" data-pl>Pular</button>`);
+    moldura('Desafio', `Troque entre ${a} e ${b}`, mic ? 'Toque o acorde onde a pulga vai pousar. Ela só pula se soar limpo.' : G.modo == 'so' ? 'Aperte espaço ou toque na tela a cada troca que soar limpa.' : tecl() ? `Alterne as teclas ${LET[a].toUpperCase()} e ${LET[b].toUpperCase()}, ou clique nos acordes.` : 'Toque em um acorde e depois no outro, sem parar.', `${livre ? `<div class="pares" role="group" aria-label="Escolha a troca">${pares.map(p => `<button class="b ${p[0] == a && p[1] == b ? 'on' : ''}" data-pp="${p}">${p.join(' e ')}</button>`).join('')}</div>` : ''}<div class="lagoa"><div class="fl" data-c="${a}" data-tecla="${LET[a]}" style="--c:${COR[a]}">${diag(a, F[a])}${G.modo == 'tela' ? kb(LET[a]) : ''}</div><div class="cnt"><output>0</output><span>trocas</span></div><div class="fl" data-c="${b}" data-tecla="${LET[b]}" style="--c:${COR[b]}">${diag(b, F[b])}${G.modo == 'tela' ? kb(LET[b]) : ''}</div><i class="sal">${pulga()}</i></div><div class="tempo"><i></i></div>`, `<button class="b go" data-g>Começar, ${s} segundos</button><button class="b" data-pl>Pular</button>`);
     $$('[data-pp]', A).forEach(x => x.onclick = () => { const [c, d] = x.dataset.pp.split(','); limpa(); ETAPA.pulo({ a: c, b: d, s, livre }, ok); });
     const sal = $('.sal', A), onde = (c, pula) => { const e = $(`.fl[data-c="${c}"]`, A), x = e.offsetLeft + e.offsetWidth / 2, y = e.offsetTop, de = sal._x; sal.style.left = x + 'px'; sal.style.top = y + 'px'; if (pula && !calmo() && de != null) sal.animate([{ transform: `translate(${de - x}px,0)` }, { transform: `translate(${(de - x) / 2}px,-90px) scale(1.15)` }, { transform: 'none' }], { duration: 260, easing: 'ease-in-out' }); sal._x = x; $$('.fl', A).forEach(f => f.classList.toggle('alvo', rod && f.dataset.c != c)); };
     onde(a); const ro = new ResizeObserver(() => onde(vez1)); ro.observe($('.lagoa', A)); noFim(() => ro.disconnect()); $('[data-pl]', A).onclick = () => ok(null);
     $('[data-g]', A).onclick = async () => {
       const c = au(); await c.resume(); rod = true; $('.pares', A)?.remove(); onde(a); ini = performance.now(); pe('<p class="ao">Valendo</p>');
       const troca = () => { if (!rod) return; n++; vez1 = vez1 == a ? b : a; onde(vez1, true); $('.cnt output', A).textContent = n; if (G.modo == 'tela') toca(F[vez1]); };
-      if (mic) escuta((k, e) => { if (k == 'acorde' && rod && confere(e.v, vez1 == a ? b : a).ok) troca(); }); else golpe(troca);
+      if (mic) escuta((k, e) => { if (k == 'acorde' && rod && confere(e.v, vez1 == a ? b : a).ok) troca(); }); else if (G.modo == 'so') golpe(troca); else $$('.fl', A).forEach(f => { f._bate = () => { if (rod && f.dataset.c != vez1) troca(); }; f.onpointerdown = f._bate; });
       quadro(() => { if (!rod) return; const r = 1 - (performance.now() - ini) / (s * 1e3); $('.tempo i', A).style.transform = `scaleX(${Math.max(0, r)})`; if (r <= 0) { rod = false; const v = vez; setTimeout(() => v == vez && acaba(), 200); } });
       const acaba = () => { limpa(); const pm = Math.round(n * 60 / s), novo = recorde('pulo', pm); L.pulos = pm; if (pm) reage('comemorando', novo ? 2 : 1); else reage('errou'); anota('pulo', [a, b].join(' e '), pm); if (!surdo()) [60, 64, 67, 72].forEach((m, i) => nota(m + 12, au().currentTime + i * .08, .3)); pe(`<p class="ao">${pm} por minuto${novo && pm ? ', seu recorde' : ''}${pm < 30 ? '. Com 30, a troca já cabe em uma música lenta' : ''}</p><button class="b" data-r>De novo</button><button class="b go" data-k>Continuar</button>`); $('[data-r]', A).onclick = () => { limpa(); ETAPA.pulo({ a, b, s, livre }, ok); }; $('[data-k]', A).onclick = () => ok(Math.min(1, .5 + pm / 60)); $('.pe .go', A).focus(); };
     };
@@ -365,7 +434,7 @@ const ETAPA = {
   /* o som some e a pessoa volta no tempo certo */
   dorme({ r, livre }, ok) {
     let i = 0, soma = 0, seg = 0; const mic = G.modo == 'mic';
-    moldura('Desafio', 'Acorde a pulga no tempo', `A pulga pula 4 vezes e dorme. Continue contando no mesmo ritmo e ${mic ? 'toque C' : 'toque na tela'} uma vez, quando chegar a bolinha branca.`, `<div class="cama"><i class="sal">${mascote('parado')}</i><div class="cont"></div></div><p class="ret" role="status"></p>`, '<button class="b go" data-g>Começar</button><button class="b" data-pl>Pular</button>', '');
+    moldura('Desafio', 'Acorde a pulga no tempo', `A pulga pula 4 vezes e dorme. Continue contando no mesmo ritmo e ${mic ? 'toque C' : tecl() ? 'aperte espaço' : 'toque na tela'} uma vez, quando chegar a bolinha branca.`, `<div class="cama"><i class="sal">${mascote('parado')}</i><div class="cont"></div></div><p class="ret" role="status"></p>`, '<button class="b go" data-g>Começar</button><button class="b" data-pl>Pular</button>', '');
     $('[data-pl]', A).onclick = () => ok(null); $('[data-g]', A).onclick = rodada; const sal = $('.sal', A), dono = sal.firstElementChild;
     async function rodada() {
       const c = au(); await c.resume(); limpa(); const sil = livre ? [4, 4, 8, 8, 12, 16][Math.min(i, 5)] : r[i], bpm = livre ? 76 + (i % 4) * 8 : 80, z = 60 / bpm, t0 = c.currentTime + .4, alvo = t0 + (4 + sil) * z; let feito = false, q0 = -1;
@@ -386,7 +455,7 @@ const ETAPA = {
 
   /* de ouvido */
   ouv({ k, n, rnd = Math.random, livre }, ok) {
-    let i = 0, ac = 0; const pega = a => a[rnd() * a.length | 0], T4 = ['C', 'Am', 'F', 'G7'];
+    let i = 0, ac = 0; const mic = G.modo == 'mic'; const pega = a => a[rnd() * a.length | 0], T4 = ['C', 'Am', 'F', 'G7'];
     const TI = { cor: ['C ou Am?', 'Ouça quantas vezes quiser.'], corda: ['Qual corda tocou?', 'Toque nela no desenho.'], casa: ['Terminou ou falta um acorde?', 'São quatro acordes. Preste atenção no último.'], seq: ['Que sequência é essa?', 'Começa em C. Descubra os outros três.'], qual: ['Qual acorde é?', 'Ouça e escolha.'] }[k];
     const tocaS = (l, z = .75) => { const c = au(); l.forEach((x, j) => toca(F[x], c.currentTime + .05 + j * z)); };
     prox();
@@ -396,17 +465,18 @@ const ETAPA = {
       if (k == 'corda') { certo = pega([0, 1, 2, 3]); som1 = () => nota(SOLTA[certo]); }
       if (k == 'casa') { certo = pega(['casa', 'ar']); som1 = () => tocaS(certo == 'casa' ? ['C', 'F', 'G7', 'C'] : ['C', 'Am', 'F', 'G7']); }
       if (k == 'seq') { certo = [0, 0, 0].map(() => pega(T4)); for (let j = 0; j < 3; j++) while (certo[j] == (j ? certo[j - 1] : 'C')) certo[j] = pega(T4); som1 = () => tocaS(['C', ...certo], .85); }
-      const corpo = k == 'corda' ? '<div class="br so"></div>' : k == 'casa' ? '<div class="ops"><button data-r="casa"><strong>Terminou</strong></button><button data-r="ar"><strong>Falta um acorde</strong></button></div>' : k == 'seq' ? `<div class="sq"><i style="--c:${COR.C}">C</i><i></i><i></i><i></i></div><div class="ops ac">${T4.map(c => `<button data-r="${c}" style="--c:${COR[c]}">${diag(c, F[c])}</button>`).join('')}</div>` : `<div class="ops ac">${op.map(c => `<button data-r="${c}" style="--c:${COR[c]}">${diag(c, F[c])}</button>`).join('')}</div>`;
-      moldura('Escute', TI[0], TI[1], corpo + '<p class="ret" role="status"></p>', `<button class="b" data-o>Ouvir de novo</button><p class="ao">${livre ? `${ac} ${ac == 1 ? 'acerto' : 'acertos'}` : `${i + 1} de ${n}`}</p>`);
+      const corpo = k == 'corda' ? '<div class="br so"></div>' : k == 'casa' ? '<div class="ops"><button data-r="casa" data-tecla="1"><strong>Terminou</strong><kbd>1</kbd></button><button data-r="ar" data-tecla="2"><strong>Falta um acorde</strong><kbd>2</kbd></button></div>' : k == 'seq' ? `<div class="sq"><i style="--c:${COR.C}">C</i><i></i><i></i><i></i></div><div class="ops ac">${T4.map(c => `<button data-r="${c}" data-tecla="${LET[c]}" style="--c:${COR[c]}">${diag(c, F[c])}${kb(LET[c])}</button>`).join('')}</div>` : `<div class="ops ac">${op.map(c => `<button data-r="${c}" data-tecla="${LET[c]}" style="--c:${COR[c]}">${diag(c, F[c])}${kb(LET[c])}</button>`).join('')}</div>`;
+      moldura('Escute', TI[0], mic ? { cor: 'Ouça e toque no ukulele o acorde que você reconheceu.', qual: 'Ouça e toque no ukulele o acorde que você reconheceu.', corda: 'Ouça e toque a mesma corda no ukulele.', casa: 'Toque C se terminou, ou G7 se falta um acorde.', seq: 'Começa em C. Toque os outros três no ukulele.' }[k] : TI[1], corpo + '<p class="ret" role="status"></p>', `<button class="b" data-o>Ouvir de novo</button><p class="ao">${livre ? `${ac} ${ac == 1 ? 'acerto' : 'acertos'}` : `${i + 1} de ${n}`}</p>`);
       $('[data-o]', A).onclick = som1; const v0 = vez; setTimeout(() => v0 == vez && som1(), 350); let feito = false; const chute = [];
       const resp = (r, el) => {
-        if (feito) return; if (k == 'seq') { if (chute.length < 3) { chute.push(r); const q = $$('.sq i', A)[chute.length]; q.textContent = r; q.style.setProperty('--c', COR[r]); cala(); toca(F[r]); } if (chute.length < 3) return; r = chute; }
+        if (feito) return; if (k == 'seq') { if (chute.length < 3) { chute.push(r); const q = $$('.sq i', A)[chute.length]; q.textContent = r; q.style.setProperty('--c', COR[r]); cala(); if (!surdo()) toca(F[r]); } if (chute.length < 3) return; r = chute; }
         feito = true; const nq = k == 'seq' ? certo.filter((x, j) => x == chute[j]).length / 3 : +(r === certo); ac += nq; if (nq == 1 && !surdo()) nota(84, au().currentTime + .1, .25), nota(88, au().currentTime + .2, .25); if (el) el.classList.add(nq == 1 ? 'ok' : 'no'); fica('parado'); reage(nq == 1 ? 'comemorando' : 'errou');
         const nm = k == 'corda' ? `corda ${nome(SOLTA[certo])}` : k == 'casa' ? (certo == 'casa' ? 'terminou no C' : 'parou no G7, que pede mais um acorde') : k == 'seq' ? ['C', ...certo].join(', ') : certo; if (k == 'corda') vibra($('.br', A), certo);
         $('.ret', A).textContent = nq == 1 ? `Certo: ${nm}.` : k == 'seq' ? `Você pegou ${Math.round(nq * 3)} de 3. Era ${nm}.` : `${k == 'casa' ? 'Não: ' : 'Era '}${nm}. ${k == 'casa' || k == 'corda' ? 'Ouça de novo.' : 'Ouça os dois para comparar.'}`; if (nq < 1 && k != 'seq' && k != 'casa' && k != 'corda') setTimeout(() => v0 == vez && tocaS([certo, r], 1.1), 500); i++;
         const acabou = livre ? nq < 1 : i >= n; let nv = false; if (acabou && livre) nv = recorde('ouvido', ac);
-        pe(`<button class="b" data-o>Ouvir de novo</button>${acabou && livre ? `<p class="ao">${ac} ${ac == 1 ? 'acerto seguido' : 'acertos seguidos'}${nv && ac ? ', seu recorde' : ''}</p><button class="b" data-rr>De novo</button>` : ''}<button class="b go" data-k>${acabou ? livre ? 'Terminar' : 'Continuar' : 'Próxima'}</button>`); $('[data-o]', A).onclick = som1; const rr = $('[data-rr]', A); if (rr) rr.onclick = () => ETAPA.ouv({ k, livre }, ok); $('[data-k]', A).onclick = () => { if (!acabou) return prox(); L.ouv = ac; if (!livre) anota('ouvido', k, ac / n * 100); ok(livre ? 1 : ac / n); }; $('[data-k]', A).focus();
+        pe(`<button class="b" data-o>Ouvir de novo</button>${acabou && livre ? `<p class="ao">${ac} ${ac == 1 ? 'acerto seguido' : 'acertos seguidos'}${nv && ac ? ', seu recorde' : ''}</p><button class="b" data-rr>De novo</button>` : ''}<button class="b go" data-k>${acabou ? livre ? 'Terminar' : 'Continuar' : 'Próxima'}</button>`); $('[data-o]', A).onclick = som1; const rr = $('[data-rr]', A); if (rr) rr.onclick = () => ETAPA.ouv({ k, livre }, ok); $('[data-k]', A).onclick = () => { if (!acabou) return prox(); L.ouv = ac; if (!livre) anota('ouvido', k, ac / n * 100); ok(livre ? 1 : ac / n); }; $('[data-k]', A).focus(); if (mic && !(acabou && livre)) { const b = $('[data-k]', A); setTimeout(() => v0 == vez && b.isConnected && b.click(), nq == 1 ? 1900 : 4200); }
       };
+      if (mic) k == 'corda' ? ouveNota(m => SOLTA.includes(m) && resp(SOLTA.indexOf(m))) : ouveAcorde(c => { if (k == 'casa') return (c == 'C' || c == 'G7') && resp(c == 'C' ? 'casa' : 'ar'); if (k == 'seq') return c != (chute.at(-1) || 'C') && resp(c); if (op.includes(c)) resp(c); });
       if (k == 'corda') { const br = $('.br', A); braco(br, F.solta, s => resp(s)); } else $('.ops', A).onclick = e => { const b = e.target.closest('[data-r]'); if (b) resp(b.dataset.r, b); };
     }
   },
@@ -418,35 +488,40 @@ const ETAPA = {
 /* toda tela de teoria tem um objetivo: até cumprir, o botão é "Pular"; depois, vira "Continuar" */
 const seguir = ok => { let f = false; pe('<button class="b" data-k>Pular</button>'); $('[data-k]', A).onclick = ok; return () => { if (f) return; f = true; fica('parado'); reage('comemorando'); const b = $('[data-k]', A); pe('<p class="ao" role="status">Objetivo cumprido</p><button class="b go" data-k>Continuar</button>'); $('[data-k]', A).onclick = b.onclick; if (!surdo()) [84, 88, 91].forEach((m, i) => nota(m, au().currentTime + .35 + i * .08, .2)); }; };
 const NC = { 0: '#ffe14d', 4: '#ff9ccb', 7: '#7fe3e0', 9: '#ffb27a', 5: '#b5e66b', 11: '#b9a4ff', 2: '#9cc4ff' };
-const bola = m => `<button class="nt" data-m="${m}" style="--c:${NC[m % 12]}">${nome(m)}</button>`;
+const bola = (m, i) => `<button class="nt" data-m="${m}" data-tecla="${i + 1}" style="--c:${NC[m % 12]}">${nome(m)}</button>`;
+const mic = () => G.modo == 'mic';
 const TEORIA = {
   acorde(ok) {
-    moldura('Entenda', 'Ouça as notas do C', 'Toque nas quatro bolas para ouvir de que é feito o C.', `<div class="nts">${notas(F.C).map(bola).join('')}</div><p class="ret" role="status"></p>`); const feito = seguir(ok), v = new Set();
-    $('.nts', A).onclick = e => { const b = e.target.closest('.nt'); if (!b) return; nota(+b.dataset.m); b.classList.add('on'); v.add($$('.nt', A).indexOf(b)); const r = $('.ret', A); if (v.size == 4) { r.textContent = 'Quatro cordas, só três notas: dó, mi e sol. O dó aparece duas vezes. Essas três formam o acorde de dó, o C.'; setTimeout(() => L && toca(F.C), 500); feito(); } };
+    moldura('Entenda', 'Ouça as notas do C', mic() ? 'Segure o C e toque uma corda de cada vez.' : 'Toque nas quatro bolas para ouvir de que é feito o C.', `<div class="nts">${notas(F.C).map(bola).join('')}</div><p class="ret" role="status"></p>`); const feito = seguir(ok), v = new Set();
+    if (mic()) ouveNota(m => { const b = $$('.nt', A).find(x => +x.dataset.m == m); if (b) ac(b); }); $('.nts', A).onclick = e => { const b = e.target.closest('.nt'); if (b) { nota(+b.dataset.m); ac(b); } };
+    const ac = b => { b.classList.add('on'); v.add($$('.nt', A).indexOf(b)); const r = $('.ret', A); if (v.size == 4) { r.textContent = 'Quatro cordas, só três notas: dó, mi e sol. O dó aparece duas vezes. Essas três formam o acorde de dó, o C.'; setTimeout(() => L && toca(F.C), 500); feito(); } };
   },
   menor(ok) {
     const N = { C: [60, 64, 67], Am: [60, 64, 69] }, v = new Set();
-    moldura('Entenda', 'Compare C e Am', 'Toque nos dois cartões e ouça a diferença.', `<div class="ops cmp">${['C', 'Am'].map(c => `<button data-c="${c}" style="--c:${COR[c]}">${diag(c, F[c])}<span class="nts">${N[c].map((m, i) => `<i class="nt ${i == 2 ? 'dif' : ''}">${nome(m)}</i>`).join('')}</span></button>`).join('')}</div><p class="ret" role="status">Embaixo de cada desenho estão as notas do acorde.</p>`); const feito = seguir(ok);
-    $('.ops', A).onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; toca(F[b.dataset.c]); b.classList.add('ok'); v.add(b.dataset.c); const m = $('.ret', A); if (v.size < 2) return m.textContent = `Este é o ${b.dataset.c}. Agora toque no outro.`; $('.cmp', A).classList.add('ver'); m.textContent = 'Dó e mi estão nos dois. Só a última nota muda: sol no C, lá no Am. Para muita gente, isso deixa o Am mais triste. O “m” quer dizer menor.'; feito(); };
+    moldura('Entenda', 'Compare C e Am', mic() ? 'Toque o C e depois o Am no ukulele. Ouça a diferença.' : 'Toque nos dois cartões e ouça a diferença.', `<div class="ops cmp">${['C', 'Am'].map(c => `<button data-c="${c}" data-tecla="${LET[c]}" style="--c:${COR[c]}">${diag(c, F[c])}<span class="nts">${N[c].map((m, i) => `<i class="nt ${i == 2 ? 'dif' : ''}">${nome(m)}</i>`).join('')}</span></button>`).join('')}</div><p class="ret" role="status">Embaixo de cada desenho estão as notas do acorde.</p>`); const feito = seguir(ok);
+    $('.ops', A).onclick = e => { const b = e.target.closest('[data-c]'); if (b) { toca(F[b.dataset.c]); ve(b); } }; if (mic()) ouveAcorde(c => { const b = $(`.cmp [data-c="${c}"]`, A); if (b) ve(b); });
+    const ve = b => { b.classList.add('ok'); v.add(b.dataset.c); const m = $('.ret', A); if (v.size < 2) return m.textContent = `Este é o ${b.dataset.c}. Agora toque no outro.`; $('.cmp', A).classList.add('ver'); m.textContent = 'Dó e mi estão nos dois. Só a última nota muda: sol no C, lá no Am. Para muita gente, isso deixa o Am mais triste. O “m” quer dizer menor.'; feito(); };
   },
   tensao(ok) {
-    moldura('Entenda', 'Qual deles soa como final?', 'Toque o G7 e, logo depois, o C.', `<div class="ops ac"><button data-c="G7" style="--c:${COR.G7}">${diag('G7', F.G7)}</button><button data-c="C" style="--c:${COR.C}">${diag('C', F.C)}</button></div><p class="ret" role="status"></p>`); const feito = seguir(ok); let g = false;
-    $('.ops', A).onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; toca(F[c]); $('.ret', A).textContent = c == 'G7' ? 'Parece que falta alguma coisa? O si quer subir para dó, e o fá quer descer para mi. Agora toque C.' : g ? 'Pronto, resolveu. Muita música termina assim: G7 e depois C.' : 'Este é o ponto de repouso. Toque o G7 e volte para cá.'; if (c == 'C' && g) feito(); g = c == 'G7'; };
+    moldura('Entenda', 'Qual deles soa como final?', mic() ? 'No ukulele, toque o G7 e, logo depois, o C.' : 'Toque o G7 e, logo depois, o C.', `<div class="ops ac"><button data-c="G7" data-tecla="g" style="--c:${COR.G7}">${diag('G7', F.G7)}</button><button data-c="C" data-tecla="c" style="--c:${COR.C}">${diag('C', F.C)}</button></div><p class="ret" role="status"></p>`); const feito = seguir(ok); let g = false;
+    $('.ops', A).onclick = e => { const b = e.target.closest('[data-c]'); if (b) { toca(F[b.dataset.c]); ve(b.dataset.c); } }; if (mic()) ouveAcorde(c => (c == 'C' || c == 'G7') && ve(c));
+    const ve = c => { $('.ret', A).textContent = c == 'G7' ? 'Parece que falta alguma coisa? O si quer subir para dó, e o fá quer descer para mi. Agora toque C.' : g ? 'Pronto, resolveu. Muita música termina assim: G7 e depois C.' : 'Este é o ponto de repouso. Toque o G7 e volte para cá.'; if (c == 'C' && g) feito(); g = c == 'G7'; };
   },
   monte(ok) {
     const c4 = ['C', 'Am', 'F', 'G7'], q = ['C', 'Am', 'F', 'G7']; let v = null;
-    moldura('Entenda', 'Monte uma sequência', 'Toque nos quadros para trocar os acordes e depois ouça como ficou.', `<div class="sq gd">${q.map((c, i) => `<button data-i="${i}" style="--c:${COR[c]}">${c}</button>`).join('')}</div><button class="b" data-t>Ouvir a minha</button><p class="ret">Estes quatro combinam em qualquer ordem porque usam as mesmas sete notas. Terminar em C dá sensação de final.</p>`); const feito = seguir(ok);
+    moldura('Entenda', 'Monte uma sequência', mic() ? 'Toque quatro acordes no ukulele, na ordem que quiser. A Pulga anota.' : 'Toque nos quadros para trocar os acordes e depois ouça como ficou.', `<div class="sq gd">${q.map((c, i) => `<button data-i="${i}" style="--c:${COR[c]}">${c}</button>`).join('')}</div><button class="b" data-t>Ouvir a minha</button><p class="ret">Estes quatro combinam em qualquer ordem porque usam as mesmas sete notas. Terminar em C dá sensação de final.</p>`); const feito = seguir(ok);
+    if (mic()) { let i = 0; $('[data-t]', A).hidden = true; ouveAcorde(c => { if (i > 3) return; const b = $$('.sq button', A)[i]; q[i++] = c; b.textContent = c; b.style.setProperty('--c', COR[c]); b.classList.add('on'); if (i == 4) { $('[data-t]', A).hidden = false; feito(); } }); $$('.sq button', A).forEach(b => { b.textContent = ''; b.style.setProperty('--c', 'transparent'); }); }
     $('.sq', A).onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; q[i] = c4[(c4.indexOf(q[i]) + 1) % 4]; b.textContent = q[i]; b.style.setProperty('--c', COR[q[i]]); toca(F[q[i]]); };
     $('[data-t]', A).onclick = () => { feito(); cala(); const c = au(), z = .36; v = vez; q.forEach((x, i) => { 'd-du'.split('').forEach((g, j) => g != '-' && toca(F[x], c.currentTime + .05 + (i * 4 + j) * z, g == 'u')); setTimeout(() => v == vez && $$('.sq button', A).forEach((b, j) => b.classList.toggle('on', j == i)), (i * 4 * z + .05) * 1e3); }); toca(F.C, c.currentTime + .05 + 16 * z); };
   },
   pulso(ok) {
     const N = 8; let t = [], fim = false;
-    moldura('Entenda', 'Bata 8 vezes por igual', 'Toque na pulga em um ritmo constante, na velocidade que quiser. O objetivo é deixar o mesmo espaço entre uma batida e outra.', `<button class="bum" aria-label="Bater">${pulga()}</button><div class="placar gr8" aria-hidden="true">${'<i></i>'.repeat(N)}</div><p class="ret" role="status">Comece quando quiser.</p>`); const feito = seguir(ok);
-    const b = $('.bum', A), pts = $$('.placar i', A), diz = x => $('.ret', A).textContent = x; b.onpointerdown = () => bate(); b.onclick = e => { if (e.detail === 0) bate(); };
+    moldura('Entenda', 'Bata 8 vezes por igual', `${mic() ? 'Toque o C no ukulele' : tecl() ? 'Aperte espaço' : 'Toque na pulga'} em um ritmo constante, na velocidade que quiser. O objetivo é deixar o mesmo espaço entre uma batida e outra.`, `<button class="bum" aria-label="Bater">${pulga()}</button><div class="placar gr8" aria-hidden="true">${'<i></i>'.repeat(N)}</div><p class="ret" role="status">Comece quando quiser.</p>`); const feito = seguir(ok);
+    const b = $('.bum', A), pts = $$('.placar i', A), diz = x => $('.ret', A).textContent = x; b.dataset.tecla = ' '; b._bate = () => { toca(F.C, 0, false, .6); bate(performance.now()); }; b.onpointerdown = b._bate; if (mic()) escuta((k, e) => k == 'toque' && limpo(e) && bate(e.t * 1e3));
     const de0 = () => { t = []; pts.forEach(p => p.className = ''); };
-    function bate() {
-      const n = performance.now(); if (fim) { fim = false; de0(); } if (t.length && n - t.at(-1) > 2000) de0();
-      toca(F.C, 0, false, .6); if (!calmo()) b.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], 140);
+    function bate(n) {
+      if (fim && mic()) return; if (fim) { fim = false; de0(); } if (t.length && n - t.at(-1) > 2000) de0();
+      if (!calmo()) b.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], 140);
       /* compara com o espaço médio até aqui; saiu do ritmo, a contagem recomeça desta batida */
       if (t.length > 1) { const m = (t.at(-1) - t[0]) / (t.length - 1), d = (n - t.at(-1)) / m - 1; if (Math.abs(d) > .2) { const k = t.length; de0(); t = [n]; pts[0].className = 'ok'; return diz(`Essa veio ${d < 0 ? 'cedo' : 'tarde'}. Você chegou a ${k}. Conte de novo a partir daqui.`); } }
       t.push(n); pts[t.length - 1].className = 'ok'; if (t.length < N) return diz(t.length < 3 ? 'Continue nesse ritmo.' : `${t.length} iguais. Continue.`);
@@ -454,13 +529,15 @@ const TEORIA = {
     }
   },
   grade(ok) {
-    let p = [...'d-d-d-d-'], lp = null; const des = () => $('.pista', A).innerHTML = p.map((c, i) => `<button class="pad ${c == '-' ? 'vz' : ''}" data-i="${i}" aria-label="Passo ${i + 1}: ${c == '-' ? 'pausa' : c == 'd' ? 'para baixo' : 'para cima'}">${arrow(c)}<b>${i % 2 ? 'e' : i / 2 + 1}</b></button>`).join('');
-    moldura('Entenda', 'Monte uma batida', 'Toque nos quadros para ligar ou desligar golpes. Depois ouça como ficou.', `<div class="pista gd"></div><button class="b" data-t>Ouvir em repetição</button><p class="ret">Nos números a mão desce, nos “e” ela sobe. Na pausa ela passa pelas cordas sem encostar. É isso que segura o ritmo.</p>`); const feito = seguir(ok); des();
+    let p = [...(mic() ? 'd-dud-du' : 'd-d-d-d-')], lp = null; const des = () => $('.pista', A).innerHTML = p.map((c, i) => `<button class="pad ${c == '-' ? 'vz' : ''}" data-i="${i}" aria-label="Passo ${i + 1}: ${c == '-' ? 'pausa' : c == 'd' ? 'para baixo' : 'para cima'}">${arrow(c)}<b>${i % 2 ? 'e' : i / 2 + 1}</b></button>`).join('');
+    moldura('Entenda', 'Monte uma batida', mic() ? 'Ouça a batida duas vezes. Ela desce nos números e sobe no “e”.' : 'Toque nos quadros para ligar ou desligar golpes. Depois ouça como ficou.', `<div class="pista gd"></div><button class="b" data-t>Ouvir em repetição</button><p class="ret">Nos números a mão desce, nos “e” ela sobe. Na pausa ela passa pelas cordas sem encostar. É isso que segura o ritmo.</p>`); const feito = seguir(ok); des();
     $('.pista', A).onclick = e => { const b = e.target.closest('.pad'); if (!b) return; const i = +b.dataset.i; p[i] = p[i] == '-' ? (i % 2 ? 'u' : 'd') : '-'; des(); $(`.pad[data-i="${i}"]`, A).focus(); if (!lp && p[i] != '-') toca(F.C, 0, p[i] == 'u'); };
-    $('[data-t]', A).onclick = e => { if (lp) { clearInterval(lp); lp = null; cala(); e.target.textContent = 'Ouvir em repetição'; return; } const c = au(), z = .36; let n = 0, t0 = c.currentTime + .1; feito(); e.target.textContent = 'Parar'; lp = setInterval(() => { while (t0 + n * z < c.currentTime + .12) { const i = n % 8, g = p[i], t = t0 + n * z; if (g != '-') toca(F.C, t, g == 'u'); if (i % 2 == 0) click(t, i == 0); setTimeout(() => lp && $$('.pad', A).forEach((x, j) => x.classList.toggle('at', j == i)), (t - c.currentTime) * 1e3); n++; } }, 25); noFim(() => { clearInterval(lp); lp = null; }); };
+    if (mic()) { const v = vez; setTimeout(() => v == vez && $('[data-t]', A).click(), 900); }
+    $('[data-t]', A).onclick = e => { if (lp) { clearInterval(lp); lp = null; cala(); e.target.textContent = 'Ouvir em repetição'; return; } const c = au(), z = .36; let n = 0, t0 = c.currentTime + .1; if (!mic()) feito(); e.target.textContent = 'Parar'; lp = setInterval(() => { while (t0 + n * z < c.currentTime + .12) { if (mic() && n >= 16) { clearInterval(lp); lp = null; feito(); return; } const i = n % 8, g = p[i], t = t0 + n * z; if (g != '-') toca(F.C, t, g == 'u'); if (i % 2 == 0) click(t, i == 0); setTimeout(() => lp && $$('.pad', A).forEach((x, j) => x.classList.toggle('at', j == i)), (t - c.currentTime) * 1e3); n++; } }, 25); noFim(() => { clearInterval(lp); lp = null; }); };
   },
   cordas(ok) {
-    moldura('Entenda', 'Ouça as quatro cordas', 'Toque em cada uma. Depois você vai reconhecer cada uma pelo som.', '<div class="br so"></div><p class="ret" role="status">A de baixo no desenho é a mais perto do seu rosto.</p>'); const feito = seguir(ok), v = new Set();
+    moldura('Entenda', 'Ouça as quatro cordas', mic() ? 'Toque as cordas soltas no ukulele, uma de cada vez.' : 'Toque em cada uma. Depois você vai reconhecer cada uma pelo som.', '<div class="br so"></div><p class="ret" role="status">A de baixo no desenho é a mais perto do seu rosto.</p>'); const feito = seguir(ok), v = new Set();
+    if (mic()) ouveNota(m => { const s = SOLTA.indexOf(m); if (s >= 0) { vibra($('.br', A), s); $('.br', A)._on(s); } });
     braco($('.br', A), F.solta, s => { v.add(s); if (v.size == 4) feito(); $('.ret', A).textContent = ['Sol. Fica do lado das graves, mas soa aguda. É o que dá o brilho do ukulele.', 'Dó. É a mais grave das quatro.', 'Mi. Um pouco mais aguda que a dó.', 'Lá. É a mais aguda.'][s]; });
   },
 };
@@ -481,12 +558,22 @@ function desafio(k) {
   } });
 }
 async function afinador() {
-  volta = document.activeElement; au(); L = { i: 0 }; A.style.setProperty('--bg', '#7fe3e0'); A.style.setProperty('--sh', '#4fcac9'); A.hidden = false; $('#home').inert = P.inert = true; document.body.style.overflow = 'hidden';
+  volta = document.activeElement; au(); L = { i: 0 }; A.style.setProperty('--bg', '#7fe3e0'); A.style.setProperty('--sh', '#4fcac9'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden';
   moldura('', 'Afinar', 'Toque uma corda de cada vez, com calma.', `<div class="af"><div class="mst"><i class="meio"></i><i class="sal">${pulga()}</i></div><strong class="nn">Toque uma corda</strong><p class="ret" role="status"></p></div><div class="fx cen">${[0, 1, 2, 3].map(s => `<button class="b" data-s="${s}">Ouvir ${nome(SOLTA[s])}</button>`).join('')}</div>`, '<button class="b" data-z="fecha">Pronto</button>', 'ouvindo'); $('[data-z=modo]', A)?.remove();
   let mudo = 0; $$('[data-s]', A).forEach(b => b.onclick = () => { nota(SOLTA[+b.dataset.s]); mudo = performance.now() + 1900; }); const v = vez; if (!await Mic.liga()) { if (v == vez && L) { $('.nn', A).textContent = 'Afine de ouvido'; $('.ret', A).textContent = 'O microfone não abriu. Ouça cada nota e gire a tarraxa até ficar igual.'; } return; } if (v != vez || !L) return Mic.desliga();
   let h = [], tk = 0; quadro(() => { if (++tk % 4 || performance.now() < mudo) return; const f = altura(Mic.w, window.Pulga.ctx.sampleRate); if (!f) { h = []; return; } h.push(f); h = h.slice(-5); const m = [...h].sort((a, b) => a - b)[h.length >> 1], md = 69 + 12 * Math.log2(m / 440), s = [0, 1, 2, 3].sort((a, b) => Math.abs(SOLTA[a] - md) - Math.abs(SOLTA[b] - md))[0], ct = (md - SOLTA[s]) * 100; $('.af .sal', A).style.left = 50 + Math.max(-48, Math.min(48, ct)) + '%'; const bom = Math.abs(ct) < 6; $('.af', A).classList.toggle('bom', bom); fica(bom ? 'comemorando' : 'ouvindo'); $('.nn', A).textContent = 'Corda ' + nome(SOLTA[s]); $('.ret', A).textContent = bom ? 'Afinada.' : ct < 0 ? 'Está grave. Aperte a tarraxa aos poucos.' : 'Está aguda. Afrouxe um pouco.'; });
 }
-window.Aprender = { mostra(v) { if (!A.hidden) fecha(); vista = v; P.hidden = false; pagina(); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
-document.addEventListener('visibilitychange', () => { if (document.hidden && L) cala(); });
+function gravar() { abreAula({ s: [{ t: 'grava' }], bg: '#9cc4ff', sh: '#75a9f7', fim: fimGrava }); }
+function fimGrava() {
+  const l = Fita.l, novo = L.gravou, dois = l.length > 1;
+  moldura('', !novo ? 'Não gravou desta vez' : dois ? 'Ouça a diferença' : 'Gravação guardada', !novo ? 'O navegador não conseguiu guardar o som. Você pode tentar de novo.' : dois ? l.at(-1).nf - l[0].nf > 1 ? `Você fez ${l.at(-1).nf - l[0].nf} aulas entre uma e outra.` : 'A primeira gravação fica sempre guardada para comparar.' : 'Daqui a algumas aulas você grava de novo e compara.', antesDepois(), '<button class="b go" data-z="fecha">Pronto</button>', novo ? 'comemorando' : 'errou');
+  $$('[data-fita]', A).forEach(b => b.onclick = () => ouveFita(b.dataset.fita, b));
+}
+Fita.le().then(() => { if (!P.hidden && Fita.l.length && !L) pagina(); });
+window.Aprender = { mostra(v) { if (!A.hidden) fecha(); vista = v == 'desafios' ? v : 'aprender'; P.hidden = false; pagina(); if (v == 'paradas' || v == 'progresso') setTimeout(() => $('#' + v)?.scrollIntoView(), 0); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
+document.addEventListener('visibilitychange', () => { if (document.hidden && L) cala(); else if (!A.hidden) acesa(); });
+/* barra de baixo, no celular */
+const marcaNav = () => { const h = location.hash.slice(1), k = ['aprender', 'paradas', 'progresso'].includes(h) ? 'a' : h == 'desafios' ? 'd' : 'm'; $$('#nav a').forEach(a => a.dataset.n == k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };
+$('#naf').onclick = () => afinador(); addEventListener('hashchange', marcaNav); marcaNav();
 window.Pulga.route();
 }

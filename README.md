@@ -32,7 +32,7 @@ Fica em `aprender.js` e `aprender.css`, na rota `#aprender`. Cada corda do ukule
 - As paradas estão na lista `PAR`. `c` é a corda, `f` é a casa (1 e 2 são a fase 1; 3 e 4, a fase 2), `usa` são os acordes e `o` é o objetivo, `k` é o que a pessoa aprende e `s` são as etapas.
 - Tipos de etapa: `som` (um acorde), `jam` (tocar junto), `pulo` (trocas contra o relógio), `dorme` (manter o tempo no silêncio), `ouv` (de ouvido) e `teo` (teoria para mexer).
 - O progresso aparece em `#progresso` e fica no `localStorage`, em `pulga-aprender-v1`.
-- O microfone só funciona em `https` ou `localhost`. O som não é gravado nem enviado.
+- O microfone só funciona em `https` ou `localhost`. O som nunca é enviado. Ele só é gravado quando a pessoa pede (cartão Antes e depois) e fica no IndexedDB do navegador.
 
 ## Mascote
 
