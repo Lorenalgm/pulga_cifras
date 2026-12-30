@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulga, cifras de ukulele</title>
-<meta name="description" content="Cifras de ukulele e violão com desenhos dos acordes, batida, modo tocar e dedilhado.">
+<title>Pulga, cifras e aulas de ukulele</title>
+<meta name="description" content="Aprenda ukulele tocando, com desafios curtos, e veja cifras de ukulele e violão com desenhos dos acordes, batida e dedilhado.">
 <meta property="og:title" content="Pulga, cifras de ukulele e violão">
 <meta property="og:description" content="Veja a música inteira em acordes e toque junto, no ukulele ou no violão.">
 <meta property="og:type" content="website">
@@ -10,15 +10,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="aprender.css">
 </head><body>
 <div id="home">
 <header class="w top"><a class="logo" href="#inicio"><svg viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="#2b0f38" stroke-width="3.5" stroke-linecap="round"><path d="M14 30 6 36l5 6M34 30l8 6-5 6M20 33l-3 8M28 33l3 8M18 9 13 2M30 9l5-7"/></g><circle cx="24" cy="21" r="15" fill="#ff3d7f"/><circle cx="19" cy="18" r="4.5" fill="#fff"/><circle cx="30" cy="18" r="4.5" fill="#fff"/><circle cx="20" cy="18.500" r="2" fill="#2b0f38"/><circle cx="31" cy="18.500" r="2" fill="#2b0f38"/></svg>Pulga</a>
-<div class="sg ins" role="group" aria-label="Instrumento"><button class="b" data-ins="u">Ukulele</button><button class="b" data-ins="v">Violão</button></div><a href="#musicas">Músicas</a><button class="b addb">Adicionar cifra</button></header>
-<section id="hero"><div class="w"><div><h1>Passe o dedo nas cordas</h1><p>Escolha um acorde e arraste o mouse ou o dedo de cima a baixo. As músicas estão logo abaixo.</p></div><div id="pick" role="group" aria-label="Acorde do ukulele"></div></div>
+<div class="sg ins" role="group" aria-label="Instrumento"><button class="b" data-ins="u">Ukulele</button><button class="b" data-ins="v">Violão</button></div><a href="#aprender">Aprender</a><a href="#musicas">Músicas</a><button class="b addb">Adicionar cifra</button></header>
+<section id="hero"><div class="w"><div><h1>Passe o dedo nas cordas</h1><p>Escolha um acorde e arraste o mouse ou o dedo de cima a baixo. As músicas estão logo abaixo.</p><a class="b go" href="#aprender" style="margin-top:16px">Aprender a tocar</a></div><div id="pick" role="group" aria-label="Acorde do ukulele"></div></div>
 <svg id="uke" viewBox="0 0 1200 400" role="img" aria-label="Ukulele tocável com quatro cordas: lá, mi, dó e sol"></svg></section>
 <section id="musicas"><div class="w hd"><h2>O que vamos tocar?</h2><input id="q" type="search" placeholder="Música, artista ou acorde" aria-label="Buscar música, artista ou acorde"></div><div id="list"></div><p id="none" class="w" hidden>Nada com esse nome. Escreva os acordes em “Adicionar cifra” e ela entra aqui.</p></section>
 <section id="own" class="w"><h2>Falta uma música?</h2><p>Escreva os acordes da sua música. A Pulga monta os desenhos para ukulele ou violão e abre no modo tocar.</p><button class="b go addb">Adicionar cifra</button></section>
-<footer><div class="w"><p>Projeto de fã, gratuito e sem ligação com as bandas ou editoras. O site mostra sequências de acordes, desenhos e batidas para estudo, conferidas em cifras públicas com link em cada música. Durações e batidas são aproximações. Ele não traz letras nem gravações: as letras são de seus autores e editoras, e o que você cola fica só nesta página até fechar.</p><p style="margin-top:8px">É titular de uma obra e quer que algo saia daqui? Avise quem compartilhou este site com você, e a música será retirada.</p><p id="saved" style="margin-top:8px"></p></div></footer>
+<footer><div class="w"><p>As músicas são de seus autores e editoras. O site não traz letras nem gravações, e a letra que você cola some ao fechar.</p><p style="margin-top:8px">Quer que algo saia daqui? <a href="https://github.com/Lorenalgm/pulga_cifras/issues" style="color:inherit">Escreva aqui</a>.</p><p id="saved" style="margin-top:8px"></p></div></footer>
 </div>
 
 <main id="study" hidden></main>
@@ -38,4 +39,5 @@
 
 <script src="musicas.js"></script>
 <script src="app.js"></script>
+<script src="aprender.js"></script>
 </body></html>
