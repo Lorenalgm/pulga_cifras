@@ -15,11 +15,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .top{display:flex;align-items:center;gap:8px 20px;padding-block:14px;flex-wrap:wrap}
 .logo{font:400 26px/1 var(--d);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px}
-.logo svg{width:38px}.top a:not(.logo){color:inherit;font-weight:700;text-underline-offset:4px;padding:10px 0}
-.logo:hover svg{animation:hop .5s}@keyframes hop{40%{transform:translateY(-14px) rotate(-8deg)}}
+.logo{font-size:38px;padding-top:16px}.nm{display:block;white-space:nowrap;isolation:isolate}.nm b{font-weight:400}
+/* o u é um copinho desenhado: o mascote fica dentro, atrás dele, e pula para fora */
+.lu{position:relative;display:inline-block;width:.96em;margin:0 .05em;vertical-align:baseline}.lu svg{display:block;width:100%!important;fill:currentColor;overflow:visible}.lu i{position:absolute;z-index:-1;left:50%;bottom:.17em;width:.74em;margin-left:-.37em;transform-origin:50% 100%;animation:nou 3.6s infinite}.lu img{display:block;width:100%}
+@keyframes nou{0%,44%,100%{transform:none}5%,27%{transform:scale(1.08,.82)}14%{transform:translateY(-.36em) scale(.96,1.05)}22%,40%{transform:none}33%{transform:translateY(-.2em) rotate(9deg)}}
+.top a:not(.logo){color:inherit;font-weight:700;text-underline-offset:4px;padding:10px 0}
+.logo:hover .lu i{animation-duration:1.4s}
 @media(max-width:520px){.top a[href='#musicas']:not(.logo){display:none}#study .top a[href='#musicas']:not(.logo){display:block}}
 #hero{padding-block:clamp(16px,4vh,44px) 0;overflow:hidden}
-#hero .w{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+#hero .w{display:flex;flex-direction:column;align-items:flex-start;gap:20px 40px;flex-wrap:wrap}
 #hero h1{font-size:clamp(34px,5.4vw,60px);max-width:13ch}#hero p{max-width:42ch;font-size:17px;margin-top:12px}
 #pick{display:flex;flex-wrap:wrap;gap:8px}#pick button{min-width:58px;height:50px;border-radius:14px;padding:0 12px;font:400 18px var(--d);border:2.5px solid var(--ink)}
 #pick button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -36,7 +40,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .song .ds svg{width:62px;height:auto;display:block;transition:transform .25s}.song:hover .ds svg{transform:translateY(-5px)}
 .song .ds svg:nth-child(2n){transition-delay:.05s}.song .ds svg:nth-child(3n){transition-delay:.1s}
 @media(max-width:760px){.song .w{grid-template-columns:1fr}.song .ds svg{width:52px}}
-#none{padding-block:20px 40px}
+#none{padding-block:50px 40px;display:flex;align-items:center;gap:28px}#none pulga-mascote{width:130px;flex:none}
 #own{padding-block:44px 56px;display:grid;gap:16px;justify-items:start}#own p{max-width:60ch}
 footer{background:var(--ink);color:#fff}footer .w{padding-block:26px;font-size:15px}footer p{max-width:80ch}
 #study{min-height:100vh;padding-bottom:110px}
@@ -106,3 +110,8 @@ footer{background:var(--ink);color:#fff}footer .w{padding-block:26px;font-size:1
 dialog{border:3px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);width:min(720px,calc(100vw - 24px));padding:clamp(18px,4vw,32px);max-height:92dvh}dialog::backdrop{background:#2b0f38cc}
 dialog form{display:grid;gap:14px}dialog label{font-weight:700;display:grid;gap:5px}dialog input,dialog textarea{border:2.5px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:500;background:#fff;width:100%}dialog textarea{height:min(38vh,320px);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;resize:vertical}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.fx{display:flex;flex-wrap:wrap;gap:10px}
+/* mascote: no início fica em pé no corpo do ukulele; no modo tocar, ao lado do acorde */
+.cenario{position:relative;width:max(100%,860px);margin-top:14px}.cenario #uke{width:100%;margin-top:0}#hm{position:absolute;left:67%;bottom:84.5%;width:23%;max-width:290px;transform:translateX(-50%);pointer-events:none}
+#pm{width:min(170px,17vh);display:block;margin-bottom:12px;pointer-events:none}#play.cv #pm{width:92px;margin:0}
+@media(max-width:760px){.cenario{margin-top:56px}#hm{left:min(67%,66vw);width:150px;bottom:66.500%}#none pulga-mascote{width:96px}}
+@media(max-width:700px),(orientation:portrait),(max-height:620px){#pm{display:none!important}}
