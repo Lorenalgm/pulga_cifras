@@ -8,10 +8,12 @@ const calmo = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const espera = ms => new Promise(r => setTimeout(r, ms)), sorteia = a => a[Math.random() * a.length | 0];
 
 /* ---------- conteúdo ---------- */
+/* ukulele e violão usam as mesmas aulas: mudam as cordas, os desenhos, as dicas e a escuta (ver trocaIns) */
+const ehV = () => S.g.ins == 'v', inst = () => ehV() ? 'violão' : 'ukulele';
 const F = { C: [0, 0, 0, 3], Am: [2, 0, 0, 0], G7: [0, 2, 1, 2], F: [2, 0, 1, 0], solta: [0, 0, 0, 0] };
 const COR = { C: '#ffe14d', Am: '#ff9ccb', G7: '#7fe3e0', F: '#b5e66b' };
-const SOLTA = [67, 60, 64, 69], NOTA = ['dó', 'dó#', 'ré', 'mi♭', 'mi', 'fá', 'fá#', 'sol', 'lá♭', 'lá', 'si♭', 'si'];
-const notas = f => f.map((x, s) => SOLTA[s] + x), nome = m => NOTA[m % 12];
+let SOLTA = [67, 60, 64, 69], IX = [0, 1, 2, 3], CN = ['sol', 'dó', 'mi', 'lá'], LO = 59, HI = 86; const NOTA = ['dó', 'dó#', 'ré', 'mi♭', 'mi', 'fá', 'fá#', 'sol', 'lá♭', 'lá', 'si♭', 'si'];
+const notas = f => f.map((x, s) => x < 0 ? null : SOLTA[s] + x).filter(x => x != null), nome = m => NOTA[m % 12];
 const DICA = {
   C: 'Dedo anelar na casa 3 da corda lá, a mais perto do chão. As outras ficam soltas.',
   Am: 'Dedo médio na casa 2 da corda sol, a mais perto do seu rosto. As outras ficam soltas.',
@@ -38,39 +40,53 @@ const musica = (k, x = {}) => { const m = MUS[k]; return { t: 'jam', q: seq(m.q)
 const mao = k => ({ t: 'mao', k }), som = c => ({ t: 'som', c }), pulo = (a, b, s = 30) => ({ t: 'pulo', a, b, s }), teo = k => ({ t: 'teo', k }), ouv = (k, n) => ({ t: 'ouv', k, n }), dorme = (...r) => ({ t: 'dorme', r });
 /* c: corda, f: casa (1 e 2 são a fase 1; 3 e 4, a fase 2), usa: acordes necessários */
 const PAR = [
-  { id: 'a1', c: 'a', f: 1, n: 'C', d: 'Seu primeiro acorde', o: 'Fazer o acorde C e tocar junto com o tempo.', k: 'Fazer o C', usa: ['C'], s: [mao('desce'), som('C'), jam('C:16', 'd-d-d-d-', 72), teo('acorde'), jam('C:16', 'd-d-d-d-', 96, { n: 'C mais rápido' })] },
-  { id: 'a2', c: 'a', f: 2, n: 'Am', d: 'A primeira troca', o: 'Fazer o Am e trocar entre ele e o C sem parar.', k: 'Trocar entre C e Am', usa: ['C', 'Am'], s: [som('Am'), pulo('C', 'Am'), teo('menor'), jam('C:4 Am:4 C:4 Am:4', 'd-d-d-d-', 72)] },
-  { id: 'a3', c: 'a', f: 3, n: 'G7', d: 'Ir e voltar para o C', o: 'Fazer o G7 e voltar para o C, a troca que termina muitas músicas.', k: 'Trocar entre C e G7', usa: ['C', 'G7'], s: [som('G7'), pulo('C', 'G7'), teo('tensao'), jam('C:4 G7:4 C:4 G7:4 C:4', 'd-d-d-d-', 66)] },
-  { id: 'a4', c: 'a', f: 4, n: 'F', d: 'Fechar os 4 acordes', o: 'Fazer o F e tocar uma sequência com quatro acordes.', k: 'Tocar C, Am, F e G7 em sequência', usa: ['C', 'Am', 'F', 'G7'], s: [som('F'), pulo('Am', 'F'), teo('monte'), jam('C:4 Am:4 F:4 G7:4 C:4', 'd-d-d-d-', 66)] },
-  { id: 'r1', c: 'r', f: 1, n: 'Pulso', d: 'Manter o tempo', o: 'Bater sempre no mesmo ritmo, até quando o som some.', k: 'Manter o pulso', usa: ['C'], s: [jam('C:16', 'd-d-d-d-', 76), teo('pulso'), dorme(4, 4, 8)] },
-  { id: 'r2', c: 'r', f: 2, n: 'Pausa', d: 'Golpe e silêncio', o: 'Deixar tempos em silêncio sem perder a contagem.', k: 'Tocar com pausas', usa: ['C'], s: [jam('C:16', 'd---d---', 80, { n: 'Pausa no 2 e no 4' }), teo('grade'), jam('C:16', 'd-d---d-', 80, { n: 'Pausa só no 3' }), dorme(4, 8)] },
-  { id: 'r3', c: 'r', f: 3, n: 'Para cima', d: 'O golpe da volta', o: 'Usar também a subida da mão, entre um tempo e outro.', k: 'Tocar golpes para cima', usa: ['C', 'Am'], s: [mao('sobe'), jam('C:16', 'dudududu', 62, { n: 'Desce e sobe' }), teo('grade'), jam('C:8 Am:8', 'd-dud-du', 70, { n: 'Desce e sobe com pausas' })] },
-  { id: 'r4', c: 'r', f: 4, n: 'Balanço', d: 'Uma batida completa', o: 'Tocar uma batida muito usada no ukulele, com os quatro acordes.', k: 'Tocar a batida de balanço', usa: ['C', 'Am', 'F', 'G7'], s: [jam('C:16', 'd-du-udu', 60, { n: 'Balanço devagar' }), jam('C:16', 'd-du-udu', 84, { n: 'Balanço no ritmo' }), jam('C:4 Am:4 F:4 G7:4', 'd-du-udu', 66, { n: 'Balanço com 4 acordes' })] },
-  { id: 'o1', mic: ['C', 'Am'], c: 'o', f: 1, n: 'C ou Am', d: 'Diferenciar pelo som', o: 'Ouvir um acorde e dizer se é C ou Am.', k: 'Diferenciar C e Am de ouvido', usa: [], s: [teo('menor'), ouv('cor', 5)] },
-  { id: 'o2', c: 'o', f: 2, n: 'Qual corda', d: 'Reconhecer as quatro', o: 'Ouvir uma corda solta e dizer qual foi.', k: 'Reconhecer as cordas soltas', usa: [], s: [mao('puxa'), teo('cordas'), ouv('corda', 6)] },
-  { id: 'o3', mic: ['C', 'G7'], c: 'o', f: 3, n: 'É o final?', d: 'Ouvir se acabou', o: 'Perceber se a música terminou ou se ainda falta um acorde.', k: 'Perceber o final de uma música', usa: [], s: [teo('tensao'), ouv('casa', 6)] },
-  { id: 'o4', mic: ['C', 'Am', 'F', 'G7'], c: 'o', f: 4, n: 'Sequência', d: 'Tirar de ouvido', o: 'Ouvir quatro acordes e descobrir quais são.', k: 'Tirar uma sequência de ouvido', usa: [], s: [teo('monte'), ouv('seq', 3)] },
-  { id: 'm1', c: 'm', f: 1, n: 'Frère Jacques', d: 'Só com o C', o: 'Tocar uma música inteira com um acorde só.', k: 'Tocar Frère Jacques', usa: ['C'], s: [musica('frere', { bpm: 76, lento: 1 }), musica('frere')] },
-  { id: 'm2', c: 'm', f: 2, n: 'Pulo no quintal', d: 'Com C e Am', o: 'Tocar uma música com dois acordes, até sem olhar para eles.', k: 'Tocar Pulo no quintal', usa: ['C', 'Am'], s: [musica('quintal', { bpm: 66, lento: 1 }), pulo('C', 'Am'), musica('quintal'), musica('quintal', { cego: 1 })] },
-  { id: 'm3', c: 'm', f: 3, n: 'Ode à alegria', d: 'Com C e G7', o: 'Acompanhar uma melodia de Beethoven com dois acordes.', k: 'Tocar Ode à alegria', usa: ['C', 'G7'], s: [musica('ode', { bpm: 62, lento: 1 }), pulo('C', 'G7'), musica('ode'), musica('ode', { cego: 1 })] },
-  { id: 'm4', c: 'm', f: 4, n: 'Estrelinha', d: 'Com C, F e G7', o: 'Tocar uma música com três acordes e trocas rápidas.', k: 'Tocar Brilha, brilha, estrelinha', usa: ['C', 'F', 'G7'], s: [musica('estrela', { bpm: 54, lento: 1 }), pulo('C', 'F'), musica('estrela'), musica('estrela', { cego: 1 })] },
+  { id: 'a1', c: 'a', f: 1, n: 'C', d: 'Seu primeiro acorde', o: 'Montar o acorde C e tocar no ritmo.', k: 'O acorde C', usa: ['C'], s: [mao('desce'), som('C'), jam('C:16', 'd-d-d-d-', 72), teo('acorde'), jam('C:16', 'd-d-d-d-', 96, { n: 'C mais rápido' })] },
+  { id: 'a2', c: 'a', f: 2, n: 'Am', d: 'A primeira troca', o: 'Aprender o acorde Am e trocar com o C sem parar.', k: 'A primeira troca: C e Am', usa: ['C', 'Am'], s: [som('Am'), pulo('C', 'Am'), teo('menor'), jam('C:4 Am:4 C:4 Am:4', 'd-d-d-d-', 72)] },
+  { id: 'a3', c: 'a', f: 3, n: 'G7', d: 'Ir e voltar para o C', o: 'Aprender o G7 e voltar para o C, a troca que termina muitas músicas.', k: 'O acorde G7', usa: ['C', 'G7'], s: [som('G7'), pulo('C', 'G7'), teo('tensao'), jam('C:4 G7:4 C:4 G7:4 C:4', 'd-d-d-d-', 66)] },
+  { id: 'a4', c: 'a', f: 4, n: 'F', d: 'Fechar os 4 acordes', o: 'Aprender o F e tocar quatro acordes em sequência.', k: 'O acorde F', usa: ['C', 'Am', 'F', 'G7'], s: [som('F'), pulo('Am', 'F'), teo('monte'), jam('C:4 Am:4 F:4 G7:4 C:4', 'd-d-d-d-', 66)] },
+  { id: 'r1', c: 'r', f: 1, n: 'Pulso', d: 'Manter o tempo', o: 'Tocar sempre no mesmo ritmo, até quando o som some.', k: 'O pulso', usa: ['C'], s: [jam('C:16', 'd-d-d-d-', 76), teo('pulso'), dorme(4, 4, 8)] },
+  { id: 'r2', c: 'r', f: 2, n: 'Pausa', d: 'Batida e silêncio', o: 'Deixar tempos em silêncio sem perder a contagem.', k: 'Pausas na batida', usa: ['C'], s: [jam('C:16', 'd---d---', 80, { n: 'Pausa no 2 e no 4' }), teo('grade'), jam('C:16', 'd-d---d-', 80, { n: 'Pausa só no 3' }), dorme(4, 8)] },
+  { id: 'r3', c: 'r', f: 3, n: 'Para cima', d: 'A volta da mão', o: 'Usar também a subida da mão, entre um tempo e outro.', k: 'A batida para cima', usa: ['C', 'Am'], s: [mao('sobe'), jam('C:16', 'dudududu', 62, { n: 'Desce e sobe' }), teo('grade'), jam('C:8 Am:8', 'd-dud-du', 70, { n: 'Desce e sobe com pausas' })] },
+  { id: 'r4', c: 'r', f: 4, n: 'Balanço', d: 'Uma batida completa', o: 'Tocar uma batida muito usada em música pop, com quatro acordes.', k: 'A batida de balanço', usa: ['C', 'Am', 'F', 'G7'], s: [jam('C:16', 'd-du-udu', 60, { n: 'Balanço devagar' }), jam('C:16', 'd-du-udu', 84, { n: 'Balanço no ritmo' }), jam('C:4 Am:4 F:4 G7:4', 'd-du-udu', 66, { n: 'Balanço com 4 acordes' })] },
+  { id: 'o1', mic: ['C', 'Am'], c: 'o', f: 1, n: 'C ou Am', d: 'Diferenciar pelo som', o: 'Ouvir um acorde e dizer se é C ou Am.', k: 'C ou Am, de ouvido', usa: [], s: [teo('menor'), ouv('cor', 5)] },
+  { id: 'o2', c: 'o', f: 2, n: 'Qual corda', d: 'Reconhecer as quatro', o: 'Ouvir uma corda solta e dizer qual foi.', k: 'As cordas soltas', usa: [], s: [mao('puxa'), teo('cordas'), ouv('corda', 6)] },
+  { id: 'o3', mic: ['C', 'G7'], c: 'o', f: 3, n: 'É o final?', d: 'Ouvir se acabou', o: 'Perceber se a música terminou ou se ainda falta um acorde.', k: 'O final de uma música', usa: [], s: [teo('tensao'), ouv('casa', 6)] },
+  { id: 'o4', mic: ['C', 'Am', 'F', 'G7'], c: 'o', f: 4, n: 'Sequência', d: 'Tirar de ouvido', o: 'Ouvir quatro acordes e descobrir quais são.', k: 'Uma sequência de ouvido', usa: [], s: [teo('monte'), ouv('seq', 3)] },
+  { id: 'm1', c: 'm', f: 1, n: 'Frère Jacques', d: 'Só com o C', o: 'Tocar uma música inteira com um acorde só.', k: 'Frère Jacques', usa: ['C'], s: [musica('frere', { bpm: 76, lento: 1 }), musica('frere')] },
+  { id: 'm2', c: 'm', f: 2, n: 'Pulo no quintal', d: 'Com C e Am', o: 'Tocar uma música com dois acordes, até sem olhar para eles.', k: 'Pulo no quintal', usa: ['C', 'Am'], s: [musica('quintal', { bpm: 66, lento: 1 }), pulo('C', 'Am'), musica('quintal'), musica('quintal', { cego: 1 })] },
+  { id: 'm3', c: 'm', f: 3, n: 'Ode à alegria', d: 'Com C e G7', o: 'Acompanhar uma melodia de Beethoven com dois acordes.', k: 'Ode à alegria', usa: ['C', 'G7'], s: [musica('ode', { bpm: 62, lento: 1 }), pulo('C', 'G7'), musica('ode'), musica('ode', { cego: 1 })] },
+  { id: 'm4', c: 'm', f: 4, n: 'Estrelinha', d: 'Com C, F e G7', o: 'Tocar uma música com três acordes e trocas rápidas.', k: 'Brilha, brilha, estrelinha', usa: ['C', 'F', 'G7'], s: [musica('estrela', { bpm: 54, lento: 1 }), pulo('C', 'F'), musica('estrela'), musica('estrela', { cego: 1 })] },
 ];
 const { FASES } = window.PulgaAulas; Object.assign(F, window.PulgaAulas.F); Object.assign(COR, window.PulgaAulas.COR); Object.assign(DICA, window.PulgaAulas.DICA); Object.assign(MUS, window.PulgaAulas.MUS); PAR.push(...window.PulgaAulas.PAR);
+const UK = { F: { ...F }, DICA: { ...DICA }, SOLTA, CN };
+/* violão: formas dentro das 4 primeiras casas; as mais fechadas usam a versão de 4 cordas */
+const VI = { SOLTA: [40, 45, 50, 55, 59, 64], CN: ['mi grave', 'lá', 'ré', 'sol', 'si', 'mi aguda'], DICA: {}, F: Object.fromEntries(Object.entries({ C: 'x32010', Am: 'x02210', G7: '320001', F: 'xx3211', solta: '000000', C7: 'x32310', G: '320003', Dm: 'xx0231', A7: 'x02020', Em: '022000', D7: 'xx0212', A: 'x02220', D: 'xx0232', E7: '020100', Gm: 'xx0333', F7: 'xx1211', Bb: 'xx0331', Bm: 'x24432', B7: 'x21202', Fm: 'xx3111', E: '022100', C7M: 'x32000', Cm: 'x31013', Eb: 'xx1343', 'F#m': 'xx4222' }).map(([k, t]) => [k, [...t].map(x => x == 'x' ? -1 : +x)])) };
+const DEDO = ['', 'indicador', 'médio', 'anelar', 'mindinho'], junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l.at(-1);
+Object.entries(VI.F).forEach(([k, f]) => { const d = fingers(f), m = f.map((x, s) => x < 0 ? VI.CN[s] : '').filter(Boolean), t = junta(d.map(o => o.e > o.s ? `indicador deitado na casa ${o.f}, da corda ${VI.CN[f.indexOf(o.f)]} até a ${VI.CN[o.e]}` : `${DEDO[o.n]} na casa ${o.f} da ${VI.CN[o.s]}`)); VI.DICA[k] = t && t[0].toUpperCase() + t.slice(1) + '.' + (m.length ? ` Não toque ${m.length > 1 ? 'as cordas' : 'a corda'} ${junta(m)}.` : ''); });
 /* cada fase tem 4 paradas por corda: o número do id diz a fase e a casa */
 PAR.forEach(p => { const n = +p.id.slice(1); p.fase = Math.ceil(n / 4); p.f = n - 4 * (p.fase - 1); });
-const NTEO = { compasso: 'Contar até 3 e até 4',  acorde: 'Ouvir as notas do C', menor: 'Comparar C e Am', tensao: 'Comparar G7 e C', monte: 'Montar uma sequência', pulso: 'Bater 8 vezes por igual', grade: 'Montar uma batida', cordas: 'Ouvir as quatro cordas' }, NOUV = { cor: 'Adivinhar: C ou Am?', corda: 'Adivinhar a corda', casa: 'Adivinhar: terminou?', seq: 'Descobrir a sequência', qual: 'Adivinhar o acorde', dif: 'Adivinhar: maior ou menor?', sobe: 'Adivinhar: subiu ou desceu?', metro: 'Adivinhar: 3 ou 4 tempos?', ritmo: 'Adivinhar a batida', eco: 'Repetir as notas' };
+const NTEO = { compasso: 'Contar até 3 e até 4',  acorde: 'Ouvir as notas do C', menor: 'Comparar C e Am', tensao: 'Comparar G7 e C', monte: 'Montar uma sequência', pulso: 'Bater 8 vezes por igual', grade: 'Montar uma batida', cordas: 'Ouvir as cordas soltas' }, NOUV = { cor: 'Adivinhar: C ou Am?', corda: 'Adivinhar a corda', casa: 'Adivinhar: terminou?', seq: 'Descobrir a sequência', qual: 'Adivinhar o acorde', dif: 'Adivinhar: maior ou menor?', sobe: 'Adivinhar: subiu ou desceu?', metro: 'Adivinhar: 3 ou 4 tempos?', ritmo: 'Adivinhar a batida', eco: 'Repetir as notas' };
 const NMAO = { desce: 'Passar o dedo nas cordas', sobe: 'Voltar com o dedo para cima', puxa: 'Tocar uma corda de cada vez' };
-const nomeE = s => s.t == 'mao' ? NMAO[s.k] : s.t == 'grava' ? 'Gravar você tocando' : s.t == 'som' ? `Aprender o ${s.c}` : s.t == 'pulo' ? `Trocar entre ${s.a} e ${s.b} por ${s.s} segundos` : s.t == 'teo' ? s.k == 'comp' ? `Comparar ${s.a} e ${s.b}` : NTEO[s.k] : s.t == 'notas' ? s.n : s.t == 'ouv' ? s.op && s.k == 'cor' ? `Adivinhar: ${s.op.join(' ou ')}?` : NOUV[s.k] : s.t == 'dorme' ? 'Manter o tempo no silêncio' : s.m ? `Tocar ${s.n}${s.lento ? ' devagar' : s.cego ? ' de memória' : ''}` : `Tocar: ${s.n || [...new Set(s.q.map(x => x[0]))].join(', ') + ' no tempo'}`;
+const nomeE = s => s.t == 'mao' ? NMAO[s.k] : s.t == 'grava' ? 'Gravar você tocando' : s.t == 'som' ? `Montar o acorde ${s.c}` : s.t == 'pulo' ? `Trocar entre ${s.a} e ${s.b} por ${s.s} segundos` : s.t == 'teo' ? s.k == 'comp' ? `Comparar ${s.a} e ${s.b}` : NTEO[s.k] : s.t == 'notas' ? s.n : s.t == 'ouv' ? s.op && s.k == 'cor' ? `Adivinhar: ${s.op.join(' ou ')}?` : NOUV[s.k] : s.t == 'dorme' ? 'Manter o tempo no silêncio' : s.m ? `Tocar ${s.n}${s.lento ? ' devagar' : s.cego ? ' de memória' : ''}` : `Tocar: ${s.n || [...new Set(s.q.map(x => x[0]))].join(', ') + ' no tempo'}`;
+const SOBRE = window.PulgaSobre;
+/* minutos de uma aula, somando o que cada etapa costuma levar */
+const tempoDe = s => Math.max(3, Math.round(s.reduce((a, x) => a + (x.t == 'jam' ? x.q.reduce((b, y) => b + y[1], 0) * 60 / x.bpm + 22 : x.t == 'pulo' ? x.s + 20 : x.t == 'ouv' ? x.n * (x.k == 'seq' ? 22 : 11) : x.t == 'dorme' ? x.r.reduce((b, y) => b + (y + 5) * .75 + 5, 0) : x.t == 'notas' ? x.l.length * 1.6 + 12 : x.t == 'mao' ? 30 : x.t == 'som' ? 35 : 30), 0) / 60));
 const par = id => PAR.find(p => p.id == id), corda = id => CORDAS.find(c => c.id == id);
 
 /* ---------- progresso ---------- */
 const LK = 'pulga-aprender-v1', DIA = 864e5, INT = [0, 1, 2, 4, 8, 16, 30];
-let G = { par: {}, dias: {}, meta: 3, rec: {}, modo: null, fone: false, dia: {}, hist: [], min: {}, pausa: null };
-try { G = { ...G, ...JSON.parse(localStorage.getItem(LK)) }; } catch {}
+const chaveG = () => LK + (ehV() ? '-v' : '');
+const G0 = () => ({ par: {}, dias: {}, meta: 3, rec: {}, modo: null, fone: false, dia: {}, hist: [], min: {}, pausa: null }); let G;
+function carregaG() {
+G = G0(); try { G = { ...G, ...JSON.parse(localStorage.getItem(chaveG())) }; } catch {}
 if (!G.v) { G.modo = null; G.v = 2; }
-if (G.v < 3) { if (Object.keys(G.par).length) G.conv = 'antes'; G.v = 3; } /* quem já praticava antes do convite continua com tudo aberto */
+if (G.v < 4) { if (G.conv == 'antes') delete G.conv; G.v = 4; } /* agora todo mundo entra com convite; o progresso antigo continua guardado */
  /* versões antigas podiam trocar o modo sem avisar: pergunta de novo */
-const guarda = () => { try { localStorage.setItem(LK, JSON.stringify(G)); } catch {} };
+/* o progresso é separado por instrumento; o convite vale para os dois */
+if (!G.conv) try { G.conv = JSON.parse(localStorage.getItem(LK + (ehV() ? '' : '-v')))?.conv; } catch {}
+}
+carregaG();
+const guarda = () => { try { localStorage.setItem(chaveG(), JSON.stringify(G)); } catch {} };
 const chave = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const meiaNoite = (n = 0) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return +d; };
 const estado = id => { const p = G.par[id]; return !p ? 'nova' : p.v > Date.now() ? 'ok' : 'due'; };
@@ -108,7 +124,7 @@ function nota(m, t = 0, v = .55, cala) {
 let maos = [];
 function toca(f, t = 0, up, k = 1) {
   const c = au(), a = Math.max(t, c.currentTime), m = notas(f); maos.forEach(g => { try { g.gain.setTargetAtTime(0, a, .012); } catch {} });
-  maos = (up ? [3, 2, 1] : [0, 1, 2, 3]).map((s, i) => nota(m[s], a + i * .014, (up ? .34 : .5) * k));
+  const o = m.length > 4 ? .72 : 1; maos = (up ? [...m].reverse().slice(0, m.length > 4 ? 4 : 3) : m).map((x, i) => nota(x, a + i * (m.length > 4 ? .011 : .014), (up ? .34 : .5) * k * o));
 }
 const cala = () => { const c = window.Pulga.ctx; if (c) soando.forEach(g => { try { g.gain.cancelScheduledValues(0); g.gain.setTargetAtTime(0, c.currentTime, .03); } catch {} }); soando = []; };
 /* tique agudo: a escuta corta os agudos, então ele pode soar no alto-falante sem virar golpe */
@@ -122,13 +138,13 @@ const Mic = {
   async liga() {
     if (this.on) return true;
     try {
-      const c = au(); this.st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); await c.resume();
+      const c = au(); window.Pulga.sessao('play-and-record'); this.st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); await c.resume();
       this.an = c.createAnalyser(); this.an.fftSize = 8192; this.an.smoothingTimeConstant = 0; this.src = c.createMediaStreamSource(this.st); this.src.connect(this.an);
       const f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(); f1.frequency.value = f2.frequency.value = 900; this.gr = c.createAnalyser(); this.gr.fftSize = 2048; this.src.connect(f1).connect(f2).connect(this.gr); this.wg = new Float32Array(2048);
       this.w = new Float32Array(8192); this.q = new Float32Array(4096); this.h = []; this.ut = 0; this.on = true; this.iv = setInterval(() => this.escuta(), 12); return true;
-    } catch { return false; }
+    } catch { window.Pulga.sessao('playback'); return false; }
   },
-  desliga() { if (!this.on) return; clearInterval(this.iv); this.st.getTracks().forEach(t => t.stop()); this.src.disconnect(); this.on = false; },
+  desliga() { if (!this.on) return; clearInterval(this.iv); this.st.getTracks().forEach(t => t.stop()); this.src.disconnect(); this.on = false; window.Pulga.sessao('playback'); },
   escuta() {
     const c = window.Pulga.ctx; this.an.getFloatTimeDomainData(this.w); this.gr.getFloatTimeDomainData(this.wg); let e = 0; for (let i = 2048 - 512; i < 2048; i++) e += this.wg[i] ** 2; e = Math.sqrt(e / 512); this.nivel = e;
     const t = c.currentTime, antes = this.h.filter(x => t - x[0] < .11 && t - x[0] > .02), piso = antes.length ? Math.min(...antes.map(x => x[1])) : 1; this.h.push([t, e]); if (this.h.length > 24) this.h.shift();
@@ -139,11 +155,16 @@ const Mic = {
   },
   vetor() {
     const c = window.Pulga.ctx; this.an.getFloatFrequencyData(this.q); const hz = c.sampleRate / 8192, v = [];
-    for (let m = 59; m <= 86; m++) { const f = 440 * 2 ** ((m - 69) / 12), a = Math.floor(f * .977 / hz), b = Math.ceil(f * 1.023 / hz); let x = -200; for (let i = a; i <= b; i++) x = Math.max(x, this.q[i]); v.push(10 ** (x / 40)); }
+    for (let m = LO; m <= HI; m++) { const f = 440 * 2 ** ((m - 69) / 12), a = Math.floor(f * .977 / hz), b = Math.ceil(f * 1.023 / hz); let x = -200; for (let i = a; i <= b; i++) x = Math.max(x, this.q[i]); v.push(10 ** (x / 40)); }
     return v;
   },
+  /* força dos 6 primeiros harmônicos de uma nota, e se cada um é mais forte que os vizinhos de meio tom */
+  parciais(m) {
+    const c = window.Pulga.ctx; this.an.getFloatFrequencyData(this.q); const hz = c.sampleRate / 8192, em = f => { let x = -200; for (let i = Math.round(f * .985 / hz); i <= Math.round(f * 1.015 / hz); i++) x = Math.max(x, this.q[i]); return 10 ** (x / 40); }, f = 440 * 2 ** ((m - 69) / 12);
+    return [1, 2, 3, 4, 5, 6].map(h => { const a = em(f * h); return [a, a > em(f * h * .9439) * 1.12 && a > em(f * h * 1.0595) * 1.12]; });
+  },
 };
-const molde = f => { const v = Array(28).fill(0); notas(f).forEach(m => [1, .55, .4, .28].forEach((w, h) => { const k = Math.round(m + 12 * Math.log2(h + 1)) - 59; if (k >= 0 && k < 28) v[k] += w; })); return v.map(Math.sqrt); };
+const molde = f => { const n = HI - LO + 1, v = Array(n).fill(0); notas(f).forEach(m => [1, .55, .4, .28].forEach((w, h) => { const k = Math.round(m + 12 * Math.log2(h + 1)) - LO; if (k >= 0 && k < n) v[k] += w; })); return v.map(Math.sqrt); };
 const MOLDES = Object.fromEntries(Object.entries(F).map(([k, f]) => [k, molde(f)]));
 const cos = (a, b) => { let x = 0, y = 0, z = 0; a.forEach((p, i) => { x += p * b[i]; y += p * p; z += b[i] * b[i]; }); return x / Math.sqrt(y * z || 1); };
 const BASE4 = ['C', 'Am', 'F', 'G7', 'solta']; let GRUPO = BASE4;
@@ -154,7 +175,7 @@ const confere = (v, c, folga = .012) => { const g = GRUPO.includes(c) ? GRUPO : 
 /* afinador: autocorrelação com ajuste fino do pico */
 function altura(w, sr) {
   const n = 2048, o = w.length - n * 2; let e = 0; for (let i = 0; i < n; i++) e += w[o + i] ** 2; if (Math.sqrt(e / n) < .006) return 0;
-  const a = Math.floor(sr / 560), b = Math.ceil(sr / 200), d = []; let s = 0; for (let L = 1; L <= b + 1; L++) { let x = 0; for (let i = 0; i < n; i++) x += (w[o + i] - w[o + i + L]) ** 2; s += x; d[L] = x * L / (s || 1); }
+  const a = Math.floor(sr / (ehV() ? 700 : 560)), b = Math.ceil(sr / (ehV() ? 72 : 200)), d = []; let s = 0; for (let L = 1; L <= b + 1; L++) { let x = 0; for (let i = 0; i < n; i++) x += (w[o + i] - w[o + i + L]) ** 2; s += x; d[L] = x * L / (s || 1); }
   let L = a; while (L <= b && d[L] > .18) L++; if (L > b) return 0; while (L < b && d[L + 1] < d[L]) L++;
   const p = d[L - 1], q = d[L], r = d[L + 1]; return sr / (L + (p - r) / (2 * (p - 2 * q + r) || 1));
 }
@@ -167,6 +188,15 @@ let arma = 0; const agora = () => window.Pulga.ctx?.currentTime || 0;
 Mic.ouvintes.add((k, e) => { if (A.hidden || G.modo != 'mic') return; if (k == 'toque') { if (e.t < arma) arma = e.t + 1.1; else e.livre = 1; return; } if (e.livre && e.t >= arma && limpo(e) && acordeDe(e.v)) $('.pe .go', A)?.click(); });
 window.PulgaTeste = { agrupa, acordeDe: v => acordeDe(v), molde, MOLDES, get soaAte() { return soaAte; }, Mic, confere, altura, F, MUS, PAR };
 
+/* troca de instrumento: tudo o que as etapas consultam é refeito aqui */
+function trocaIns() {
+  const x = ehV() ? VI : UK; Object.assign(F, x.F); Object.assign(DICA, x.DICA); SOLTA = x.SOLTA; CN = x.CN; IX = SOLTA.map((_, i) => i); [LO, HI] = ehV() ? [40, 79] : [59, 86];
+  Object.entries(F).forEach(([k, f]) => MOLDES[k] = molde(f)); GRUPO = BASE4;
+}
+trocaIns();
+/* os textos são escritos para o ukulele; no violão, só estas palavras mudam */
+const tx = t => ehV() ? t.replace(/ukulele/g, 'violão').replace(/Ukulele/g, 'Violão').replace(/quatro cordas/g, 'cordas') : t;
+
 /* ---------- desenhos ---------- */
 /* a cabeça é o ícone que pula nas telas; o corpo inteiro (mascote.js) explica, escuta e reage */
 const pulga = () => '<img class="pg" src="favicon.svg" alt="">';
@@ -174,18 +204,19 @@ const mascote = (e, x = '') => `<pulga-mascote estado="${e}" seguir="nao" ${S.g.
 const guia1 = () => $('.tt pulga-mascote, .bmas pulga-mascote', A), fica = e => { const m = guia1(); if (m) m.estado = e; }, reage = (e, n) => guia1()?.reagir(e, n);
 /* o que ele faz ao abrir cada tipo de tela */
 const CENA = { Escute: 'ouvindo' };
-const BX = f => 34 + (f - .5) * 142, BY = s => 196 - s * 52, esp = x => S.g.left ? 640 - x : x;
+const BX = f => 34 + (f - .5) * 142, BY = s => SOLTA.length > 4 ? 206 - s * 36 : 196 - s * 52, FB = () => SOLTA.length > 4 ? 17 : 24, esp = x => S.g.left ? 640 - x : x;
 function braco(el, f, on) {
-  if (!$('.bc', el)) {
-    el.innerHTML = `<svg class="bc" viewBox="0 0 640 236" role="img"><rect width="640" height="236" rx="20" fill="${INK}"/>${[1, 2, 3, 4].map(i => `<path d="M${esp(34 + i * 142)} 0V236" stroke="#a57b4f" stroke-width="5"/><text x="${esp(BX(i))}" y="229" text-anchor="middle" font-size="14" font-weight="700" fill="#c4b2cd">${i}</text>`).join('')}<rect x="${esp(22) - 7}" width="14" height="236" fill="#fff3d6"/>${[0, 1, 2, 3].map(s => `<g class="cd" data-s="${s}"><rect x="0" y="${BY(s) - 24}" width="640" height="48" fill="transparent"/><path d="M0 ${BY(s)}H640" stroke="#fff" stroke-width="${[3.5, 5, 4.5, 3][s]}"/></g>`).join('')}<g class="pts"></g><rect class="pest" width="44" rx="22" fill="#ff3d7f" stroke="#fff" stroke-width="3" opacity="0"/><circle class="mira" r="30" fill="none" stroke="#ffe14d" stroke-width="7" opacity="0"/>${[1, 2, 3, 4].map(n => `<g class="dd" data-n="${n}"><path d="M-17 15l-11 10 7 8M17 15l11 10-7 8" stroke="#ff9ec0" stroke-width="4" fill="none" stroke-linecap="round"/><circle r="22" fill="#ff3d7f" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Bowlby One" font-size="22" fill="#fff">${n}</text></g>`).join('')}</svg>`;
+  if (!$('.bc', el) || el._n != SOLTA.length) { el._n = SOLTA.length;
+    el.innerHTML = `<svg class="bc" viewBox="0 0 640 236" role="img"><rect width="640" height="236" rx="20" fill="${INK}"/>${[1, 2, 3, 4].map(i => `<path d="M${esp(34 + i * 142)} 0V236" stroke="#a57b4f" stroke-width="5"/><text x="${esp(BX(i))}" y="229" text-anchor="middle" font-size="14" font-weight="700" fill="#c4b2cd">${i}</text>`).join('')}<rect x="${esp(22) - 7}" width="14" height="236" fill="#fff3d6"/>${IX.map(s => `<g class="cd" data-s="${s}"><rect x="0" y="${BY(s) - FB()}" width="640" height="${FB() * 2}" fill="transparent"/><path d="M0 ${BY(s)}H640" stroke="#fff" stroke-width="${(SOLTA.length > 4 ? [6, 5.2, 4.4, 3.6, 3, 2.6] : [3.5, 5, 4.5, 3])[s]}"/><path class="mt" d="M${esp(48) - 8} ${BY(s) - 8}l16 16M${esp(48) + 8} ${BY(s) - 8}l-16 16" stroke="#ff9ec0" stroke-width="5" stroke-linecap="round" opacity="0"/></g>`).join('')}<g class="pts"></g><rect class="pest" width="44" rx="22" fill="#ff3d7f" stroke="#fff" stroke-width="3" opacity="0"/><circle class="mira" r="30" fill="none" stroke="#ffe14d" stroke-width="7" opacity="0"/>${[1, 2, 3, 4].map(n => `<g class="dd" data-n="${n}"><path d="M-17 15l-11 10 7 8M17 15l11 10-7 8" stroke="#ff9ec0" stroke-width="4" fill="none" stroke-linecap="round"/><circle r="22" fill="#ff3d7f" stroke="#fff" stroke-width="3"/><text y="8" text-anchor="middle" font-family="Bowlby One" font-size="22" fill="#fff">${n}</text></g>`).join('')}</svg>`;
     const bc = $('.bc', el), cy = e => { const r = bc.getBoundingClientRect(); return (e.clientY - r.top) / r.height * 236; }; let y0 = null, n = 0, fim = 0;
-    const corda1 = s => { nota(SOLTA[s] + el._f[s]); vibra(el, s); if (performance.now() > fim) n = 0; fim = performance.now() + 220; if (++n == 2) el._rasp?.(); };
-    bc.addEventListener('pointerdown', e => { y0 = cy(e); try { bc.setPointerCapture(e.pointerId); } catch {} const s = [0, 1, 2, 3].find(s => Math.abs(BY(s) - y0) < 25); if (s != null && el._f) { corda1(s); el._on?.(s); } });
-    bc.addEventListener('pointermove', e => { if (y0 == null) return; const y = cy(e); [0, 1, 2, 3].forEach(s => { if ((y0 < BY(s)) != (y < BY(s))) corda1(s); }); y0 = y; }); ['pointerup', 'pointercancel'].forEach(k => bc.addEventListener(k, () => y0 = null));
+    const corda1 = s => { if (el._f[s] < 0) return; nota(SOLTA[s] + el._f[s]); vibra(el, s); if (performance.now() > fim) n = 0; fim = performance.now() + 220; if (++n == 2) el._rasp?.(); };
+    bc.addEventListener('pointerdown', e => { y0 = cy(e); try { bc.setPointerCapture(e.pointerId); } catch {} const s = IX.find(s => Math.abs(BY(s) - y0) < FB() + 1); if (s != null && el._f) { corda1(s); el._on?.(s); } });
+    bc.addEventListener('pointermove', e => { if (y0 == null) return; const y = cy(e); IX.forEach(s => { if ((y0 < BY(s)) != (y < BY(s))) corda1(s); }); y0 = y; }); ['pointerup', 'pointercancel'].forEach(k => bc.addEventListener(k, () => y0 = null));
   }
   el._f = f; if (on) el._on = on; const d = fingers(f);
-  $$('.dd', el).forEach(g => { const o = d.find(x => x.n == +g.dataset.n); g.style.opacity = o ? 1 : 0; if (o) g.style.transform = `translate(${esp(BX(o.f))}px,${BY(o.s)}px)`; });
-  const lo = Math.min(...f.filter(x => x)), pb = d.find(x => x.e > x.s), pe1 = $('.pest', el), ig = pb ? [0, 1, 2, 3].filter(x => f[x] == lo) : []; pe1.setAttribute('opacity', pb ? 1 : 0); if (pb) { const y1 = BY(ig.at(-1)), y0 = BY(ig[0]); pe1.setAttribute('x', esp(BX(lo)) - 22); pe1.setAttribute('y', y1 - 22); pe1.setAttribute('height', y0 - y1 + 44); $('.dd[data-n="1"]', el).style.transform = `translate(${esp(BX(lo))}px,${y0}px)`; }
+  $$('.dd', el).forEach(g => { const o = d.find(x => x.n == +g.dataset.n); g.style.opacity = o ? 1 : 0; if (o) g.style.transform = `translate(${esp(BX(o.f))}px,${BY(o.s)}px) scale(${SOLTA.length > 4 ? .78 : 1})`; });
+  $$('.mt', el).forEach((m, s) => m.setAttribute('opacity', f[s] < 0 ? 1 : 0));
+  const lo = Math.min(...f.filter(x => x > 0)), pb = d.find(x => x.e > x.s), pe1 = $('.pest', el), ig = pb ? IX.filter(x => f[x] == lo) : []; pe1.setAttribute('opacity', pb ? 1 : 0); if (pb) { const y1 = BY(ig.at(-1)), y0 = BY(ig[0]); pe1.setAttribute('x', esp(BX(lo)) - 22); pe1.setAttribute('y', y1 - 18); pe1.setAttribute('height', y0 - y1 + 36); $('.dd[data-n="1"]', el).style.transform = `translate(${esp(BX(lo))}px,${y0}px) scale(${SOLTA.length > 4 ? .78 : 1})`; }
   el._pata?.(f, d);
 }
 /* o mascote em cima do braço, com as patas nos dedos do acorde: mostra de onde cada dedo vem */
@@ -194,7 +225,7 @@ function comPatas(el) {
   el._pata = (f, d) => { const l = d.filter(o => o.f), cx = l.length ? l.reduce((a, o) => a + esp(BX(o.f)), 0) / l.length : esp(240), x = Math.max(110, Math.min(530, cx)); mc.style.left = x / 6.4 + '%'; $('.pts', el).innerHTML = l.map((o, i) => { const X = esp(BX(o.f)), Y = BY(o.e > o.s ? f.indexOf(o.f) : o.s), px = x + (i - (l.length - 1) / 2) * 20; return `<path d="M${px} -20Q${px} ${Math.min(Y - 6, 30)} ${X} ${Y}" stroke="#d11c60" stroke-width="17" fill="none" stroke-linecap="round"/>`; }).join(''); };
   return mc;
 }
-const vibra = (el, s) => $$(s == null ? '.cd path' : `.cd[data-s="${s}"] path`, el).forEach((p, i) => calmo() || p.animate([{ transform: 'translateY(4px)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 150, iterations: 2, delay: i * 12 }));
+const vibra = (el, s) => $$(s == null ? '.cd path:not(.mt)' : `.cd[data-s="${s}"] path:not(.mt)`, el).forEach((p, i) => calmo() || p.animate([{ transform: 'translateY(4px)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 150, iterations: 2, delay: i * 12 }));
 
 /* ---------- gravações ----------
    Só quando a pessoa pede. O áudio fica no IndexedDB deste navegador: não é enviado a lugar nenhum. */
@@ -203,7 +234,7 @@ const Fita = {
   l: [],
   db() { return new Promise((ok, no) => { const q = indexedDB.open('pulga', 1); q.onupgradeneeded = () => q.result.createObjectStore('som', { keyPath: 'id', autoIncrement: true }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); },
   async faz(m, f) { const d = await this.db(); try { return await new Promise((ok, no) => { const q = f(d.transaction('som', m).objectStore('som')); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); } finally { d.close(); } },
-  async le() { try { this.l = await this.faz('readonly', o => o.getAll()); } catch { this.l = []; } return this.l; },
+  async le() { try { this.l = (await this.faz('readonly', o => o.getAll())).filter(x => (x.ins || 'u') == S.g.ins); } catch { this.l = []; } return this.l; },
   async guarda(x) { try { await this.faz('readwrite', o => o.add(x)); await this.le(); for (const y of this.l.slice(1, -4)) await this.faz('readwrite', o => o.delete(y.id)); await this.le(); return true; } catch { return false; } },
   async limpa() { try { await this.faz('readwrite', o => o.clear()); } catch {} this.l = []; },
   /* a primeira vez depois da aula C e Am; depois, a cada 4 aulas */
@@ -225,7 +256,7 @@ const desafios = () => { const d = G.dia[chave()]; return [
   ['cego', 'De memória', 'Toque uma música inteira sem ver os acordes.', '#ffb27a']]; };
 /* o painel: a próxima aula, a ofensiva, o caminho e a evolução. Só os desafios livres têm tela própria */
 let vista = 'aprender';
-const topo = () => `<header class="w top"><a class="logo" href="#inicio" aria-label="Pulga, início"><span class="nm" aria-hidden="true"><b>P</b><span class="lu"><i><img src="favicon.svg" alt=""></i><svg viewBox="0 0 100 62"><path d="M0 0H25V24Q25 40 50 40T75 24V0H100V26Q100 62 50 62T0 26Z"/></svg></span><b>lga</b></span></a>${vista == 'desafios' ? '<a href="#aprender">Aprender</a>' : ''}<a href="#musicas" class="mn">Músicas</a><button class="b" data-x="afinar">Afinar</button></header>`;
+const topo = () => `<header class="w top"><a class="logo" href="#inicio" aria-label="Pulga, início"><span class="nm" aria-hidden="true"><b>P</b><span class="lu"><i><img src="favicon.svg" alt=""></i><svg viewBox="0 0 100 62"><path d="M0 0H25V24Q25 40 50 40T75 24V0H100V26Q100 62 50 62T0 26Z"/></svg></span><b>lga</b></span></a><div class="sg ins" role="group" aria-label="Instrumento">${[['u', 'Ukulele'], ['v', 'Violão']].map(([k, n]) => `<button class="b ${S.g.ins == k ? 'on' : ''}" data-ins="${k}" aria-pressed="${S.g.ins == k}">${n}</button>`).join('')}</div>${vista == 'desafios' ? '<a href="#aprender">Aprender</a>' : ''}<a href="#musicas" class="mn">Músicas</a><button class="b" data-x="afinar">Afinar</button></header>`;
 const pagina = () => vista == 'desafios' ? listaD() : painel(), feitas = () => PAR.filter(p => G.par[p.id]).length;
 /* dorme se a pessoa sumiu por 3 dias ou mais; tocar nele acorda */
 const humor = (nf, rev) => { const u = Math.max(0, ...PAR.map(p => G.par[p.id]?.u || 0)); return !nf ? 'oi' : Date.now() - u > 3 * DIA ? 'dormindo' : G.dias[chave()] ? 'tocando' : rev ? 'falando' : 'parado'; };
@@ -237,11 +268,11 @@ function painel() {
   [...new Set(G.hist.filter(x => x[1] == 'pulo').map(x => x[2]))].slice(-2).forEach(k => gs.push(graf('Troca ' + k, ' por minuto', ser('pulo', k)))); if (ser('tempo').length) gs.push(graf('No tempo', '%', ser('tempo'))); if (ser('ouvido').length) gs.push(graf('De ouvido', '%', ser('ouvido')));
   const dias = Object.keys(G.dias).length, min = Math.round(Object.values(G.min).reduce((a, b) => a + b, 0)), hj = chave();
   P.innerHTML = `${topo()}
-<section class="w pn"><div class="au"><p class="rot">${pa ? `Você parou na etapa ${pa.i + 1} de ${pa.s.length}` : rev ? 'Hora de revisar' : nf ? 'Próxima aula' : 'Para quem nunca tocou'}</p><h1>${esc(p.k)}</h1><p class="sub">${esc(p.o)}</p>
-<div class="fx"><button class="b go" data-go="${p.id}">${pa ? 'Continuar aula' : rev ? 'Iniciar revisão' : 'Iniciar aula'}</button></div>
-<div class="com"><span>Tocar com</span><div class="sg" role="group" aria-label="Tocar com">${[['mic', 'Ukulele'], ['tela', 'Tela']].map(([m, n]) => `<button class="b ${G.modo == m || m == 'mic' && G.modo == 'so' ? 'on' : ''}" data-modo="${m}" aria-pressed="${G.modo == m}">${n}</button>`).join('')}</div></div></div>
+<section class="w pn"><div class="au"><p class="rot">${pa ? `Você parou na etapa ${pa.i + 1} de ${pa.s.length}` : rev ? 'Hora de revisar' : nf ? 'Próxima aula' : 'Para quem nunca tocou'}</p><h1>${esc(p.k)}</h1><p class="sub">${esc(p.o)}</p><p class="sbr">${esc(SOBRE[p.id])}</p>
+<div class="fx"><button class="b go" data-go="${p.id}">${!livre(p.id) ? 'Entrar com convite' : pa ? 'Continuar aula' : rev ? 'Iniciar revisão' : 'Iniciar aula'}</button><button class="b" data-p="${p.id}">Ver o que tem na aula</button></div>
+<div class="com"><span>Tocar com</span><div class="sg" role="group" aria-label="Tocar com">${[['mic', ehV() ? 'Violão' : 'Ukulele'], ['tela', 'Tela']].map(([m, n]) => `<button class="b ${G.modo == m || m == 'mic' && G.modo == 'so' ? 'on' : ''}" data-modo="${m}" aria-pressed="${G.modo == m}">${n}</button>`).join('')}</div></div></div>
 <div class="of"><button class="pu" data-x="acorda" aria-label="Cutucar a Pulga">${mascote(humor(nf, rev))}</button><div class="ofn"><div><strong>${of}</strong><span>${of == 1 ? 'dia' : 'dias'} de ofensiva</span></div></div><div class="sem" role="img" aria-label="Dias tocados nesta semana">${semana().map((d, i) => `<span class="${d.on ? 'on' : ''} ${d.hoje ? 'hj' : ''}">${arrow(d.on ? 'd' : '-')}<b>${DS[i]}</b></span>`).join('')}</div><p>${hoje ? 'Hoje já conta.' : of ? `Toque hoje para chegar a ${of + 1}. Um dia de descanso por semana não quebra.` : 'Termine uma aula para começar.'}</p></div></section>
-<section class="mapa" id="paradas" aria-label="Seu caminho"><div class="w nv"><h2>${FASES[vf - 1][0]}</h2><p>Nível ${FASES[vf - 1][1].toLowerCase()}. ${nF(vf)} de 16 nesta fase, ${nf} de ${PAR.length} no total.</p></div><div class="w fas" role="group" aria-label="Fases">${FASES.map((x, i) => `<button data-f="${i + 1}" aria-pressed="${i + 1 == vf}" aria-label="Fase ${i + 1}: ${x[0]}, ${nF(i + 1)} de 16"><i style="width:${nF(i + 1) / .16}%"></i><b>${i + 1}</b></button>`).join('')}</div>${G.conv ? '' : '<div class="w cvl"><p>A primeira aula é aberta. As outras estão em acesso antecipado.</p><button class="b" data-x="convite">Tenho um convite</button></div>'}<div class="nk">${CORDAS.map((c, i) => `<div class="cx" style="--c:${c.bg};--w:${[3, 4.5, 5, 3.5][i]}px"><h3>${c.n}</h3>${daF(vf).filter(x => x.c == c.id).map(x => { const e = estado(x.id); return `<button class="pr ${e}" data-p="${x.id}" aria-label="${esc(x.n)}: ${esc(x.d)}. ${{ nova: 'Nova', ok: 'Já praticada', due: 'Hora de revisar' }[e]}">${x.id == p.id ? `<i class="aq">${pulga()}</i>` : ''}<b>${esc(x.n).replace('Contratempo', 'Contra&shy;tempo').replace('Carneirinho', 'Carnei&shy;rinho').replace('Greensleeves', 'Green&shy;sleeves').replace('Despedida', 'Despe&shy;dida').replace('Maratona', 'Mara&shy;tona')}</b>${e == 'due' ? '<small>Revisar</small>' : ''}</button>`; }).join('')}</div>`).join('')}</div></section>
+<section class="mapa" id="paradas" aria-label="Seu caminho"><div class="w nv"><h2>${FASES[vf - 1][0]}</h2><p>Nível ${FASES[vf - 1][1].toLowerCase()}. ${nF(vf)} de 16 nesta fase, ${nf} de ${PAR.length} no total.</p></div><div class="w fas" role="group" aria-label="Fases">${FASES.map((x, i) => `<button data-f="${i + 1}" aria-pressed="${i + 1 == vf}" aria-label="Fase ${i + 1}: ${x[0]}, ${nF(i + 1)} de 16"><i style="width:${nF(i + 1) / .16}%"></i><b>${i + 1}</b></button>`).join('')}</div>${temAcesso() ? '' : '<div class="w cvl"><p>As aulas e os desafios estão em acesso antecipado.</p><button class="b" data-x="convite">Entrar ou pedir convite</button></div>'}<div class="nk">${CORDAS.map((c, i) => `<div class="cx" style="--c:${c.bg};--w:${[3, 4.5, 5, 3.5][i]}px"><h3>${c.n}</h3>${daF(vf).filter(x => x.c == c.id).map(x => { const e = estado(x.id); return `<button class="pr ${e}" data-p="${x.id}" aria-label="${esc(x.n)}: ${esc(x.d)}. ${{ nova: 'Nova', ok: 'Já praticada', due: 'Hora de revisar' }[e]}">${x.id == p.id ? `<i class="aq">${pulga()}</i>` : ''}<b>${esc(x.n).replace('Contratempo', 'Contra&shy;tempo').replace('Carneirinho', 'Carnei&shy;rinho').replace('Greensleeves', 'Green&shy;sleeves').replace('Despedida', 'Despe&shy;dida').replace('Maratona', 'Mara&shy;tona')}</b>${e == 'due' ? '<small>Revisar</small>' : ''}</button>`; }).join('')}</div>`).join('')}</div></section>
 ${dias ? `<section class="w evo" id="progresso"><h2>Sua evolução</h2>${Fita.l.length || G.modo == 'mic' && G.par.a2 ? `<div class="gf ant"><h3>Antes e depois</h3>${antesDepois() || '<p>Grave C e Am agora. Daqui a algumas aulas, grave de novo e compare.</p>'}${G.modo == 'mic' && window.MediaRecorder ? `<button class="b" data-x="grava">${Fita.l.length ? 'Gravar de novo' : 'Gravar meu começo'}</button>` : ''}</div>` : ''}<div class="gfs">${gs.join('')}<div class="gf"><h3>Prática</h3><p>${dias} ${dias == 1 ? 'dia' : 'dias'}${min ? ` e ${min} min` : ''}</p><div class="cal" role="img" aria-label="Dias tocados nas últimas 4 semanas">${[-3, -2, -1, 0].flatMap(w => semana(w)).map(d => `<i class="${d.on ? 'on' : ''} ${d.hoje ? 'hj' : ''} ${d.k > hj ? 'fu' : ''}">${+d.k.slice(8)}</i>`).join('')}</div></div></div></section>` : ''}
 <a class="dz" href="#desafios" style="--c:#ffe14d"><span class="w"><strong>Desafios</strong><span>${G.dia[hj] ? 'O de hoje está feito. Veja os outros.' : 'O desafio de hoje leva 2 minutos.'}</span></span></a>
 <footer><div class="w aj"><button data-x="canhoto" aria-pressed="${!!S.g.left}">Canhoto: ${S.g.left ? 'ligado' : 'desligado'}</button><button data-x="agenda">Lembrar na agenda</button><button data-x="zerar">Apagar meu progresso</button><p>O progresso fica neste navegador. O som só é gravado quando você pede e nunca sai daqui.</p></div></footer>
@@ -257,12 +288,12 @@ function agenda(d) {
   const dias = $$('input:checked', d).map(i => i.value), h = $('[type=time]', d).value.replace(':', ''); if (!dias.length || !h) return;
   /* o primeiro evento precisa cair em um dos dias escolhidos */
   const ds = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], i = new Date(); while (!dias.includes(ds[i.getDay()])) i.setDate(i.getDate() + 1); const k = chave(i).replace(/-/g, ''), z = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
-  const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pulga//Aprender//PT', 'BEGIN:VEVENT', `UID:pulga-${Date.now()}@pulga`, `DTSTAMP:${z}`, `DTSTART:${k}T${h}00`, 'DURATION:PT10M', `RRULE:FREQ=WEEKLY;BYDAY=${dias.join()}`, 'SUMMARY:Tocar ukulele com a Pulga', `DESCRIPTION:${location.href.split('#')[0]}#aprender`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Tocar ukulele com a Pulga', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const t = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pulga//Aprender//PT', 'BEGIN:VEVENT', `UID:pulga-${Date.now()}@pulga`, `DTSTAMP:${z}`, `DTSTART:${k}T${h}00`, 'DURATION:PT10M', `RRULE:FREQ=WEEKLY;BYDAY=${dias.join()}`, 'SUMMARY:Tocar com a Pulga', `DESCRIPTION:${location.href.split('#')[0]}#aprender`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Tocar com a Pulga', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/calendar' })); a.download = 'pulga.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
 }
 P.onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.fita) return ouveFita(d.fita, b); if (d.x == 'grava') return gravar();
-  if (d.f) { vFase = +d.f; const y = scrollY; pagina(); scrollTo({ top: y, behavior: 'instant' }); return $(`[data-f="${d.f}"]`, P).focus({ preventScroll: true }); } if (d.x == 'convite') return convite(() => { vFase = 0; pagina(); }); if (d.go) return comeca(d.go); if (d.modo) { G.modo = d.modo; guarda(); pagina(); return $(`[data-modo="${d.modo}"]`, P).focus(); } if (d.p) return abre(d.p); if (d.d) return desafio(d.d);
+  if (d.f) { vFase = +d.f; const y = scrollY; pagina(); scrollTo({ top: y, behavior: 'instant' }); return $(`[data-f="${d.f}"]`, P).focus({ preventScroll: true }); } if (d.x == 'convite') return convite(() => { vFase = 0; pagina(); }); if (d.go) return comeca(d.go); if (d.modo) { G.modo = d.modo; guarda(); pagina(); return $(`[data-modo="${d.modo}"]`, P).focus(); } if (d.p) return abre(d.p); if (d.d) return temAcesso() ? desafio(d.d) : convite(() => desafio(d.d));
   if (d.x == 'acorda') { const m = b.firstElementChild; m.estado = 'parado'; return m.reagir('susto'); }
   if (d.x == 'afinar') afinador(); else if (d.x == 'agenda') $('.agd', P).showModal();
   else if (d.x == 'canhoto') { S.g.left = !S.g.left; save('g'); pagina(); $('[data-x=canhoto]', P).focus(); }
@@ -280,7 +311,7 @@ function golpe(f) { /* tocar na tela ou apertar espaço */
   const c = $('.palco', A); c.addEventListener('pointerdown', pd); addEventListener('keydown', kd); golpeOn++; noFim(() => { golpeOn--; c.removeEventListener('pointerdown', pd); removeEventListener('keydown', kd); });
 }
 const quadro = f => { let r = requestAnimationFrame(function g() { f(); r = requestAnimationFrame(g); }); noFim(() => cancelAnimationFrame(r)); };
-const MODOS = { mic: 'Ukulele', tela: 'Tela', so: 'Sem microfone' }, tecl = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+const MODOS = { get mic() { return ehV() ? 'Violão' : 'Ukulele'; }, tela: 'Tela', so: 'Sem microfone' }, tecl = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* a tecla é a letra do acorde; se duas começam igual, vira 1, 2, 3 */
 const tc = (c, l) => l.filter(x => x[0] == c[0]).length < 2 ? c[0].toLowerCase() : String(l.indexOf(c) + 1), kb = t => `<kbd>${t.toUpperCase()}</kbd>`;
 const cordasT = cs => cs.map(c => `<button class="pdc" data-c="${c}" data-tecla="${tc(c, cs)}" style="--c:${COR[c]}">${c}${kb(tc(c, cs))}</button>`).join('');
@@ -290,7 +321,7 @@ const acesa = async () => { if (vela || !navigator.wakeLock) return; try { const
 function abreAula(o) { if (A.hidden) volta = document.activeElement; limpa(); L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez, ...o }; A.style.setProperty('--bg', o.bg || '#ffc629'); A.style.setProperty('--sh', o.sh || '#f7a90c'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden'; if (!G.modo) return comoTocar(passo); if (G.modo == 'mic') Mic.liga().then(k => { if (L) k ? passo() : semMic(passo); }); else passo(); }
 function fecha() { limpa(); if (L?.fez) { const k0 = chave(); G.min[k0] = (G.min[k0] || 0) + Math.min(40, (Date.now() - L.t0) / 6e4); guarda(); } Mic.desliga(); A.hidden = true; A.innerHTML = ''; L = null; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = false; vela?.release().catch(() => {}); vela = null; document.body.style.overflow = ''; const y = scrollY, k = volta?.dataset?.p; if (P.hidden) return; pagina(); scrollTo({ top: y, behavior: 'instant' }); (k && ($(`.pr[data-p="${k}"]`, P) || $(`[data-p="${k}"]`, P)) || $('.go', P))?.focus({ preventScroll: true }); }
 function moldura(rot, tit, sub, corpo, pe = '', cena = CENA[rot] || '') {
-  if (L.s?.length > 1 && rot && L.i < L.s.length) rot = `Etapa ${L.i + 1} de ${L.s.length}: ${L.s[L.i].mix ? 'revisão' : rot.toLowerCase()}`;
+  sub = tx(sub || ''); corpo = tx(corpo); tit = tx(tit); if (L.s?.length > 1 && rot && L.i < L.s.length) rot = `Etapa ${L.i + 1} de ${L.s.length}: ${L.s[L.i].mix ? 'revisão' : rot.toLowerCase()}`;
   A.innerHTML = `<div class="ph0"><div class="prog" role="img" aria-label="Etapa ${L.i + 1} de ${L.s?.length || 1}">${(L.s || []).map((_, i) => `<i class="${i < L.i ? 'on' : i == L.i ? 'at' : ''}"></i>`).join('')}</div>${G.modo ? `<button class="b" data-z="modo">${MODOS[G.modo]}</button>` : ''}<button class="b" data-z="fecha">Fechar</button></div><div class="palco"><div class="tt ${cena ? 'com' : ''}">${cena ? mascote(cena) : ''}<div><p class="rot">${rot}</p><h2 tabindex="-1">${tit}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div><div class="cp">${corpo}</div></div><div class="pe">${pe}</div>`; dicaPe();
   $('.tt h2', A).focus({ preventScroll: true });
 }
@@ -306,7 +337,7 @@ let golpeOn = 0;
 A.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; if (b.dataset.z == 'fecha') fecha(); else if (b.dataset.z == 'modo') { limpa(); comoTocar(passo); } });
 addEventListener('keydown', e => { if (e.key == 'Escape' && !A.hidden) fecha(); });
 function semMic(ok) {
-  moldura('', 'O microfone não abriu', 'Clique no ícone ao lado do endereço do site e libere o microfone.', '<div class="modos"><button data-m="de"><strong>Tentar de novo</strong></button><button data-m="so"><strong>Seguir com o ukulele, sem microfone</strong><span>A Pulga toca junto e você diz como foi.</span></button><button data-m="tela"><strong>Tocar na tela</strong></button></div>', '', 'errou');
+  moldura('', 'O microfone não abriu', 'Libere o microfone nas permissões do navegador, ao lado do endereço do site, e tente de novo.', '<div class="modos"><button data-m="de"><strong>Tentar de novo</strong></button><button data-m="so"><strong>Seguir com o ukulele, sem microfone</strong><span>A Pulga toca junto e você diz como foi.</span></button><button data-m="tela"><strong>Tocar na tela</strong></button></div>', '', 'errou');
   $('.modos', A).onclick = async e => { const m = e.target.closest('button')?.dataset.m; if (!m) return; if (m == 'de') { if (await Mic.liga() && L) ok(); return; } G.modo = m; guarda(); ok(); };
 }
 function comoTocar(ok) {
@@ -318,24 +349,28 @@ function passo() { if (!L) return; limpa(); const s = L.s[L.i]; if (!s) return f
 function fim() {
   const n = L.nt.length ? L.nt.reduce((a, b) => a + b, 0) / L.nt.length : 1; if (L.id) conclui(L.id, n); const novo = marcaDia(), p = L.id && par(L.id), d = p && Math.round((G.par[p.id].v - meiaNoite()) / DIA); if (L.fim) return L.fim(n);
   const { due, nova } = sugere(), x = due && due.id != L.id ? due : nova, minu = Math.round((Date.now() - L.t0) / 6e4), pausa = G.modo != 'tela' && minu >= 10 ? `<p class="ret">Você tocou ${minu} minutos. Se a ponta dos dedos doer, descanse e volte amanhã.</p>` : '';
-  moldura('', p ? 'Aula concluída' : 'Feito', p ? `Você praticou: ${esc(p.k[0].toLowerCase() + p.k.slice(1))}. ${d > 1 ? `Volte em ${d} dias` : 'Volte amanhã'} para uma revisão curta.` : '', `<div class="festa">${mascote('comemorando')}</div>${pausa}`, `${Fita.hora() ? `<button class="b go" data-gr>${Fita.l.length ? 'Gravar e comparar com o começo' : 'Gravar meu começo'}</button>${x ? `<button class="b" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}` : x ? `<button class="b go" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}<button class="b" data-z="fecha">Parar por hoje</button>`, '');
+  moldura('', p ? 'Aula concluída' : 'Feito', p ? `Você praticou: ${esc(p.k)}. ${d > 1 ? `Em ${d} dias` : 'Amanhã'} tem uma revisão curta.` : '', `<div class="festa">${mascote('comemorando')}</div>${pausa}`, `${Fita.hora() ? `<button class="b go" data-gr>${Fita.l.length ? 'Gravar e comparar com o começo' : 'Gravar meu começo'}</button>${x ? `<button class="b" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}` : x ? `<button class="b go" data-q="${x.id}">Próxima: ${esc(x.n)}</button>` : ''}<button class="b" data-z="fecha">Parar por hoje</button>`, '');
   if (!surdo()) toca(F.C); const b = $('[data-q]', A); if (b) b.onclick = () => comeca(b.dataset.q); const gr = $('[data-gr]', A); if (gr) gr.onclick = gravar;
 }
 /* capa da parada: o objetivo, as etapas e o caminho para rever só uma delas */
 /* revisão intercalada: alternar assuntos em vez de repetir um só */
 const mistura = (id, l) => { const o = PAR.filter(p => p.id != id && G.par[p.id]).flatMap(p => p.s.filter(x => x.t == 'pulo' || x.t == 'ouv' || x.t == 'jam' && !x.m)); if (!o.length) return l; const k = Math.ceil(l.length / 2); return [...l.slice(0, k), { ...sorteia(o), mix: 1 }, ...l.slice(k)]; };
-const livre = id => id == 'a1' || !!G.conv;
+/* o que abre sem convite. Para o trial com uma aula, basta trocar por ['a1'] */
+const ABERTAS = [], temAcesso = () => !!G.conv;
+const livre = id => ABERTAS.includes(id) || temAcesso();
 const comeca = id => !livre(id) ? convite(() => comeca(id)) : G.modo || !par(id).mic ? abre(id, true) : (abreVazio(), comoTocar(() => abre(id, true)));
 const abreVazio = () => { volta = document.activeElement; L = { i: 0, nt: [], t0: Date.now() }; A.style.setProperty('--bg', '#ffc629'); A.style.setProperty('--sh', '#f7a90c'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden'; };
 function abre(id, direto) {
-  if (!livre(id)) return convite(() => abre(id, direto));
   au(); if (L) limpa(); const p = par(id), c = corda(p.c), e = estado(id), s = sabe(), falta = G.par[id] ? [] : (G.modo == 'mic' && p.mic || p.usa).filter(x => !s.has(x) && !p.s.some(y => y.t == 'som' && y.c == x)), cor0 = { bg: c.bg, sh: c.sh }, rv = e == 'nova' && sugere().due, ex = rv && rv.s.find(x => x.t == 'pulo' || x.t == 'ouv' || x.t == 'jam' && !x.m), todas = [...falta.map(som), ...p.s.slice(0, -1), ...(ex ? [{ ...ex, mix: 1, rev: rv.id }] : []), p.s.at(-1)], curta0 = p.s.filter(x => x.t != 'teo' && x.t != 'som' && x.t != 'mao').slice(-3), curta = e == 'due' ? mistura(id, curta0) : curta0;
   if (A.hidden) volta = document.activeElement; L = { i: 0, nt: [], t0: L?.t0 || Date.now(), fez: L?.fez }; A.style.setProperty('--bg', c.bg); A.style.setProperty('--sh', c.sh); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden';
   if (direto && G.pausa?.id == id) { const q = G.pausa; return abreAula({ id, s: q.s, i: q.i, nt: q.nt, ...cor0 }); }
   if (direto) return abreAula({ id, s: e == 'nova' ? todas : curta, bg: c.bg, sh: c.sh });
   const dd = e == 'ok' && Math.max(1, Math.round((G.par[id].v - meiaNoite()) / DIA)), cor = { bg: c.bg, sh: c.sh };
-  moldura(c.n, esc(p.n), `Objetivo: ${esc(p.o[0].toLowerCase() + p.o.slice(1))}`, `<ol class="ets">${todas.map((x, i) => `<li><button data-e="${i}"><b>${i + 1}</b><span>${esc(nomeE(x))}</span></button></li>`).join('')}</ol><p class="ret">${falta.length ? `Você ainda não viu ${falta.join(' e ')}. A aula ensina antes.` : e == 'ok' ? `Em dia. A próxima revisão é ${dd > 1 ? `em ${dd} dias` : 'amanhã'}. Toque em uma etapa para rever só ela.` : e == 'due' ? 'Está na hora de uma revisão curta.' : 'Leva uns 5 minutos.'}</p>`, `<button class="b go" data-ini>${e == 'nova' ? 'Começar' : 'Revisar'}</button>${e == 'nova' ? '<button class="b" data-ja>Já sei isso</button>' : '<button class="b" data-td>Fazer tudo de novo</button>'}`);
+  const novos = [...new Set([...p.s.filter(x => x.t == 'som').map(x => x.c), ...p.usa])].slice(0, 6);
+  moldura(`${c.n}. ${tempoDe(todas)} minutos`, esc(p.k), esc(SOBRE[id]), `${novos.length ? `<div class="cpa">${novos.map(x => diag(x, F[x]).replace('<svg', `<svg style="--c:${COR[x]}"`)).join('')}</div>` : ''}<ol class="ets">${todas.map((x, i) => `<li><button data-e="${i}"><b>${i + 1}</b><span>${esc(nomeE(x))}</span></button></li>`).join('')}</ol><p class="ret">${falta.length ? `Você ainda não viu ${falta.join(' e ')}. A aula ensina antes.` : e == 'ok' ? `Em dia. A próxima revisão é ${dd > 1 ? `em ${dd} dias` : 'amanhã'}. Toque em uma etapa para rever só ela.` : e == 'due' ? 'Está na hora de uma revisão curta.' : livre(id) ? 'Toque em Começar, ou em uma etapa para ver só ela.' : 'Para fazer a aula, entre com o seu convite.'}</p>`, `<button class="b go" data-ini>${!livre(id) ? 'Entrar com convite' : e == 'nova' ? 'Começar' : 'Revisar'}</button>${!livre(id) ? '' : e == 'nova' ? '<button class="b" data-ja>Já sei isso</button>' : '<button class="b" data-td>Fazer tudo de novo</button>'}`);
   $('.prog', A).innerHTML = ''; $('[data-z=modo]', A)?.remove();
+  /* sem convite dá para ver o que a aula tem, mas não para começar */
+  if (!livre(id)) return A.querySelectorAll('[data-ini], [data-e]').forEach(b => b.onclick = () => convite(() => { pagina(); abre(id, true); }));
   $('[data-ini]', A).onclick = () => abreAula({ id, s: e == 'nova' ? todas : curta, ...cor }); const td = $('[data-td]', A), ja = $('[data-ja]', A); if (td) td.onclick = () => abreAula({ id, s: todas, ...cor });
   if (ja) ja.onclick = () => { G.par[id] = { l: 3, v: meiaNoite(INT[3]), n: 0, u: Date.now() }; guarda(); fecha(); };
   $('.ets', A).onclick = ev => { const b = ev.target.closest('[data-e]'); if (b) abreAula({ s: [todas[+b.dataset.e]], ...cor, fim: () => abre(id) }); };
@@ -343,14 +378,21 @@ function abre(id, direto) {
 
 /* ---------- acesso antecipado ----------
    convites.js guarda só o resumo (SHA-256) de cada código. É uma porta de entrada, não uma trava: o site é estático. */
-const PEDIR = 'https://github.com/Lorenalgm/pulga_cifras/issues/new?title=Quero%20um%20convite';
+/* o pedido vai para api/convite.js, que guarda o e-mail em um armazenamento privado */
+async function pedeConvite(f) {
+  const d = f.querySelector('[role=status]'), b = f.querySelector('button'), e = f.elements.email.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { d.textContent = 'Confira o e-mail. Parece que falta alguma coisa.'; return f.elements.email.focus(); }
+  b.disabled = true; d.textContent = 'Enviando.'; let ok = false; try { ok = (await fetch('api/convite', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e, site: f.elements.site.value, instrumento: inst() }) })).ok; } catch {}
+  b.disabled = false; if (!ok) return d.textContent = 'O pedido não foi enviado. Confira a internet e tente de novo.'; f.innerHTML = '<p class="cvok" role="status" tabindex="-1"><strong>Pedido enviado.</strong> Quando houver vaga, o convite chega nesse e-mail.</p>'; f.firstChild.focus();
+}
+const formPede = (t = 'Ainda não tem? Peça com o seu e-mail') => `<form class="cvp" novalidate><label>${t}<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="voce@exemplo.com" maxlength="120" required></label><input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="mel"><p class="ret" role="status"></p><div class="fx"><button class="b">Pedir convite</button></div><p class="lgpd">O e-mail é usado só para enviar o convite.</p></form>`;
+document.addEventListener('submit', e => { if (e.target.classList.contains('cvp')) { e.preventDefault(); pedeConvite(e.target); } });
 async function tentaConvite(cod) {
   const x = String(cod || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (x.length < 6 || !crypto.subtle) return false;
   const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(x)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
   if (!(window.PULGA_CONVITES || []).includes(h)) return false; G.conv = h.slice(0, 8); guarda(); return true;
 }
 function convite(ok) {
-  if (L) limpa(); abreVazio(); moldura('', 'Acesso antecipado', 'A primeira aula é aberta. Para as outras 95, use o seu convite.', `<form class="cvf"><label>Código do convite<input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PULGA-0000-0000" required></label><p class="ret" role="status"></p><div class="fx"><button class="b go">Entrar</button><a class="b" href="${PEDIR}" target="_blank" rel="noopener">Pedir convite</a></div></form>`, '', 'oi'); $('[data-z=modo]', A)?.remove();
+  if (L) limpa(); abreVazio(); moldura('', 'Entre com seu convite', 'As aulas e os desafios estão em acesso antecipado.', `<form class="cvf"><label>Código do convite<input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PULGA-0000-0000" required></label><p class="ret" role="status"></p><div class="fx"><button class="b go">Entrar</button></div></form>${formPede()}`, '', 'oi'); $('[data-z=modo]', A)?.remove();
   $('.cvf', A).onsubmit = async e => { e.preventDefault(); if (!await tentaConvite(e.target.c.value)) { reage('errou'); return $('.ret', A).textContent = 'Esse código não existe. Confira as letras e tente de novo.'; } fecha(); ok(); };
 }
 
@@ -362,23 +404,23 @@ const MAO = {
   sobe: { t: 'Volte com o dedo para cima', s: 'É a seta para cima. A mão já desceu, agora ela só volta.', p: ['Use a ponta macia do mesmo dedo, não a unha.', 'Roce de leve. Não faz mal pegar só duas ou três cordas.', 'A mão fica indo e voltando, sem parar.'], m: 'Desça e suba três vezes.' },
   puxa: { t: 'Toque uma corda de cada vez', s: 'Isso não é batida. Aqui o dedo puxa uma corda só.', p: ['Encoste a ponta do polegar na corda.', 'Empurre de leve até ela escapar e soar.', 'Pule para a corda seguinte.'], m: 'Toque três cordas, uma por vez.' },
 };
-const maoS = k => `<svg class="ms" viewBox="0 0 560 330" role="img" aria-label="${MAO[k].t}"><rect x="-20" y="-20" width="330" height="370" rx="120" fill="#b4501f"/><rect x="-20" y="-6" width="314" height="342" rx="108" fill="#e07b34"/><circle cx="190" cy="165" r="86" fill="#fff3d6"/><circle cx="190" cy="165" r="72" fill="${INK}"/><rect x="262" y="82" width="320" height="166" fill="${INK}"/>${[330, 420, 510].map(x => `<rect x="${x}" y="82" width="5" height="166" fill="#a57b4f"/>`).join('')}${[0, 1, 2, 3].map(i => `<path class="ch" d="M0 ${105 + i * 40}H560" stroke="#fff" stroke-width="${[3.5, 5, 4.5, 3][i]}"/>`).join('')}<text x="548" y="70" text-anchor="end">perto do rosto</text><text x="548" y="278" text-anchor="end">perto do chão</text><g class="mm"><path d="M-150 40Q-90 8-44 6" stroke="#d11c60" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M-58-30Q-20-48 14-30Q34-10 24 22Q8 48-28 46Q-62 40-66 6Z" fill="#ff3d7f"/><path d="M-50 20q22 10 44 4M-46 33q18 8 34 4" stroke="#d11c60" stroke-width="5" fill="none" stroke-linecap="round"/>${k == 'puxa' ? '<path d="M4 6Q34 14 52 30" stroke="#ff3d7f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M45 20q9 3 13 12" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" fill="none"/>' : `<path d="M12-10Q44-6 58 16" stroke="#ff3d7f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${k == 'desce' ? 'M60 13q4 6 3 13' : 'M52 8q-2 6 1 12'}" stroke="#fff3dc" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-8-20Q16-24 30-8" stroke="#d11c60" stroke-width="15" fill="none" stroke-linecap="round"/>`}</g><path class="st" d="${k == 'sobe' ? 'M80 262V76M56 104l24-30 24 30' : k == 'desce' ? 'M80 76V262M56 234l24 30 24-30' : ''}" stroke="#fff3dc" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const maoS = k => `<svg class="ms" viewBox="0 0 560 330" role="img" aria-label="${MAO[k].t}"><rect x="-20" y="-20" width="330" height="370" rx="120" fill="#b4501f"/><rect x="-20" y="-6" width="314" height="342" rx="108" fill="#e07b34"/><circle cx="190" cy="165" r="86" fill="#fff3d6"/><circle cx="190" cy="165" r="72" fill="${INK}"/><rect x="262" y="82" width="320" height="166" fill="${INK}"/>${[330, 420, 510].map(x => `<rect x="${x}" y="82" width="5" height="166" fill="#a57b4f"/>`).join('')}${IX.map(i => `<path class="ch" d="M0 ${105 + i * 120 / (SOLTA.length - 1)}H560" stroke="#fff" stroke-width="${(SOLTA.length > 4 ? [6, 5.2, 4.4, 3.6, 3, 2.6] : [3.5, 5, 4.5, 3])[i]}"/>`).join('')}<text x="548" y="70" text-anchor="end">perto do rosto</text><text x="548" y="278" text-anchor="end">perto do chão</text><g class="mm"><path d="M-150 40Q-90 8-44 6" stroke="#d11c60" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M-58-30Q-20-48 14-30Q34-10 24 22Q8 48-28 46Q-62 40-66 6Z" fill="#ff3d7f"/><path d="M-50 20q22 10 44 4M-46 33q18 8 34 4" stroke="#d11c60" stroke-width="5" fill="none" stroke-linecap="round"/>${k == 'puxa' ? '<path d="M4 6Q34 14 52 30" stroke="#ff3d7f" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M45 20q9 3 13 12" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" fill="none"/>' : `<path d="M12-10Q44-6 58 16" stroke="#ff3d7f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${k == 'desce' ? 'M60 13q4 6 3 13' : 'M52 8q-2 6 1 12'}" stroke="#fff3dc" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M-8-20Q16-24 30-8" stroke="#d11c60" stroke-width="15" fill="none" stroke-linecap="round"/>`}</g><path class="st" d="${k == 'sobe' ? 'M80 262V76M56 104l24-30 24 30' : k == 'desce' ? 'M80 76V262M56 234l24 30 24-30' : ''}" stroke="#fff3dc" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ETAPA = {
   mao({ k }, ok) {
-    const M = MAO[k], mic = G.modo == 'mic', yc = i => 105 + i * 40; let n = 0, i1 = 0;
+    const M = MAO[k], mic = G.modo == 'mic', yc = i => 105 + i * 120 / (SOLTA.length - 1), meio = SOLTA.length - 1; let n = 0, i1 = 0;
     moldura('Entenda', M.t, M.s, `<div class="maoc"><div class="mv1">${maoS(k)}</div><ol class="pas">${M.p.map((x, i) => `<li><b>${i + 1}</b>${x}</li>`).join('')}</ol></div><div class="placar gr8" aria-hidden="true"><i></i><i></i><i></i></div><p class="ret" role="status">${mic ? M.m : tecl() ? 'Passe o mouse apertado pelas cordas do desenho, três vezes, ou use a tecla espaço.' : 'Passe o dedo nas cordas do desenho, três vezes.'}</p>`); const feito = seguir(ok), g = $('.mm', A), sv = $('.ms', A), v = vez;
     const bal = i => calmo() || $$('.ch', A)[i]?.animate([{ transform: 'translateY(4px)' }, { transform: 'translateY(-3px)' }, { transform: 'none' }], { duration: 130, iterations: 2 });
-    const conta = () => { if (n > 2) return; $$('.placar i', A)[n++].className = 'ok'; if (n == 3) { $('.ret', A).textContent = 'É assim mesmo.'; feito(); } };
+    const conta = () => { if (n > 2) return; $$('.placar i', A)[n++].className = 'ok'; if (n == 3) { $('.ret', A).textContent = 'Isso mesmo.'; feito(); } };
     /* a mão mostra o movimento sem parar; o som só toca fora do microfone */
     const p0 = -52, y0 = 64, y1 = 250; g.style.transform = `translate(${150 + p0}px,${k == 'sobe' ? y1 : y0}px)`;
-    const passa = () => { if (v != vez) return; const X = 150 + p0, tr = y => `translate(${X}px,${y}px)`; if (k == 'puxa') { const s = i1++ % 4, y = yc(s) - 34; if (!calmo()) g.animate([{ transform: tr(y - 6) }, { transform: tr(y), offset: .5 }, { transform: tr(y + 14), offset: .62 }, { transform: tr(y + 4) }], { duration: 900, fill: 'forwards' }); setTimeout(() => v == vez && bal(s), 520); return setTimeout(passa, 1150); }
-      const de = k == 'sobe' ? y1 : y0, at = k == 'sobe' ? y0 : y1; if (!calmo()) g.animate([{ transform: tr(de) }, { transform: tr(at), offset: .3 }, { transform: tr(at), offset: .5 }, { transform: tr(de) }], { duration: 1900, easing: 'ease-in-out' }); (k == 'sobe' ? [3, 2, 1, 0] : [0, 1, 2, 3]).forEach((s, i) => setTimeout(() => v == vez && bal(s), 200 + i * 80)); setTimeout(passa, 2300); };
+    const passa = () => { if (v != vez) return; const X = 150 + p0, tr = y => `translate(${X}px,${y}px)`; if (k == 'puxa') { const s = i1++ % SOLTA.length, y = yc(s) - 34; if (!calmo()) g.animate([{ transform: tr(y - 6) }, { transform: tr(y), offset: .5 }, { transform: tr(y + 14), offset: .62 }, { transform: tr(y + 4) }], { duration: 900, fill: 'forwards' }); setTimeout(() => v == vez && bal(s), 520); return setTimeout(passa, 1150); }
+      const de = k == 'sobe' ? y1 : y0, at = k == 'sobe' ? y0 : y1; if (!calmo()) g.animate([{ transform: tr(de) }, { transform: tr(at), offset: .3 }, { transform: tr(at), offset: .5 }, { transform: tr(de) }], { duration: 1900, easing: 'ease-in-out' }); (k == 'sobe' ? [...IX].reverse() : IX).forEach((s, i) => setTimeout(() => v == vez && bal(s), 200 + i * 320 / SOLTA.length)); setTimeout(passa, 2300); };
     passa();
     if (mic) return void escuta((x, e) => { if (x == 'acorde' && limpo(e) && (k == 'puxa' ? e.f : acordeDe(e.v))) conta(); });
-    let y = null, c = 0; const yy = e => { const b = sv.getBoundingClientRect(); return (e.clientY - b.top) / b.height * 330; }, toc = s => { nota(SOLTA[s]); bal(s); c++; if (k == 'puxa' || c == 3) conta(); };
-    sv.onpointerdown = e => { y = yy(e); c = 0; try { sv.setPointerCapture(e.pointerId); } catch {} if (k == 'puxa') { const s = [0, 1, 2, 3].find(s => Math.abs(yc(s) - y) < 20); if (s != null) toc(s); y = null; } };
-    sv.onpointermove = e => { if (y == null) return; const q = yy(e); [0, 1, 2, 3].forEach(s => { if ((y < yc(s)) != (q < yc(s))) toc(s); }); y = q; }; sv.onpointerup = sv.onpointercancel = () => y = null;
-    golpe(() => { if (k == 'puxa') nota(SOLTA[n % 4]); else toca(F.solta, 0, k == 'sobe'); conta(); });
+    let y = null, c = 0; const yy = e => { const b = sv.getBoundingClientRect(); return (e.clientY - b.top) / b.height * 330; }, toc = s => { nota(SOLTA[s]); bal(s); c++; if (k == 'puxa' || c == meio) conta(); };
+    sv.onpointerdown = e => { y = yy(e); c = 0; try { sv.setPointerCapture(e.pointerId); } catch {} if (k == 'puxa') { const s = IX.find(s => Math.abs(yc(s) - y) < 60 / meio); if (s != null) toc(s); y = null; } };
+    sv.onpointermove = e => { if (y == null) return; const q = yy(e); IX.forEach(s => { if ((y < yc(s)) != (q < yc(s))) toc(s); }); y = q; }; sv.onpointerup = sv.onpointercancel = () => y = null;
+    golpe(() => { if (k == 'puxa') nota(SOLTA[n % SOLTA.length]); else toca(F.solta, 0, k == 'sobe'); conta(); });
   },
 
   /* gravar a mesma levada de tempos em tempos: 16 golpes, C e Am */
@@ -387,10 +429,10 @@ const ETAPA = {
   /* um acorde, até soar limpo quatro vezes */
   som({ c }, ok) {
     let n = 0; const mic = G.modo == 'mic';
-    moldura('Toque', `Faça o ${c}`, DICA[c], `<div class="duo"><div class="br"></div><div class="lado"><span class="gr" style="--c:${COR[c]}">${c}</span><div class="ct4" role="status">${mic ? '<i></i><i></i><i></i><i></i>' : ''}</div><p class="ret">${mic ? 'Toque quatro vezes, de cima para baixo.' : 'Toque nas cordas do desenho para ouvir cada uma.'}</p></div></div>`, `<button class="b" data-o>Ouvir o ${c}</button><button class="b ${mic ? '' : 'go'}" data-k>${mic ? 'Já soou bem' : G.modo == 'so' ? 'Soou limpo' : 'Continuar'}</button>`);
+    moldura('Toque', `Monte o acorde ${c}`, DICA[c], `<div class="duo"><div class="br"></div><div class="lado"><span class="gr" style="--c:${COR[c]}">${c}</span><div class="ct4" role="status">${mic ? '<i></i><i></i><i></i><i></i>' : ''}</div><p class="ret">${mic ? 'Toque o acorde quatro vezes.' : 'Toque nas cordas do desenho para ouvir cada uma.'}</p></div></div>`, `<button class="b" data-o>Ouvir o ${c}</button><button class="b ${mic ? '' : 'go'}" data-k>${mic ? 'Já soou bem' : G.modo == 'so' ? 'Saiu limpo' : 'Continuar'}</button>`);
     const br = $('.br', A); braco(br, F[c]); comPatas(br); braco(br, F[c]); $('[data-o]', A).onclick = () => { mudo = performance.now() + 1500; toca(F[c]); vibra(br); }; $('[data-k]', A).onclick = () => ok(null); let mudo = 0;
     if (!surdo()) setTimeout(() => L && $('.br', A) == br && $('[data-o]', A).click(), 350);
-    if (mic) escuta((k, e) => { if (k != 'acorde' || performance.now() < mudo) return; const r = confere(e.v, c), m = $('.ret', A); if (r.ok) { vibra(br); $$('.ct4 i', A)[n]?.classList.add('on'); n++; m.textContent = ['', 'Soou.', 'De novo.', 'Mais uma.', 'Limpo.'][n]; if (n < 4) reage('pulando'); if (n == 4) { reage('comemorando'); const v = vez; setTimeout(() => v == vez && ok(1), 1100); } } else m.textContent = r.ouvi == 'solta' ? 'Parece que as cordas estão soltas. Aperte mais perto do traste.' : F[r.ouvi] && r.ouvi != c ? `Ouvi algo parecido com ${r.ouvi}. Confira os dedos.` : (reage('ouvindo'), 'Não ficou claro. Toque corda por corda para achar a abafada.'); });
+    if (mic) escuta((k, e) => { if (k != 'acorde' || performance.now() < mudo) return; const r = confere(e.v, c), m = $('.ret', A); if (r.ok) { vibra(br); $$('.ct4 i', A)[n]?.classList.add('on'); n++; m.textContent = ['', 'Boa. Mais três.', 'Isso. Mais duas.', 'Falta uma.', 'Saiu limpo.'][n]; if (n < 4) reage('pulando'); if (n == 4) { reage('comemorando'); const v = vez; setTimeout(() => v == vez && ok(1), 1100); } } else m.textContent = r.ouvi == 'solta' ? 'Parece que as cordas estão soltas. Aperte perto do traste, a barrinha de metal.' : F[r.ouvi] && r.ouvi != c ? `Ouvi algo parecido com ${r.ouvi}. Confira os dedos.` : (reage('ouvindo'), 'Não ficou claro. Toque corda por corda para achar a abafada.'); });
   },
 
   /* tocar junto: a pulga cai em cada quadro no tempo, e cada golpe responde na hora */
@@ -444,7 +486,7 @@ const ETAPA = {
         if (mic && dif.length > 3) { G.lat = lat; guarda(); passos.forEach(p => { if (p.t && !p.som) marca(p, julga(p.cru - lat)); }); }
         passos.forEach(p => p.k || marca(p, 'nao')); const q = k => passos.filter(p => p.k == k).length, n = q('ok'), pior = ['nao', 'cedo', 'tarde', 'qs'].sort((x, y) => q(y) - q(x))[0], nota0 = (n + .5 * (q('cedo') + q('tarde') + q('qs'))) / passos.length;
         const dica = n == passos.length ? 'Todos no tempo.' : { nao: G.modo == 'mic' ? 'Os que faltaram não foram ouvidos. Toque mais perto do microfone, em todas as setas.' : 'Faltou tocar em algumas setas.', cedo: 'A maioria dos erros saiu cedo. Espere a pulga cair.', tarde: 'A maioria dos erros saiu tarde. Siga o tique, sem esperar o quadro acender.', qs: G.modo == 'tela' ? 'O tempo foi bem, mas o acorde era outro. Olhe o próximo antes da troca.' : 'O tempo foi bem, mas o acorde soou diferente. Confira o dedo e a afinação.' }[pior], bom = nota0 >= .6; reage(bom ? 'comemorando' : 'errou');
-        if (s.grava) { const blob = fita0 && await fita0(); guardando = false; if (!L) return; L.gravou = !!blob?.size && await Fita.guarda({ dia: chave(), t: Date.now(), nf: feitas(), nota: Math.round(n / passos.length * 100), som: blob }); if (!L) return; return ok(nota0); }
+        if (s.grava) { const blob = fita0 && await fita0(); guardando = false; if (!L) return; L.gravou = !!blob?.size && await Fita.guarda({ ins: S.g.ins, dia: chave(), t: Date.now(), nf: feitas(), nota: Math.round(n / passos.length * 100), som: blob }); if (!L) return; return ok(nota0); }
         anota('tempo', L.id || '', n / passos.length * 100); limpaPads(); gr.textContent = n; gr.style.setProperty('--c', '#fff'); $('.nx', A).textContent = `de ${passos.length} no tempo`; $('.sub', A).textContent = dica;
         pe(`${bom ? rep(0) : rep(-12, 1)}<button class="b ${bom ? 'go' : ''}" data-k>Continuar</button>`); $('[data-k]', A).onclick = () => ok(nota0); liga(); $('.pe .go', A).focus();
       }
@@ -490,22 +532,27 @@ const ETAPA = {
   },
 
   /* uma nota por vez: dedilhado de um acorde ou melodia. Só avança quando a nota certa soa */
-  notas({ l, n: tt }, ok) {
+  notas({ l: l0, n: tt }, ok) {
+    /* no violão, o dedilhado usa o baixo do acorde e as três cordas finas; a melodia desce uma oitava e vai para a corda que alcança a nota */
+    const l = !ehV() ? l0 : l0.map(([s, f, c]) => { if (c) { const q = s ? s + 2 : F[c].findIndex(x => x >= 0); return [q, F[c][q], c]; } const m = UK.SOLTA[s] + f - 12, q = IX.findLast(x => SOLTA[x] <= m); return [q, m - SOLTA[q]]; });
     let i = 0, erros = 0; const mic = G.modo == 'mic', mid = x => SOLTA[x[0]] + x[1], comC = !!l[0][2];
-    moldura('Toque', tt, mic ? 'Toque só a corda marcada. A próxima aparece quando a nota soar.' : G.modo == 'so' ? 'Toque a corda marcada e aperte espaço a cada nota.' : `Toque na corda marcada do desenho${tecl() ? ', ou use as teclas de 1 a 4' : ''}.`, `<div class="br so"></div>${G.modo == 'tela' ? `<div class="cordb">${SOLTA.map((m, s) => `<button class="b" data-s="${s}" data-tecla="${s + 1}">${nome(m)}</button>`).join('')}</div>` : ''}<div class="fita" aria-hidden="true">${l.map(x => `<i style="--n:2;--c:${x[2] ? COR[x[2]] : 'var(--sh)'}">${nome(mid(x))}</i>`).join('')}</div><p class="ret" role="status"></p>`, '<button class="b" data-o>Ouvir</button><button class="b" data-pl>Pular</button>');
+    moldura('Toque', tt, mic ? 'Toque só a corda marcada. A próxima aparece quando a nota soar.' : G.modo == 'so' ? 'Toque a corda marcada e aperte espaço a cada nota.' : `Toque na corda marcada do desenho${tecl() ? `, ou use as teclas de 1 a ${SOLTA.length}` : ''}.`, `<div class="br so"></div>${G.modo == 'tela' ? `<div class="cordb">${SOLTA.map((m, s) => `<button class="b" data-s="${s}" data-tecla="${s + 1}">${CN[s]}</button>`).join('')}</div>` : ''}<div class="fita" aria-hidden="true">${l.map(x => `<i style="--n:2;--c:${x[2] ? COR[x[2]] : 'var(--sh)'}">${nome(mid(x))}</i>`).join('')}</div><p class="ret" role="status"></p>`, '<button class="b" data-o>Ouvir</button><button class="b" data-pl>Pular</button>');
     const br = $('.br', A), fi = $('.fita', A), it = $$('.fita i', A), diz = t => $('.ret', A).textContent = t, v = vez;
-    const mostra = () => { const x = l[i], f = comC ? F[x[2]] : [0, 1, 2, 3].map(s => s == x[0] ? x[1] : 0); braco(br, f, s => G.modo == 'tela' && toque(s)); const mi = $('.mira', br); mi.setAttribute('opacity', 1); mi.setAttribute('cx', esp(x[1] ? BX(x[1]) : 34)); mi.setAttribute('cy', BY(x[0])); it.forEach((e, j) => e.className = j < i ? 'fe' : j == i ? 'on ft' : ''); fi.scrollTo({ left: it[i].offsetLeft - fi.clientWidth / 3, behavior: calmo() ? 'auto' : 'smooth' }); diz(`${x[2] ? x[2] + ': c' : 'C'}orda ${nome(SOLTA[x[0]])}${x[1] && !comC ? `, casa ${x[1]}` : ''}.`); };
+    const mostra = () => { const x = l[i], f = comC ? F[x[2]] : IX.map(s => s == x[0] ? x[1] : 0); braco(br, f, s => G.modo == 'tela' && toque(s)); const mi = $('.mira', br); mi.setAttribute('opacity', 1); mi.setAttribute('cx', esp(x[1] ? BX(x[1]) : 34)); mi.setAttribute('cy', BY(x[0])); it.forEach((e, j) => e.className = j < i ? 'fe' : j == i ? 'on ft' : ''); fi.scrollTo({ left: it[i].offsetLeft - fi.clientWidth / 3, behavior: calmo() ? 'auto' : 'smooth' }); diz(`${x[2] ? x[2] + ': c' : 'C'}orda ${CN[x[0]]}${x[1] && !comC ? `, casa ${x[1]}` : ''}.`); };
     const certo = () => { vibra(br, l[i][0]); i++; erros = 0; if (i < l.length) return mostra(); it.at(-1).className = 'fe'; limpa(); diz('Você tocou todas as notas.'); if (!surdo()) nota(84, au().currentTime + .2, .2); pe('<button class="b" data-r>De novo</button><button class="b go" data-k>Continuar</button>'); $('[data-r]', A).onclick = () => { limpa(); ETAPA.notas({ l, n: tt }, ok); }; $('[data-k]', A).onclick = () => ok(1); };
-    const toque = s => { if (i >= l.length) return; if (s == l[i][0]) certo(); else diz(`Essa é a corda ${nome(SOLTA[s])}. Procure a ${nome(SOLTA[l[i][0]])}.`); };
+    const toque = s => { if (i >= l.length) return; if (s == l[i][0]) certo(); else diz(`Essa é a corda ${CN[s]}. Procure a ${CN[l[i][0]]}.`); };
     mostra(); $('[data-pl]', A).onclick = () => ok(null); let ate = 0;
     $('[data-o]', A).onclick = () => { const c = au(), z = .34; ate = performance.now() + (l.length - i) * z * 1e3 + 500; l.slice(i).forEach((x, j) => nota(mid(x), c.currentTime + .05 + j * z)); };
-    $$('.cordb [data-s]', A).forEach(b => b.onclick = () => { const s = +b.dataset.s; nota(SOLTA[s] + br._f[s]); toque(s); });
+    $$('.cordb [data-s]', A).forEach(b => b.onclick = () => { const s = +b.dataset.s; br._f[s] >= 0 && nota(SOLTA[s] + br._f[s]); toque(s); });
     if (G.modo == 'so') golpe(certo);
     /* no dedilhado as cordas anteriores continuam soando: em vez do volume geral, olha se a nota procurada cresceu */
     if (mic) {
-      let h = [], de = -1, ult = 0, seg = 0; const livreJa = () => v == vez && i < l.length && performance.now() > ate && !(surdo() && agora() < soaAte), acerta = () => { ult = performance.now(); certo(); };
-      const iv = setInterval(() => { if (!Mic.an || !livreJa()) return; const m = mid(l[i]), q = Mic.vetor(), a = q[m - 59]; if (de != i) { de = i; h = []; seg = 0; } const p = Math.min(...h); h.push(a); if (h.length > 9) h.shift(); const sim = h.length > 2 && performance.now() - ult > 150 && Mic.nivel > .006 && a >= Math.max(...q) * .55 && a > p * 1.22 && a > q[m - 60] * 1.15 && a > (q[m - 58] || 0) * 1.15; seg = sim ? seg + 1 : 0; if (seg > 2) acerta(); }, 30); noFim(() => clearInterval(iv));
-      escuta((k, e) => { if (k != 'acorde' || !livreJa() || performance.now() - ult < 350) return; const m = mid(l[i]), t = e.f ? 69 + 12 * Math.log2(e.f / 440) : 0; if (Math.abs(t - m) < .6) return acerta(); if (++erros > 1) diz(t ? `Ouvi ${nome(Math.round(t))}. Procure ${nome(m)}, na corda ${nome(SOLTA[l[i][0]])}.` : `Procure a corda ${nome(SOLTA[l[i][0]])}.`); });
+      let h = [], de = -1, ult = 0, seg = 0;
+      /* no violão as notas são graves demais para separar só pela fundamental: ela e mais um harmônico precisam crescer */
+      const grave = m => { const p = Mic.parciais(m), b = p.map((_, j) => Math.min(...h.map(x => x[j]))), alto = p.some((x, j) => j && x[1] && x[0] > b[j] * 1.35) && p.reduce((t, x) => t + x[0], 0) > b.reduce((t, x) => t + x, 0) * 1.12; h.push(p.map(x => x[0])); if (h.length > 9) h.shift(); if (i && mid(l[i - 1]) == m && h.length > 2 && alto && p[0][0] > Math.max(p[1][0], p[2][0]) * .32) return true; const cresce = p.map((x, j) => x[0] > b[j] * 1.2); return h.length > 2 && Mic.nivel > .006 && cresce[0] && p[0][0] > Math.max(p[1][0], p[2][0]) * .32 && (cresce[1] && p[1][1] || cresce[2] && p[2][1]) && (p[0][1] || m < 57); };
+      const livreJa = () => v == vez && i < l.length && performance.now() > ate && !(surdo() && agora() < soaAte), acerta = () => { ult = performance.now(); certo(); };
+      const iv = setInterval(() => { if (!Mic.an || !livreJa()) return; const m = mid(l[i]); if (ehV()) { if (de != i) { de = i; h = []; seg = 0; } seg = grave(m) && performance.now() - ult > 150 ? seg + 1 : 0; if (seg > 2) acerta(); return; } const q = Mic.vetor(), a = q[m - LO]; if (de != i) { de = i; h = []; seg = 0; } const p = Math.min(...h); h.push(a); if (h.length > 9) h.shift(); const sim = h.length > 2 && performance.now() - ult > 150 && Mic.nivel > .006 && a >= Math.max(...q) * .55 && a > p * 1.22 && a > (q[m - LO - 1] || 0) * 1.15 && a > (q[m - LO + 1] || 0) * 1.15; seg = sim ? seg + 1 : 0; if (seg > 2) acerta(); }, 30); noFim(() => clearInterval(iv));
+      escuta((k, e) => { if (k != 'acorde' || !livreJa() || performance.now() - ult < 350) return; const m = mid(l[i]), t = e.f ? 69 + 12 * Math.log2(e.f / 440) : 0; if (Math.abs(t - m) < .6) return acerta(); if (++erros > 1) diz(t ? `Ouvi ${nome(Math.round(t))}. Procure ${nome(m)}, na corda ${CN[l[i][0]]}.` : `Procure a corda ${CN[l[i][0]]}.`); });
     }
   },
 
@@ -517,21 +564,21 @@ const ETAPA = {
     const levada = p => { const c = au(), z = .27; for (let j = 0; j < p.length * 2; j++) { const g = p[j % p.length]; if (g != '-') toca(F.C, c.currentTime + .05 + j * z, g == 'u'); } };
     const conta = t => { const c = au(); for (let j = 0; j < 12; j++) toca(F.C, c.currentTime + .05 + j * .42, false, j % t ? .32 : 1.05); };
     /* duas respostas: na tela são botões; no ukulele, dois acordes ou duas cordas */
-    const DUAS = { casa: [['casa', 'Terminou', c1], ['ar', 'Falta um acorde', c2]], dif: [['maior', 'Maior', 'C'], ['menor', 'Menor', 'Am']], metro: [['3', 'Conta até 3', 'C'], ['4', 'Conta até 4', 'Am']], ritmo: op.map((p, j) => [p, '', ['C', 'Am'][j]]), sobe: [['sobe', 'Subiu', 'a corda lá'], ['desce', 'Desceu', 'a corda dó']] }[k];
-    const TI = { cor: [`${op.join(' ou ')}?`, 'Ouça quantas vezes quiser.'], corda: ['Qual corda tocou?', 'Toque nela no desenho.'], casa: ['Terminou ou falta um acorde?', 'São quatro acordes. Preste atenção no último.'], seq: ['Que sequência é essa?', `Começa em ${op[0]}. Descubra os outros três.`], qual: ['Qual acorde é?', 'Ouça e escolha.'], dif: ['Maior ou menor?', 'Ouça e escolha.'], sobe: ['A segunda nota subiu ou desceu?', 'São duas notas.'], metro: ['Conta até 3 ou até 4?', 'O golpe mais forte é o 1.'], ritmo: ['Qual batida é essa?', 'Ela toca duas vezes. Ache o desenho.'], eco: ['Repita as notas', `São ${tam}. Toque nas cordas, na mesma ordem.`] }[k];
-    const TM = { cor: 'Ouça e toque no ukulele o acorde que você reconheceu.', qual: 'Ouça e toque no ukulele o acorde que você reconheceu.', corda: 'Ouça e toque a mesma corda no ukulele.', seq: `Começa em ${op[0]}. Toque os outros três no ukulele.`, eco: `São ${tam} notas, todas em cordas soltas. Repita no ukulele.`, casa: `Toque ${c1} se terminou, ou ${c2} se falta um acorde.`, dif: 'Toque C se for maior, ou Am se for menor.', metro: 'Toque C se conta até 3, ou Am se conta até 4.', ritmo: 'Toque C para a primeira, ou Am para a segunda.', sobe: 'Toque a corda lá se subiu, ou a corda dó se desceu.' }[k];
+    const DUAS = { casa: [['casa', 'Terminou', c1], ['ar', 'Falta um acorde', c2]], dif: [['maior', 'Maior', 'C'], ['menor', 'Menor', 'Am']], metro: [['3', 'Conta até 3', 'C'], ['4', 'Conta até 4', 'Am']], ritmo: op.map((p, j) => [p, '', ['C', 'Am'][j]]), sobe: [['sobe', 'Subiu', ''], ['desce', 'Desceu', '']] }[k];
+    const TI = { cor: [`${op.join(' ou ')}?`, 'Ouça quantas vezes quiser.'], corda: ['Qual corda tocou?', 'Toque nela no desenho.'], casa: ['Terminou ou falta um acorde?', 'São quatro acordes. Preste atenção no último.'], seq: ['Que sequência é essa?', `Começa em ${op[0]}. Descubra os outros três.`], qual: ['Qual acorde é?', 'Ouça e escolha.'], dif: ['Maior ou menor?', 'Ouça e escolha.'], sobe: ['A segunda nota subiu ou desceu?', 'São duas notas.'], metro: ['Conta até 3 ou até 4?', 'A batida mais forte é o 1.'], ritmo: ['Qual batida é essa?', 'Ela toca duas vezes. Ache o desenho.'], eco: ['Repita as notas', `São ${tam}. Toque nas cordas, na mesma ordem.`] }[k];
+    const TM = { cor: 'Ouça e toque no ukulele o acorde que você reconheceu.', qual: 'Ouça e toque no ukulele o acorde que você reconheceu.', corda: 'Ouça e toque a mesma corda no ukulele.', seq: `Começa em ${op[0]}. Toque os outros três no ukulele.`, eco: `São ${tam} notas, todas em cordas soltas. Repita no ukulele.`, casa: `Toque ${c1} se terminou, ou ${c2} se falta um acorde.`, dif: 'Toque C se for maior, ou Am se for menor.', metro: 'Toque C se conta até 3, ou Am se conta até 4.', ritmo: 'Toque C para a primeira, ou Am para a segunda.', sobe: ehV() ? 'Toque a corda mi aguda se subiu, ou a mi grave se desceu.' : 'Toque a corda lá se subiu, ou a corda dó se desceu.' }[k];
     prox();
     function prox() {
       limpa(); let certo, som1, nm, par0; const lista = k == 'seq' || k == 'eco', tot = k == 'eco' ? tam : 3;
       if (k == 'cor' || k == 'qual') { certo = pega(op); som1 = () => tocaS([certo]); nm = certo; }
-      if (k == 'corda') { certo = pega([0, 1, 2, 3]); som1 = () => nota(SOLTA[certo]); nm = `corda ${nome(SOLTA[certo])}`; }
+      if (k == 'corda') { certo = pega(IX); som1 = () => nota(SOLTA[certo]); nm = `corda ${CN[certo]}`; }
       if (k == 'casa') { certo = pega(['casa', 'ar']); som1 = () => tocaS(certo == 'casa' ? fins[0] : fins[1]); nm = certo == 'casa' ? `terminou no ${c1}` : `parou no ${c2}, que pede mais um acorde`; }
       if (k == 'seq') { certo = [0, 0, 0]; for (let j = 0; j < 3; j++) do certo[j] = pega(op); while (certo[j] == (j ? certo[j - 1] : op[0])); som1 = () => tocaS([op[0], ...certo], .85); nm = [op[0], ...certo].join(', '); }
       if (k == 'dif') { const x = pega(op); certo = menor(x) ? 'menor' : 'maior'; som1 = () => tocaS([x]); nm = `${certo}. Era ${x}`; }
       if (k == 'sobe') { const a = 60 + (rnd() * 12 | 0), d = (rnd() < .5 ? -1 : 1) * (2 + (rnd() * 6 | 0)); certo = d > 0 ? 'sobe' : 'desce'; som1 = () => tocaN([a, a + d]); nm = d > 0 ? 'subiu' : 'desceu'; }
       if (k == 'metro') { certo = pega(['3', '4']); som1 = () => conta(+certo); nm = `conta até ${certo}`; }
       if (k == 'ritmo') { certo = pega(op); som1 = () => levada(certo); nm = op.indexOf(certo) ? 'a segunda' : 'a primeira'; }
-      if (k == 'eco') { certo = []; while (certo.length < tam) { const x = pega([0, 1, 2, 3]); if (x != certo.at(-1)) certo.push(x); } som1 = () => tocaN(certo.map(x => SOLTA[x])); nm = certo.map(x => nome(SOLTA[x])).join(', '); }
+      if (k == 'eco') { certo = []; while (certo.length < tam) { const x = pega(IX); if (x != certo.at(-1)) certo.push(x); } som1 = () => tocaN(certo.map(x => SOLTA[x])); nm = certo.map(x => CN[x]).join(', '); }
       const bot = c => `<button data-r="${c}" data-tecla="${tc(c, op)}" style="--c:${COR[c]}">${diag(c, F[c])}${kb(tc(c, op))}</button>`;
       const corpo = k == 'corda' ? '<div class="br so"></div>' : k == 'eco' ? `<div class="placar gr8" aria-hidden="true">${'<i></i>'.repeat(tam)}</div><div class="br so"></div>` : DUAS ? `<div class="ops">${DUAS.map(([r, t], j) => `<button data-r="${r}" data-tecla="${j + 1}">${k == 'ritmo' ? `<span class="mr">${[...r].map(arrow).join('')}</span>` : `<strong>${t}</strong>`}<kbd>${j + 1}</kbd></button>`).join('')}</div>` : k == 'seq' ? `<div class="sq"><i style="--c:${COR[op[0]]}">${op[0]}</i><i></i><i></i><i></i></div><div class="ops ac">${op.map(bot).join('')}</div>` : `<div class="ops ac">${op.map(bot).join('')}</div>`;
       moldura('Escute', TI[0], mic ? TM : TI[1], corpo + '<p class="ret" role="status"></p>', `<button class="b" data-o>Ouvir de novo</button><p class="ao">${livre ? `${ac} ${ac == 1 ? 'acerto' : 'acertos'}` : `${i + 1} de ${n}`}</p>`);
@@ -546,7 +593,7 @@ const ETAPA = {
         pe(`<button class="b" data-o>Ouvir de novo</button>${acabou && livre ? `<p class="ao">${ac} ${ac == 1 ? 'acerto seguido' : 'acertos seguidos'}${nv && ac ? ', seu recorde' : ''}</p><button class="b" data-rr>De novo</button>` : ''}<button class="b go" data-k>${acabou ? livre ? 'Terminar' : 'Continuar' : 'Próxima'}</button>`); $('[data-o]', A).onclick = () => { cala(); som1(); }; const rr = $('[data-rr]', A); if (rr) rr.onclick = () => ETAPA.ouv(sp, ok); $('[data-k]', A).onclick = () => { if (!acabou) return prox(); L.ouv = ac; if (!livre) anota('ouvido', k, ac / n * 100); ok(livre ? 1 : ac / n); }; $('[data-k]', A).focus(); if (mic && !(acabou && livre)) { const b = $('[data-k]', A); setTimeout(() => v0 == vez && b.isConnected && b.click(), nq == 1 ? 1900 : 4200); }
       };
       if (mic) {
-        if (k == 'corda' || k == 'eco') ouveNota(m => SOLTA.includes(m) && resp(SOLTA.indexOf(m))); else if (k == 'sobe') ouveNota(m => (m == 69 || m == 60) && resp(m == 69 ? 'sobe' : 'desce'));
+        if (k == 'corda' || k == 'eco') ouveNota(m => SOLTA.includes(m) && resp(SOLTA.indexOf(m))); else if (k == 'sobe') ouveNota(m => { const h = Math.max(...SOLTA), b = Math.min(...SOLTA); if (m == h || m == b) resp(m == h ? 'sobe' : 'desce'); });
         else ouveAcorde(c => { if (DUAS) { const d = DUAS.find(x => x[2] == c); return d && resp(d[0]); } if (k == 'seq') return op.includes(c) && c != (chute.at(-1) || op[0]) && resp(c); if (op.includes(c)) resp(c); });
       }
       if (k == 'corda' || k == 'eco') { const br = $('.br', A); braco(br, F.solta, s => resp(s)); } else $('.ops', A).onclick = e => { const b = e.target.closest('[data-r]'); if (b) resp(b.dataset.r, b); };
@@ -579,9 +626,9 @@ const TEORIA = {
     if (mic()) escuta((k, e) => k == 'toque' && bate(performance.now() - (agora() - e.t) * 1e3)); else golpe(() => { toca(F.C, 0, false, .7); bate(performance.now()); });
   },
   acorde(ok) {
-    moldura('Entenda', 'Ouça as notas do C', mic() ? 'Segure o C e toque uma corda de cada vez.' : 'Toque nas quatro bolas para ouvir de que é feito o C.', `<div class="nts">${notas(F.C).map(bola).join('')}</div><p class="ret" role="status"></p>`); const feito = seguir(ok), v = new Set();
+    moldura('Entenda', 'Ouça as notas do C', mic() ? 'Segure o C e toque uma corda de cada vez.' : 'Toque em cada bola para ouvir de que é feito o C.', `<div class="nts">${notas(F.C).map(bola).join('')}</div><p class="ret" role="status"></p>`); const feito = seguir(ok), v = new Set();
     if (mic()) ouveNota(m => { const b = $$('.nt', A).find(x => +x.dataset.m == m); if (b) ac(b); }); $('.nts', A).onclick = e => { const b = e.target.closest('.nt'); if (b) { nota(+b.dataset.m); ac(b); } };
-    const ac = b => { b.classList.add('on'); v.add($$('.nt', A).indexOf(b)); const r = $('.ret', A); if (v.size == 4) { r.textContent = 'Quatro cordas, só três notas: dó, mi e sol. O dó aparece duas vezes. Essas três formam o acorde de dó, o C.'; setTimeout(() => L && toca(F.C), 500); feito(); } };
+    const ac = b => { b.classList.add('on'); v.add($$('.nt', A).indexOf(b)); const r = $('.ret', A); if (v.size == $$('.nt', A).length) { r.textContent = `${ehV() ? 'Cinco' : 'Quatro'} cordas, só três notas: dó, mi e sol. ${ehV() ? 'O dó e o mi aparecem duas vezes' : 'O dó aparece duas vezes'}. Essas três formam o acorde de dó maior, o C.`; setTimeout(() => L && toca(F.C), 500); feito(); } };
   },
   menor(ok) {
     const N = { C: [60, 64, 67], Am: [60, 64, 69] }, v = new Set();
@@ -617,15 +664,15 @@ const TEORIA = {
   },
   grade(ok, { p: p0 } = {}) {
     let p = [...(p0 || (mic() ? 'd-dud-du' : 'd-d-d-d-'))], lp = null; const des = () => $('.pista', A).innerHTML = p.map((c, i) => `<button class="pad ${c == '-' ? 'vz' : ''}" data-i="${i}" aria-label="Passo ${i + 1}: ${c == '-' ? 'pausa' : c == 'd' ? 'para baixo' : 'para cima'}">${arrow(c)}<b>${i % 2 ? 'e' : i / 2 + 1}</b></button>`).join('');
-    moldura('Entenda', 'Monte uma batida', mic() ? 'Ouça a batida duas vezes. Conte junto: 1 e 2 e 3 e 4 e.' : 'Toque nos quadros para ligar ou desligar golpes. Depois ouça como ficou.', `<div class="pista gd"></div><button class="b" data-t>Ouvir em repetição</button><p class="ret">Nos números a mão desce, nos “e” ela sobe. Na pausa ela passa pelas cordas sem encostar. É isso que segura o ritmo.</p>`); const feito = seguir(ok); des();
+    moldura('Entenda', 'Monte uma batida', mic() ? 'Ouça a batida duas vezes. Conte junto: 1 e 2 e 3 e 4 e.' : 'Toque nos quadros para ligar ou desligar cada batida. Depois ouça como ficou.', `<div class="pista gd"></div><button class="b" data-t>Ouvir em repetição</button><p class="ret">Nos números a mão desce, nos “e” ela sobe. Na pausa ela passa pelas cordas sem encostar. É isso que segura o ritmo.</p>`); const feito = seguir(ok); des();
     $('.pista', A).onclick = e => { const b = e.target.closest('.pad'); if (!b) return; const i = +b.dataset.i; p[i] = p[i] == '-' ? (i % 2 ? 'u' : 'd') : '-'; des(); $(`.pad[data-i="${i}"]`, A).focus(); if (!lp && p[i] != '-') toca(F.C, 0, p[i] == 'u'); };
     if (mic()) { const v = vez; setTimeout(() => v == vez && $('[data-t]', A).click(), 900); }
     $('[data-t]', A).onclick = e => { if (lp) { clearInterval(lp); lp = null; cala(); e.target.textContent = 'Ouvir em repetição'; return; } const c = au(), z = .36; let n = 0, t0 = c.currentTime + .1; if (!mic()) feito(); e.target.textContent = 'Parar'; lp = setInterval(() => { while (t0 + n * z < c.currentTime + .12) { if (mic() && n >= 16) { clearInterval(lp); lp = null; feito(); return; } const i = n % 8, g = p[i], t = t0 + n * z; if (g != '-') toca(F.C, t, g == 'u'); if (i % 2 == 0) click(t, i == 0); setTimeout(() => lp && $$('.pad', A).forEach((x, j) => x.classList.toggle('at', j == i)), (t - c.currentTime) * 1e3); n++; } }, 25); noFim(() => { clearInterval(lp); lp = null; }); };
   },
   cordas(ok) {
-    moldura('Entenda', 'Ouça as quatro cordas', mic() ? 'Toque as cordas soltas no ukulele, uma de cada vez.' : 'Toque em cada uma. Depois você vai reconhecer cada uma pelo som.', '<div class="br so"></div><p class="ret" role="status">A de baixo no desenho é a mais perto do seu rosto.</p>'); const feito = seguir(ok), v = new Set();
+    moldura('Entenda', `Ouça as ${ehV() ? 'seis' : 'quatro'} cordas`, mic() ? 'Toque as cordas soltas no ukulele, uma de cada vez.' : 'Toque em cada uma. Depois você vai reconhecer cada uma pelo som.', '<div class="br so"></div><p class="ret" role="status">A de baixo no desenho é a mais perto do seu rosto.</p>'); const feito = seguir(ok), v = new Set();
     if (mic()) ouveNota(m => { const s = SOLTA.indexOf(m); if (s >= 0) { vibra($('.br', A), s); $('.br', A)._on(s); } });
-    braco($('.br', A), F.solta, s => { v.add(s); if (v.size == 4) feito(); $('.ret', A).textContent = ['Sol. Fica do lado das graves, mas soa aguda. É o que dá o brilho do ukulele.', 'Dó. É a mais grave das quatro.', 'Mi. Um pouco mais aguda que a dó.', 'Lá. É a mais aguda.'][s]; });
+    braco($('.br', A), F.solta, s => { v.add(s); if (v.size == SOLTA.length) feito(); $('.ret', A).textContent = (ehV() ? ['Mi grave. A mais grossa de todas.', 'Lá. A segunda mais grave.', 'Ré. Fica no meio.', 'Sol. A última das cordas grossas do meio.', 'Si. Já é uma corda fina.', 'Mi aguda. A mais fina, a mesma nota da primeira, duas oitavas acima.'] : ['Sol. Fica do lado das graves, mas soa aguda. É o que dá o brilho do ukulele.', 'Dó. É a mais grave das quatro.', 'Mi. Um pouco mais aguda que a dó.', 'Lá. É a mais aguda.'])[s]; });
   },
 };
 
@@ -646,9 +693,9 @@ function desafio(k) {
 }
 async function afinador() {
   volta = document.activeElement; au(); L = { i: 0 }; A.style.setProperty('--bg', '#7fe3e0'); A.style.setProperty('--sh', '#4fcac9'); A.hidden = false; $('#home').inert = P.inert = $('#study').inert = $('#nav').inert = true; acesa(); document.body.style.overflow = 'hidden';
-  moldura('', 'Afinar', 'Toque uma corda de cada vez, com calma.', `<div class="af"><div class="mst"><i class="meio"></i><i class="sal">${pulga()}</i></div><strong class="nn">Toque uma corda</strong><p class="ret" role="status"></p></div><div class="fx cen">${[0, 1, 2, 3].map(s => `<button class="b" data-s="${s}">Ouvir ${nome(SOLTA[s])}</button>`).join('')}</div>`, '<button class="b" data-z="fecha">Pronto</button>', 'ouvindo'); $('[data-z=modo]', A)?.remove();
+  moldura('', `Afinar o ${inst()}`, 'Toque uma corda de cada vez, com calma.', `<div class="af"><div class="mst"><i class="meio"></i><i class="sal">${pulga()}</i></div><strong class="nn">Toque uma corda</strong><p class="ret" role="status"></p></div><div class="fx cen">${IX.map(s => `<button class="b" data-s="${s}">Ouvir ${CN[s]}</button>`).join('')}</div>`, '<button class="b" data-z="fecha">Pronto</button>', 'ouvindo'); $('[data-z=modo]', A)?.remove();
   let mudo = 0; $$('[data-s]', A).forEach(b => b.onclick = () => { nota(SOLTA[+b.dataset.s]); mudo = performance.now() + 1900; }); const v = vez; if (!await Mic.liga()) { if (v == vez && L) { $('.nn', A).textContent = 'Afine de ouvido'; $('.ret', A).textContent = 'O microfone não abriu. Ouça cada nota e gire a tarraxa até ficar igual.'; } return; } if (v != vez || !L) return Mic.desliga();
-  let h = [], tk = 0; quadro(() => { if (++tk % 4 || performance.now() < mudo) return; const f = altura(Mic.w, window.Pulga.ctx.sampleRate); if (!f) { h = []; return; } h.push(f); h = h.slice(-5); const m = [...h].sort((a, b) => a - b)[h.length >> 1], md = 69 + 12 * Math.log2(m / 440), s = [0, 1, 2, 3].sort((a, b) => Math.abs(SOLTA[a] - md) - Math.abs(SOLTA[b] - md))[0], ct = (md - SOLTA[s]) * 100; $('.af .sal', A).style.left = 50 + Math.max(-48, Math.min(48, ct)) + '%'; const bom = Math.abs(ct) < 6; $('.af', A).classList.toggle('bom', bom); fica(bom ? 'comemorando' : 'ouvindo'); $('.nn', A).textContent = 'Corda ' + nome(SOLTA[s]); $('.ret', A).textContent = bom ? 'Afinada.' : ct < 0 ? 'Está grave. Aperte a tarraxa aos poucos.' : 'Está aguda. Afrouxe um pouco.'; });
+  let h = [], tk = 0; quadro(() => { if (++tk % 4 || performance.now() < mudo) return; const f = altura(Mic.w, window.Pulga.ctx.sampleRate); if (!f) { h = []; return; } h.push(f); h = h.slice(-5); const m = [...h].sort((a, b) => a - b)[h.length >> 1], md = 69 + 12 * Math.log2(m / 440), s = [...IX].sort((a, b) => Math.abs(SOLTA[a] - md) - Math.abs(SOLTA[b] - md))[0], ct = (md - SOLTA[s]) * 100; $('.af .sal', A).style.left = 50 + Math.max(-48, Math.min(48, ct)) + '%'; const bom = Math.abs(ct) < 6; $('.af', A).classList.toggle('bom', bom); fica(bom ? 'comemorando' : 'ouvindo'); $('.nn', A).textContent = 'Corda ' + CN[s]; $('.ret', A).textContent = bom ? 'Afinada.' : ct < 0 ? 'Está grave. Aperte a tarraxa aos poucos.' : 'Está aguda. Afrouxe um pouco.'; });
 }
 function gravar() { abreAula({ s: [{ t: 'grava' }], bg: '#9cc4ff', sh: '#75a9f7', fim: fimGrava }); }
 function fimGrava() {
@@ -657,10 +704,11 @@ function fimGrava() {
   $$('[data-fita]', A).forEach(b => b.onclick = () => ouveFita(b.dataset.fita, b));
 }
 Fita.le().then(() => { if (!P.hidden && Fita.l.length && !L) pagina(); });
-window.Aprender = { entra: tentaConvite, get conv() { return G.conv; }, get nf() { return feitas(); }, Mic, acordeDe, F, COR, toca, FASES, PAR, MUS, mostra(v) { if (!A.hidden) fecha(); vista = v == 'desafios' ? v : 'aprender'; P.hidden = false; pagina(); if (v == 'paradas' || v == 'progresso') setTimeout(() => $('#' + v)?.scrollIntoView(), 0); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
+window.Aprender = { entra: tentaConvite, formPede, get conv() { return G.conv; }, get nf() { return feitas(); }, UKF: UK.F, get tempo() { return tempoDe; }, SOBRE, Mic, acordeDe, F, COR, toca, FASES, PAR, MUS, mostra(v) { if (!A.hidden) fecha(); vista = v == 'desafios' ? v : 'aprender'; P.hidden = false; pagina(); if (v == 'paradas' || v == 'progresso') setTimeout(() => $('#' + v)?.scrollIntoView(), 0); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
 document.addEventListener('visibilitychange', () => { if (document.hidden && L) cala(); else if (!A.hidden) acesa(); });
 /* barra de baixo, no celular */
 const marcaNav = () => { const h = location.hash.slice(1), k = ['aprender', 'paradas', 'progresso'].includes(h) ? 'a' : h == 'desafios' ? 'd' : 'm'; $$('#nav a').forEach(a => a.dataset.n == k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };
 $('#naf').onclick = () => afinador(); addEventListener('hashchange', marcaNav); marcaNav();
+document.addEventListener('pulga-ins', () => { trocaIns(); carregaG(); vFase = 0; Fita.le().then(() => { if (!P.hidden) { pagina(); $(`[data-ins="${S.g.ins}"]`, P)?.focus({ preventScroll: true }); } }); });
 window.Pulga.route();
 }

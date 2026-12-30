@@ -1,10 +1,10 @@
 # Pulga
 
-Cifras de ukulele e violão, com desenhos dos acordes, batida, modo tocar e dedilhado, e uma área para aprender ukulele tocando.
+Cifras de ukulele e violão, com desenhos dos acordes, batida, modo tocar e dedilhado, e uma área para aprender os dois tocando.
 
 ## Rodar
 
-É um site estático, sem build e sem dependências. Abra `index.html` no navegador, ou:
+É um site estático, sem build. A única parte de servidor é `api/convite.js`, que recebe os pedidos de convite e só funciona na Vercel. Abra `index.html` no navegador, ou:
 
 ```bash
 npx serve .
@@ -32,12 +32,16 @@ Fica em `aprender.js` e `aprender.css`, na rota `#aprender`. Cada corda do ukule
 - São 96 aulas em 6 fases de 16. A fase 1 está em `aprender.js` e as outras em `aulas.js`, com acordes, melodias e textos. O número do id diz a fase e a casa.
 - As paradas estão na lista `PAR`. `c` é a corda, `f` é a casa (1 e 2 são a fase 1; 3 e 4, a fase 2), `usa` são os acordes e `o` é o objetivo, `k` é o que a pessoa aprende e `s` são as etapas.
 - Tipos de etapa: `som` (um acorde), `jam` (tocar junto), `pulo` (trocas contra o relógio), `dorme` (manter o tempo no silêncio), `ouv` (de ouvido), `notas` (dedilhado ou melodia, uma corda por vez) e `teo` (teoria para mexer).
+- `sobre.js` tem o texto curto de cada aula, mostrado no painel, na capa e na página inicial.
+- Ukulele e violão usam as mesmas aulas. Os textos são escritos para o ukulele e servem para os dois; o que muda no violão (acordes, cordas, dicas, escuta) está em `VI` e `trocaIns`. O progresso é separado: `pulga-aprender-v1` e `pulga-aprender-v1-v`.
 - O progresso aparece em `#progresso` e fica no `localStorage`, em `pulga-aprender-v1`.
 - O microfone só funciona em `https` ou `localhost`. O som nunca é enviado. Ele só é gravado quando a pessoa pede (cartão Antes e depois) e fica no IndexedDB do navegador.
 
 ## Acesso antecipado
 
-A primeira aula é aberta. As outras pedem convite, digitado no site ou por link (`?convite=CODIGO`). Quem já tinha progresso continua entrando.
+As aulas e os desafios pedem convite, digitado no site ou por link (`?convite=CODIGO`). Cifras e afinador são abertos. Para abrir uma aula de teste, ponha o id dela em `ABERTAS`, em `aprender.js`: `['a1']`.
+
+- Quem não tem convite deixa o e-mail no site. Os pedidos ficam na Vercel, em Storage > `pulga-pedidos-de-convite` > pasta `pedidos`, um arquivo por e-mail. O envio do convite é manual.
 
 - Para criar: `node novo-convite.mjs 5`. Os códigos aparecem na tela e só o resumo deles vai para `convites.js`. Faça commit desse arquivo.
 - Para cancelar um código, apague a linha dele em `convites.js`. Quem já entrou com ele continua dentro.
