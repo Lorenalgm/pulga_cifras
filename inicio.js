@@ -80,6 +80,8 @@ const cf = $('#cvh'), pronto = () => { $('#cvpd').remove(); $('#convite h2').tex
 if (Ap.conv) pronto();
 cf.onsubmit = async e => { e.preventDefault(); const d = cf.querySelector('.ldr'); if (await Ap.entra(e.target.c.value)) pronto(); else d.textContent = 'Esse código não existe. Confira as letras e tente de novo.'; };
 const u = new URL(location.href), cod = u.searchParams.get('convite'); if (cod) Ap.entra(cod).then(ok => { u.searchParams.delete('convite'); history.replaceState(null, '', u); if (ok) { pronto(); location.hash = '#aprender'; } else { cf.querySelector('.ldr').textContent = 'O código deste link não existe. Peça outro para quem enviou.'; $('#convite').scrollIntoView(); } });
+/* o que está fora da tela não gasta bateria */
+if (window.IntersectionObserver) { const io = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle('longe', !x.isIntersecting)), { rootMargin: '80px' }); $$('#home > *, #home .ld').forEach(e => io.observe(e)); }
 /* aplicativo: abre sem internet depois da primeira visita */
 if ('serviceWorker' in navigator && location.protocol == 'https:' && self == top) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

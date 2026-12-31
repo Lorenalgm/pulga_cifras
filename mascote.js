@@ -103,7 +103,7 @@ const EFEITOS = {
 const pose = (e, t, o) => { const s = ESTADOS[e] || ESTADOS.parado, d = s.dur || 8 * 60 / o.bpm; return { ...BASE, ...s.f((t % d + d) % d, o) }; };
 
 function desenha(k, p, atraso, e, t, o) {
-  const A = (n, at) => { const el = k[n]; for (const i in at) el.setAttribute(i, at[i]); };
+  const A = (n, at) => { const el = k[n], c = el._a ||= {}; for (const i in at) if (c[i] !== at[i]) el.setAttribute(i, c[i] = at[i]); }; /* só escreve o que mudou */
   const f = x => +x.toFixed(2), cx = 200 + p.x, cy = 210 + p.y;
   /* a base do corpo é o ponto fixo ao esticar e achatar */
   A('corpo', { transform: `translate(${f(cx)} ${f(cy + 108)}) rotate(${f(p.r)}) scale(${f(p.sx * 1000) / 1000} ${f(p.sy * 1000) / 1000}) translate(0 -108)` });
@@ -201,7 +201,7 @@ class PulgaMascote extends HTMLElement {
   passo() {
     this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3;
     /* movimentos calmos ficam iguais a 24 quadros por segundo e gastam bem menos bateria */
-    if (!quieto && CALMOS.has(this.e) && a - this.tr > .4 && a - (this.ua || 0) < 1 / 26) return this.vis !== false && this.liga(); this.ua = a; const o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde, quieto }; let t = quieto ? .5 : a - this.t0;
+    if (!quieto && CALMOS.has(this.e) && a - this.tr > .4 && a - (this.ua || 0) < 1 / 26 || this.e === 'tocando' && !quieto && a - this.tr > .4 && a - (this.ua || 0) < 1 / 32) return this.vis !== false && this.liga(); this.ua = a; const o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde, quieto }; let t = quieto ? .5 : a - this.t0;
     let p = pose(this.e, t, o);
     if (this.e === 'parado' && this.getAttribute('seguir') !== 'nao' && !quieto) { this.ox += (this.alvo[0] - this.ox) * .14; this.oy += (this.alvo[1] - this.oy) * .14; const g = clamp(Math.hypot(...this.alvo) / 6); p.px = mix(p.px, this.ox, g); p.py = mix(p.py, this.oy, g); p.r += this.ox * .14; }
     const u = (a - this.tr) / .32; if (!quieto && this.de && u < 1) { const c = u - 1, s = 1 + 2.4 * c * c * c + 1.4 * c * c; for (const i in p) if (i !== 'troca') p[i] = mix(this.de[i], p[i], i === 'uke' || i[0] === 'l' ? suave(u) : s); }
