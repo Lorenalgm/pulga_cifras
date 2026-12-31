@@ -88,10 +88,10 @@ const AULAS = [
 
   /* fase 3: a canção inteira */
   ['a9', 'Em', 'O acorde Em', 'Aprender o Em e trocar com o G.', [som('Em'), comp('G', 'Em', 'G e Em são vizinhos', 'Sol e si estão nos dois. É a mesma relação entre C e Am.'), pulo('G', 'Em'), jam('G:4 Em:4 C:4 G:4', 'd-d-d-d-', 70)]],
-  ['a10', 'D7', 'O acorde D7', 'Aprender o D7 e voltar para o G.', [som('D7'), comp('D7', 'G', 'O D7 leva ao G', 'Agora o G é a casa. O D7 faz para ele o que o G7 faz para o C.'), pulo('G', 'D7'), jam('G:4 Em:4 C:4 D7:4 G:4', 'd-d-d-d-', 66)]],
+  ['a10', 'D7', 'O acorde D7', 'Aprender o D7 e voltar para o G.', [som('D7'), comp('D7', 'G', 'O D7 leva ao G', 'Agora o G é a casa. O D7 faz para ele o que o G7 faz para o C.'), pulo('G', 'D7'), jam('G:4 C:4 D7:4 G:4', 'd-d-d-d-', 66)]],
   ['a11', 'D', 'O acorde D', 'Aprender o D e trocar com o A7.', [som('D'), comp('A7', 'D', 'O A7 também leva ao D', 'Depois do A7 cabem o Dm e o D. A melodia decide qual combina.'), pulo('D', 'A7'), jam('D:4 G:4 A7:4 D:4', 'd-du-udu', 66)]],
   ['a12', 'A', 'O acorde A', 'Aprender o A e tocar uma sequência em ré.', [som('A'), comp('A', 'Am', 'A e Am, lado a lado', 'Só uma nota muda: dó sustenido no A, dó no Am. Ela separa o maior do menor.'), pulo('A', 'D'), jam('D:4 A:4 G:4 D:4', 'd-du-udu', 76)]],
-  ['r9', 'Estrada', 'Acelerar no fim', 'Tocar duas batidas calmas e quatro rápidas em cada volta.', [jam('C:16', 'd-d-dudu', 62, 'Dois calmos, quatro rápidos'), teo('grade', { p: 'd-d-dudu' }), jam('G:4 Em:4 C:4 D7:4', 'd-d-dudu', 74, 'Estrada com 4 acordes')]],
+  ['r9', 'Estrada', 'Acelerar no fim', 'Tocar duas batidas calmas e quatro rápidas em cada volta.', [jam('C:16', 'd-d-dudu', 62, 'Dois calmos, quatro rápidos'), teo('grade', { p: 'd-d-dudu' }), jam('G:4 C:4 D7:4 G:4', 'd-d-dudu', 74, 'Estrada com 3 acordes')]],
   ['r10', 'Valsa cheia', 'Encher a valsa', 'Pôr a volta da mão nos tempos 2 e 3 da valsa.', [jam('C:12', 'd-dudu', 72, 'Valsa com volta'), jam('G:6 C:6 G:6 D7:3 G:3', 'd-dudu', 84, 'Valsa cheia com troca')]],
   ['r11', 'Ilha', 'Tocar com uma pausa no meio', 'Deixar um silêncio no tempo 2 sem parar a mão.', [jam('C:16', 'd--ud-du', 62, 'Pausa no 2'), teo('grade', { p: 'd--ud-du' }), jam('D:4 G:4 A7:4 D:4', 'd--ud-du', 74, 'Ilha com 3 acordes')]],
   ['r12', 'Três marchas', 'Mudar de velocidade', 'Tocar a mesma batida devagar, normal e rápido.', [jam('G:4 C:4 G:4 D7:4', 'd-du-udu', 60, 'Primeira marcha'), jam('G:4 C:4 G:4 D7:4', 'd-du-udu', 80, 'Segunda marcha'), jam('G:4 C:4 G:4 D7:4', 'd-du-udu', 100, 'Terceira marcha')]],
