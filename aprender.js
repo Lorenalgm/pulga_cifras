@@ -704,7 +704,7 @@ function fimGrava() {
   $$('[data-fita]', A).forEach(b => b.onclick = () => ouveFita(b.dataset.fita, b));
 }
 Fita.le().then(() => { if (!P.hidden && Fita.l.length && !L) pagina(); });
-window.Aprender = { entra: tentaConvite, formPede, get conv() { return G.conv; }, get nf() { return feitas(); }, UKF: UK.F, get tempo() { return tempoDe; }, SOBRE, Mic, acordeDe, F, COR, toca, FASES, PAR, MUS, mostra(v) { if (!A.hidden) fecha(); vista = v == 'desafios' ? v : 'aprender'; P.hidden = false; pagina(); if (v == 'paradas' || v == 'progresso') setTimeout(() => $('#' + v)?.scrollIntoView(), 0); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
+window.Aprender = { entra: tentaConvite, formPede, get conv() { return G.conv; }, get nf() { return feitas(); }, UKF: UK.F, get tempo() { return tempoDe; }, SOBRE, Mic, acordeDe, F, COR, toca, cala, FASES, PAR, MUS, mostra(v) { if (!A.hidden) fecha(); vista = v == 'desafios' ? v : 'aprender'; P.hidden = false; pagina(); if (v == 'paradas' || v == 'progresso') setTimeout(() => $('#' + v)?.scrollIntoView(), 0); }, esconde() { if (!A.hidden) fecha(); P.hidden = true; } };
 document.addEventListener('visibilitychange', () => { if (document.hidden && L) cala(); else if (!A.hidden) acesa(); });
 /* barra de baixo, no celular */
 const marcaNav = () => { const h = location.hash.slice(1), k = ['aprender', 'paradas', 'progresso'].includes(h) ? 'a' : h == 'desafios' ? 'd' : 'm'; $$('#nav a').forEach(a => a.dataset.n == k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };

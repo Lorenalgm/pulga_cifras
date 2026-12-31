@@ -47,6 +47,10 @@ As aulas e os desafios pedem convite, digitado no site ou por link (`?convite=CO
 - Para cancelar um código, apague a linha dele em `convites.js`. Quem já entrou com ele continua dentro.
 - O site é estático, então isso controla a entrada, mas não protege o conteúdo de quem lê o código. Para vender um plano, será preciso ter contas em um servidor.
 
+## Página inicial
+
+Fica em `inicio.js`. A tecla do título liga o som e começa o número da Pulga (`show`), com um cartão por assunto. `AULA` tem as quatro telas da aula demonstrada e `MET`, os assuntos com a teoria de cada um. Essas partes rodam sem som e só enquanto estão à vista.
+
 ## Aplicativo
 
 `manifest.webmanifest` e `sw.js` deixam instalar o site no celular e abrir sem internet depois da primeira visita. O `sw.js` busca sempre a versão nova primeiro. Arquivo novo na página entra também na lista `BASE`.
