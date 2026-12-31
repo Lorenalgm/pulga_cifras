@@ -182,3 +182,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}body:has(#study:not
 @media(min-width:761px) and (max-width:900px){#show{left:0;width:100vw;transform:none}#hm{left:50vw}#mudo{right:auto;left:calc(100vw - 156px)}}
 
 .longe,.longe *,.longe *::before,.longe *::after{animation-play-state:paused!important}
+/* compasso de 3 tempos e quadros de dedilhado com larguras diferentes */
+.pat.m3{grid-template-columns:repeat(6,1fr);max-width:345px}.m3 .flow{grid-template-columns:repeat(12,minmax(0,1fr))}.m3 .flow .cell{grid-column:span min(var(--n),12)}
+.tabf .flow .cell,.dr.tabf .flow .cell{grid-column:span calc(var(--n)*2)}
+@container (min-width:760px){.tabf .flow .cell,.dr.tabf .flow .cell{grid-column:span var(--n)}}
+@container (max-width:460px){.m3 .flow{grid-template-columns:repeat(6,minmax(0,1fr))}.m3 .flow .cell{grid-column:span min(var(--n),6)}.tabf .flow .cell,.dr.tabf .flow .cell{grid-column:span calc(var(--n)*2)}}
+#musicas .hd{flex-wrap:wrap}@media(max-width:760px){#gen .b{padding-inline:2px;font-size:14px}}

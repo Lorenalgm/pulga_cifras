@@ -23,7 +23,10 @@ As músicas ficam na lista `SONGS`, em `musicas.js`. Cada parte tem nome, acorde
 ```
 
 - `C:4` é o acorde e quantos tempos ele dura. `|` separa as linhas.
-- Na batida, `d` é para baixo, `D` é para baixo forte, `u` é para cima, `x` é toque seco e `-` é silêncio. São 8 ou 16 passos a cada 4 tempos.
+- Na batida, `d` é para baixo, `D` é para baixo forte, `u` é para cima, `x` é toque seco e `-` é silêncio. São 8 ou 16 passos a cada 4 tempos. Músicas em 3 tempos usam 6 ou 12 passos.
+- `g` é o tipo (`br`, `na`, `cl` ou `in`), usado no filtro. `de` é a data em que a música entra em domínio público: antes dela, a música não aparece.
+- Músicas com `ded:1` são dedilhados. As notas ficam em `dedilhados.js`, um texto por quadro de acorde. Sem dedilhado para um dos instrumentos, a música aparece nele como cifra comum.
+- As músicas marcadas como domínio público são livres no Brasil e nos Estados Unidos. A harmonia e as notas foram conferidas em partituras livres; não copie arranjo de artista nem cifra de outro site.
 
 ## Área de aprender
 
