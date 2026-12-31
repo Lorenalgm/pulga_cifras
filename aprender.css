@@ -149,3 +149,49 @@ kbd{display:none}@media(hover:hover) and (pointer:fine){kbd{display:inline-grid;
 .mu .pr.ok{background:var(--c);color:var(--ink)}.mu .pr.ok small,.mu .pr.due small,.mu .pr.aqui small{color:var(--ink)}.mu .pr.due{background:#fff;color:var(--ink)}.mu .pr.aqui{background:#fff;color:var(--ink);border-color:var(--pop);box-shadow:0 0 0 3px var(--pop)}.mu .pr.aqui span{background:var(--pop);color:#fff;border-radius:99px;padding:3px 12px}
 @media(max-width:760px){.mu summary{padding:10px 14px;gap:10px;min-height:60px}.q4b i{width:12px;height:12px}.mu ol{grid-template-columns:1fr;padding:0 12px 14px;gap:8px}.mu .pr{grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;min-height:58px;padding:8px 14px;gap:10px}.mu .pr b,.mu .pr:hover b{font-size:16px}.mu .pr small{font-size:14px}.fn strong{font-size:21px;width:100%}}
 .ofn>div{display:flex;align-items:baseline;gap:12px}
+
+/* painel compacto: a letra larga fica só no nome da aula; o resto usa a letra do texto */
+.pn{padding-block:4px 22px;gap:20px 56px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.au h1{font-size:clamp(28px,3.2vw,40px);margin:4px 0 6px}.au .rot{font-size:16px}.sbr{font-size:16px;margin-top:6px}.pn .sbr{margin-bottom:14px}.au .go{font-size:18px;padding:11px 30px}.com{margin-top:12px;font-size:15px}
+.au{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center}.au>*{grid-column:1/-1}.au>.fx{grid-column:1}.au>.com{grid-column:2;margin:0}
+.of{margin-top:96px;padding:12px 18px 14px;border-radius:20px}.of .pu{width:122px;bottom:calc(100% - 5px)}.ofn strong{font-size:36px}.ofn span{font-size:16px}.of .sem{margin-top:8px;gap:5px}.sem span{padding:1px 0 4px;border-radius:10px;border-width:2px}.sem svg{height:26px;width:16px}.of p{font-size:15px;margin-top:8px}
+.mapa{padding-bottom:20px}.mapa .nv{padding-top:16px}.mapa .nv h2{font-size:22px}.fas{padding-top:10px}.fas button{height:34px;border-width:2.5px;border-radius:11px;font:800 15px/1 Figtree,sans-serif}.fas b{font-weight:800}
+.mus{padding-top:12px;gap:8px}.mu{border-width:2.5px;border-radius:16px}.mu summary{min-height:46px;padding:6px 16px}.mu summary strong{font:700 18px/1.2 Figtree,sans-serif}.q4b i{width:12px;height:12px;border-width:2px}.mu ol{padding:2px 14px 14px;gap:10px}
+.mu .pr{min-height:92px;padding:10px 14px;gap:3px;border-radius:14px;border-width:2.5px}.mu .pr b,.mu .pr:hover b{font:700 17px/1.2 Figtree,sans-serif}.mu .pr small{font-size:14px}.mu .pr span{font-size:14px}.mu .pr.aqui span{padding:1px 10px}
+.evo{padding-top:26px;padding-bottom:30px}.evo h2{font-size:26px;margin-bottom:12px}.gf h3{font:700 17px/1.2 Figtree,sans-serif}.gf p strong{font-size:22px}.bs{height:76px}
+#aula .tt h2{font-size:clamp(24px,3.6vw,42px)}
+.pgs button[aria-pressed=true]{background:var(--ink);color:#fff}.pgs strong{font:700 19px/1.2 Figtree,sans-serif}.pgs button{padding:13px 20px;border-radius:16px}.pgs{gap:10px}
+@media(max-width:760px){.pn{grid-template-columns:minmax(0,1fr);gap:14px}.au{display:block}.au h1{font-size:28px}.au .go{padding:12px 20px}.com{margin-top:12px!important}.of{margin-top:0;padding:10px 14px}.of .pu{display:none}.of p{display:none}.ofn strong{font-size:28px}.sem svg{height:20px}.mu .pr{min-height:50px;padding:6px 12px}.mu .pr b,.mu .pr:hover b{font-size:16px}}
+@media(min-width:761px){.of{margin-top:58px}.of .pu{width:104px}.pn{padding-block:0 16px}.mu summary{min-height:42px;padding-block:4px}.mu .pr{min-height:84px;padding-block:8px}.mapa .nv{padding-top:12px}#aprender .top{padding-bottom:6px}}
+
+/* a faixa que anda, igual à do modo tocar */
+.est{--px:88px;position:relative;width:100%;height:146px;background:var(--ink);border-radius:20px;overflow:hidden;contain:layout paint}.est.ce{--px:104px}.esf{position:absolute;inset:0 auto 0 24%;will-change:transform}
+.eb{position:absolute;top:12px;left:calc((var(--a) - .3)*var(--px));width:calc(var(--n)*var(--px) - 5px);height:122px;border-radius:14px;background:var(--c);color:var(--ink);opacity:.72;display:flex;align-items:flex-start;gap:12px;padding:9px 14px;overflow:hidden}.eb.on{opacity:1}.eb b{font:400 24px/1.1 var(--d)}.eb svg{height:62px;width:auto}
+.eg{position:absolute;top:78px;left:calc(var(--b)*var(--px) - 17px);width:34px;height:50px;display:grid;justify-items:center;align-content:center;border-radius:11px;color:var(--ink)}.eg svg{height:40px;width:24px}.eg em{position:absolute;bottom:calc(100% + 1px);font:800 13px/1 Figtree,sans-serif;font-style:normal;white-space:nowrap;background:#fff;color:var(--ink);border-radius:6px;padding:2px 5px}.eg em:empty{display:none}
+.eg.ok{background:var(--pop);color:#fff}.eg.cedo,.eg.tarde,.eg.qs{background:var(--ink);color:#fff}.eg.nao{opacity:.35}
+.est>u{position:absolute;left:24%;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 2px var(--ink)}.est .sal{left:24%;top:2px;width:44px;margin-left:-58px}.cp:has(.est){gap:16px}
+@media(max-width:760px){.est{--px:60px;height:128px;border-radius:16px}.est.ce{--px:80px}.eb{height:108px;top:10px;padding:8px 10px;gap:8px}.eb b{font-size:20px}.eb svg{height:50px}.eg{top:66px;height:46px}.est .sal{width:34px;margin-left:-44px}}
+/* trilha e desafios lado a lado */
+.tri{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0 32px}.tri .nv{padding-top:12px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}.dcx .nv p{font-size:15px}
+.dcl{display:grid;gap:8px;padding-top:10px}.dcl button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:50px;padding:8px 16px;border:2.5px solid #6b4c79;border-radius:16px;color:#fff}.dcl strong{font-weight:700;font-size:16px;line-height:1.2}.dcl span{font-weight:600;font-size:14px;white-space:nowrap;color:#ffe14d}.dcl button:hover{border-color:#fff}.dcl .novo{background:#ffe14d;border-color:#ffe14d;color:var(--ink)}.dcl .novo span{color:var(--ink)}
+@media(max-width:980px){.tri{grid-template-columns:minmax(0,1fr)}.dcx{padding-top:14px}.dcl{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+
+.ao,.com span{white-space:nowrap}@media(min-width:761px){.of{margin-top:66px}.of .pu{width:88px;right:22px}.dcx .nv p{font-size:15px}}
+/* celular deitado: o título sobe para a barra e a aula usa a tela toda */
+@media(max-height:520px) and (orientation:landscape){
+#aula .ph0{padding:6px calc(14px + env(safe-area-inset-right)) 6px calc(14px + env(safe-area-inset-left))}#aula .prog{flex:0 1 150px;gap:4px}#aula .prog i{height:9px}#aula .ph0>.b:first-of-type{margin-left:auto}
+#aula .palco{padding-inline:calc(14px + env(safe-area-inset-left)) calc(14px + env(safe-area-inset-right))}
+#aula .tt,#aula .tt.com{position:absolute;top:0;left:calc(182px + env(safe-area-inset-left));right:calc(250px + env(safe-area-inset-right));height:56px;margin:0;width:auto;display:flex;align-items:center;justify-content:flex-start;pointer-events:none}#aula .tt h2{font-size:18px!important;line-height:1.15;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#aula .palco>.cp{margin-block:auto}
+.cp:has(>.est){grid-template-columns:minmax(0,1fr);gap:8px}.cp:has(>.est)>.jm{grid-row:auto;display:flex;justify-content:center;align-items:center;gap:22px}.cp:has(>.est)>.jm .br{order:0;width:calc((100dvh - 296px)*2.6);max-width:46%;flex:none}.cp:has(>.est)>.jm .lado{order:1;display:flex;align-items:center;gap:14px}.cp:has(>.est) .gr{font-size:28px;padding:4px 14px}.cp:has(>.est) .nx{min-height:0}
+.est{height:132px}.eb{height:110px;top:11px}.eg{top:66px;height:46px}
+.pgs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}.pgs button{padding:9px 16px}.modos button{padding:10px 18px}.pgs span{font-size:15px}.pdc{min-height:46px;font-size:20px}}
+/* deitado com as barras do navegador à mostra: some o braço, porque a faixa já tem o desenho do acorde */
+@media(max-height:352px) and (orientation:landscape){.cp:has(>.est)>.jm .br{display:none}.est{height:124px}.eb{height:104px;top:10px}.eg{top:58px}.eb svg{height:46px}}
+/* a linha se abre em volta da seta, e o nome do acorde fica à direita dela */
+.est{--eg:78px;--eh:50px}.eg{top:var(--eg)!important;height:var(--eh)!important}.eb{padding-left:calc(.3*var(--px) + 6px)}.est>u{background:linear-gradient(#fff 0 0) top/100% calc(var(--eg) - 4px) no-repeat,linear-gradient(#fff 0 0) 0 calc(var(--eg) + var(--eh) + 4px)/100% 100% no-repeat;box-shadow:none}
+@media(max-width:760px){.est{--eg:66px;--eh:46px}}
+@media(max-height:700px) and (orientation:portrait){.ms{width:min(100%,38vh);margin-inline:auto}.maoc{gap:10px}.pas{gap:5px}.pas li{font-size:15px}.cp:has(.maoc){gap:10px}#aula .ret{min-height:0}.sq>*{height:56px;font-size:22px}.ops svg{width:58px}.ops button{padding:7px 12px}.ops{gap:10px}.cmp svg{width:78px}.cmp .nt{width:36px;font-size:13px}.cp{gap:14px}.festa{padding-top:30px}}
+@media(max-height:520px) and (orientation:landscape){.est{--eg:66px;--eh:46px}.ops:has(button:nth-child(n)){max-width:none;flex-wrap:nowrap}.ops:has(.mr){flex-wrap:wrap}.ops svg{width:62px}.ops button{padding:8px 14px}.sq{grid-template-columns:repeat(4,84px)}.sq>*{height:44px;font-size:19px;border-radius:12px}.cmp svg{width:66px}.cmp .nt{width:32px;font-size:12px}.cmp .nts{margin-top:4px}.bum{width:116px;height:116px;padding:24px}#aula .ret{min-height:0;font-size:15px}.cama .sal{width:104px}.cama{gap:10px}.gr8 i{width:16px;height:16px}.cp:has(>.gr8) .br{max-width:min(100%,calc((100dvh - 215px)*2.4))}}
+@media(max-height:352px) and (orientation:landscape){.est{--eg:58px;--eh:44px}.ops svg{width:52px}}
+@media(max-height:600px) and (orientation:portrait){.ms{width:min(100%,30vh)}.palco .tt .rot{display:none}.maoc+.placar i{width:20px;height:20px}.pas li{font-size:14px}}
+@media(max-height:520px) and (orientation:landscape){.cp>.br{justify-self:center}}
