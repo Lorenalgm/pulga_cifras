@@ -2,7 +2,7 @@
    <pulga-mascote estado="parado"></pulga-mascote>
    Movimentos: parado, oi, falando, tocando, ouvindo, pulando, comemorando, errou, pensando, dormindo, susto
    Atributos: estado, bpm (só em "tocando"), canhoto, contorno, parada (sem animação), patas (4 ou 6), seguir="nao" (não segue o mouse)
-   JS: el.acorde = [0, 0, 0, 3] põe os dedos dele nesse acorde (sol, dó, mi, lá); el.estado = 'tocando'; el.reagir('comemorando') toca uma vez e volta ao estado anterior. */
+   JS: el.acorde = [0, 0, 0, 3] põe os dedos dele nesse acorde (sol, dó, mi, lá, ou as seis cordas do violão); el.estado = 'tocando'; el.reagir('comemorando') toca uma vez e volta ao estado anterior. */
 {
 const TAU = Math.PI * 2, sin = x => Math.sin(x * TAU), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, k) => a + (b - a) * k, suave = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -83,7 +83,7 @@ function molde(id) {
 <g id="olhos">${olho('E', id)}${olho('D', id)}<path data-k="soE" d="M-17 5Q0-9 17 5" fill="none" stroke="${COR.tinta}" stroke-width="9" stroke-linecap="round"/><path data-k="soD" d="M-15 5Q0-8 15 5" fill="none" stroke="${COR.tinta}" stroke-width="9" stroke-linecap="round"/></g>
 <g data-k="boca"><path data-k="bocaF" fill="${COR.tinta}" stroke="${COR.tinta}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><g clip-path="url(#${id}b)"><ellipse data-k="ling" fill="${COR.lingua}"/><rect data-k="dente" x="-13" width="12" height="13" y="-4" rx="3.500" fill="${COR.creme}"/></g></g>
 <g data-k="meio">${["E","D"].map(n => `<path data-k="bi${n}" fill="none" stroke="${COR.fundo}" stroke-width="13" stroke-linecap="round"/><g data-k="bm${n}">${n === "D" ? `<g data-k="cho"><rect x="-13" y="-46" width="26" height="42" rx="13" fill="${COR.tenis}"/><path d="M-13-27H13" stroke="${COR.creme}" stroke-width="7"/></g>` : ""}<path d="M0 0L-10-15M0 0L1-18M0 0L11-14M0 0L${n === "E" ? 14 : -14} 1" fill="none" stroke="${COR.fundo}" stroke-width="9.500" stroke-linecap="round"/><circle r="10.500" fill="${COR.fundo}"/></g>`).join("")}</g>
-<g data-k="uke"><g fill="${COR.madeira}" stroke="${COR.madeiraF}" stroke-width="12"><circle cx="-34" r="37"/><circle cx="16" r="27"/></g><g fill="${COR.madeira}"><circle cx="-34" r="34"/><circle cx="16" r="24"/></g><path d="M104-11h30q6 0 6 6V5q0 6-6 6h-30z" fill="${COR.madeiraF}"/><g fill="${COR.creme}" stroke="${COR.tinta}" stroke-width="3"><circle cx="115" cy="-15" r="5"/><circle cx="129" cy="-15" r="5"/><circle cx="115" cy="15" r="5"/><circle cx="129" cy="15" r="5"/></g><rect x="14" y="-9" width="92" height="18" rx="3" fill="${COR.tinta}"/><path d="M36-9V9M50-9V9M63-9V9M75-9V9M86-9V9M96-9V9" stroke="#7d5a8c" stroke-width="2.500"/><circle cx="0" r="14" fill="${COR.tinta}" stroke="${COR.creme}" stroke-width="5"/><rect x="-54" y="-12" width="8" height="24" rx="3" fill="${COR.tinta}"/><path d="M-50-5H106M-50 0H106M-50 5H106" stroke="${COR.creme}" stroke-width="1.800"/><path data-k="dedos" fill="none" stroke="${COR.fundo}" stroke-width="10.500" stroke-linecap="round"/></g>
+<g data-k="uke"><path d="M46 0C46 21 32 30 15 30C1 30-5 23-15 23C-27 23-29 39-43 39C-64 39-75 21-75 0S-64-39-43-39C-29-39-27-23-15-23C-5-23 1-30 15-30C32-30 46-21 46 0Z" fill="${COR.madeira}" stroke="${COR.madeiraF}" stroke-width="8" stroke-linejoin="round"/><path d="M102-10Q110-15 116-14H136Q142-14 142-8V8Q142 14 136 14H116Q110 15 102 10Z" fill="${COR.madeiraF}"/><g fill="${COR.creme}" stroke="${COR.tinta}" stroke-width="3"><circle cx="117" cy="-17" r="5"/><circle cx="131" cy="-17" r="5"/><circle cx="117" cy="17" r="5"/><circle cx="131" cy="17" r="5"/></g><rect x="14" y="-10" width="92" height="20" rx="3" fill="${COR.tinta}"/><path d="M36-10V10M50-10V10M63-10V10M75-10V10M86-10V10M96-10V10" stroke="#7d5a8c" stroke-width="2.500"/><circle cx="0" r="14" fill="${COR.tinta}" stroke="${COR.creme}" stroke-width="5"/><rect x="-54" y="-13" width="8" height="26" rx="3" fill="${COR.tinta}"/><path data-k="c4" d="M-50 -6H106M-50 -2H106M-50 2H106M-50 6H106" stroke="${COR.creme}" stroke-width="1.600"/><path data-k="c6" display="none" d="M-50 -7.5H106M-50 -4.5H106M-50 -1.5H106M-50 1.5H106M-50 4.5H106M-50 7.5H106" stroke="${COR.creme}" stroke-width="1.200"/><path data-k="dedos" fill="none" stroke="${COR.fundo}" stroke-width="9" stroke-linecap="round"/><path data-k="pontas" fill="none" stroke="#ffc2dc" stroke-width="5.500" stroke-linecap="round"/></g>
 <g id="braco-e"><path data-k="brE" fill="none" stroke="${COR.fundo}" stroke-width="16" stroke-linecap="round"/>${mao('maE')}</g>
 <g id="braco-d" data-k="bracoD"><path data-k="brD" fill="none" stroke="${COR.fundo}" stroke-width="16" stroke-linecap="round"/>${mao('maD')}</g>
 </g></g><g data-k="fx"></g>`;
@@ -144,8 +144,17 @@ function desenha(k, p, atraso, e, t, o) {
   /* no ukulele, o braço do acorde passa por trás e só os dedos aparecem sobre as cordas */
   const acorde = p.uke > .5;
   if (k.atras !== acorde) { k.atras = acorde; k.corpo.insertBefore(k.bracoD, acorde ? k.uke : null); k.maDf.setAttribute('display', acorde ? 'none' : 'inline'); }
-  const ac = o.acorde; if (acorde && ac) { const al = ac.map((x, s) => x ? [[0, 101, 91, 80.5, 69][Math.min(4, x)], [-6, -2, 2, 6][s]] : null).filter(Boolean); k.dd = al.map(([x, y], i) => { const a = k.dd?.[i] || [70 + i * 11.5, 12]; return [mix(a[0], x, .3), mix(a[1], y, .3)]; }); A('dedos', { d: k.dd.map(([x, y], i) => `M${72 + i * 11.5} 19L${f(x)} ${f(y)}`).join('') || 'M0 0' }); }
-  else if (acorde) { const c = Math.floor(p.troca) % 4, u = suave((p.troca % 1) * 5), de = ACORDES[(c + 3) % 4], para = ACORDES[c]; A('dedos', { d: para.map(([x, y], i) => `M${70 + i * 11.5} 19L${f(mix(de[i][0], x, u))} ${f(mix(de[i][1], y, u))}`).join('') }); }
+  const ac = o.acorde, vi = ac?.length === 6;
+  if (acorde) { A('c4', { display: vi ? 'none' : 'inline' }); A('c6', { display: vi ? 'inline' : 'none' }); }
+  if (acorde && ac) {
+    /* um dedo por casa apertada; mais de 4 é pestana, e o dedo 1 atravessa o braço */
+    const X = c => [0, 101, 91, 80.5, 69][Math.min(4, c)], Y = s => vi ? s * 3 - 7.5 : s * 4 - 6; let ap = ac.map((c, s) => [c, s]).filter(([c]) => c > 0);
+    if (ap.length > 4) { const m = Math.min(...ap.map(([c]) => c)); ap = [ap.find(([c]) => c === m), ...ap.filter(([c]) => c > m)]; }
+    const al = ap.map(([c, s]) => [X(c), Y(s)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), md = al.reduce((a, [x]) => a + x, 0) / (al.length || 1), pe = i => clamp(md - 3, 74, 98) + (i - (al.length - 1) / 2) * 9.5, z = o.quieto ? 1 : .3;
+    k.dd = al.map(([x, y], i) => { const a = k.dd?.[i] || [pe(i), 12]; return [mix(a[0], x, z), mix(a[1], y, z)]; });
+    A('dedos', { d: k.dd.map(([x, y], i) => `M${f(pe(i))} 19L${f(x)} ${f(y)}`).join('') || 'M0 0' }); A('pontas', { d: k.dd.map(([x, y]) => `M${f(x)} ${f(y)}h.01`).join('') || 'M0 0' });
+  }
+  else if (acorde) { A('pontas', { d: 'M0 0' }); const c = Math.floor(p.troca) % 4, u = suave((p.troca % 1) * 5), de = ACORDES[(c + 3) % 4], para = ACORDES[c]; A('dedos', { d: para.map(([x, y], i) => `M${70 + i * 11.5} 19L${f(mix(de[i][0], x, u))} ${f(mix(de[i][1], y, u))}`).join('') }); }
   for (const [n, m, x, y, d, r, a] of [['E', -1, p.mex, p.mey, p.meb, p.mer, p.mea], ['D', 1, p.mdx, p.mdy, p.mdb, p.mdr, p.mda]]) {
     A('br' + n, { d: membro(m * 88, -4, x, y, d, m > 0 ? p.mdq : 0) }); A('ma' + n, { transform: `translate(${f(x)} ${f(y)}) rotate(${f(r)})` });
     const g = (w, l) => `M0 0L${f(Math.sin(w) * l)} ${f(-Math.cos(w) * l)}`, ab = .2 + .38 * a; A('ma' + n + 'f', { d: g(-ab, 15 + 9 * a) + g(.06, 17 + 10 * a) + g(ab + .1, 15 + 9 * a) + g(-m * -1.75 * -1, 12 + 9 * a) });
@@ -192,7 +201,7 @@ class PulgaMascote extends HTMLElement {
   passo() {
     this.raf = 0; const quieto = this.calmo.matches || this.hasAttribute('parada'), a = performance.now() / 1e3;
     /* movimentos calmos ficam iguais a 24 quadros por segundo e gastam bem menos bateria */
-    if (!quieto && CALMOS.has(this.e) && a - this.tr > .4 && a - (this.ua || 0) < 1 / 26) return this.vis !== false && this.liga(); this.ua = a; const o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde }; let t = quieto ? .5 : a - this.t0;
+    if (!quieto && CALMOS.has(this.e) && a - this.tr > .4 && a - (this.ua || 0) < 1 / 26) return this.vis !== false && this.liga(); this.ua = a; const o = { bpm: this.bpm, patas: +this.getAttribute('patas') || 4, acorde: this.acorde, quieto }; let t = quieto ? .5 : a - this.t0;
     let p = pose(this.e, t, o);
     if (this.e === 'parado' && this.getAttribute('seguir') !== 'nao' && !quieto) { this.ox += (this.alvo[0] - this.ox) * .14; this.oy += (this.alvo[1] - this.oy) * .14; const g = clamp(Math.hypot(...this.alvo) / 6); p.px = mix(p.px, this.ox, g); p.py = mix(p.py, this.oy, g); p.r += this.ox * .14; }
     const u = (a - this.tr) / .32; if (!quieto && this.de && u < 1) { const c = u - 1, s = 1 + 2.4 * c * c * c + 1.4 * c * c; for (const i in p) if (i !== 'troca') p[i] = mix(this.de[i], p[i], i === 'uke' || i[0] === 'l' ? suave(u) : s); }
