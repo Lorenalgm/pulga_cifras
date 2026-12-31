@@ -182,3 +182,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}body:has(#study:not
 @media(min-width:761px) and (max-width:900px){#show{left:0;width:100vw;transform:none}#hm{left:50vw}#mudo{right:auto;left:calc(100vw - 156px)}}
 
 .longe,.longe *,.longe *::before,.longe *::after{animation-play-state:paused!important}
+
+/* pedido de convite no topo: campo e botão em uma linha */
+#hcv{margin-top:18px}#hcv .cvp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;width:min(100%,500px);margin-inline:auto;text-align:left}#hcv .cvp label{font-size:0;gap:0}#hcv .cvp .fx{margin:0}#hcv .cvp .fx .b{height:100%;width:auto}#hcv .cvp .ret,#hcv .cvp .lgpd{grid-column:1/-1;margin:0;font-size:15px}#hcv .cvp .fx{grid-row:1;grid-column:2}#hcv .cvok{font-size:18px;text-align:center;margin-inline:auto}
+@media(max-width:430px){#hcv .cvp input[type=email]{padding-inline:14px;font-size:16px}#hcv .cvp .b{padding-inline:16px;font-size:16px}}

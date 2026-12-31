@@ -34,7 +34,7 @@ Fica em `aprender.js` e `aprender.css`, na rota `#aprender`. Cada corda do ukule
 - Tipos de etapa: `som` (um acorde), `jam` (tocar junto), `pulo` (trocas contra o relógio), `dorme` (manter o tempo no silêncio), `ouv` (de ouvido), `notas` (dedilhado ou melodia, uma corda por vez) e `teo` (teoria para mexer).
 - `sobre.js` tem o texto curto de cada aula, mostrado no painel, na capa e na página inicial.
 - Ukulele e violão usam as mesmas aulas. Os textos são escritos para o ukulele e servem para os dois; o que muda no violão (acordes, cordas, dicas, escuta) está em `VI` e `trocaIns`. O progresso é separado: `pulga-aprender-v1` e `pulga-aprender-v1-v`.
-- As perguntas do começo (`PERG`) ficam em `G.perf`: definem a primeira música (`INICIO`) e o reforço de cada aula nova (`reforco`).
+- As perguntas do começo (`PERG`) ficam em `G.perf`: definem a primeira música (`INICIO`), o reforço de cada aula nova (`reforco`) e a sessão de hoje (`sessao`, que enche os minutos por dia escolhidos com aula, revisão e desafio).
 - Nas fases 1 a 3 a pessoa só bate nas cordas. A melodia nota por nota começa na fase 4, junto com o dedilhado.
 - A trilha tem 24 músicas com 4 aulas cada (acorde, ritmo, ouvido e a música). A ordem sai de `TROCA` e `p.b`, em `aprender.js`. Com o microfone aberto, a melodia toca em som agudo (`caixinha`) para a escuta não confundir com a pessoa.
 - O progresso aparece em `#progresso` e fica no `localStorage`, em `pulga-aprender-v1`.
